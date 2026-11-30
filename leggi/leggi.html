@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Lettore MD</title>
+<script>
+/* Tema scelto a mano: applicato subito, prima del disegno, per evitare il lampo del tema sbagliato. */
+try { var th = (JSON.parse(localStorage.getItem('leggi.settings.v2')) || {}).theme; if (/^(light|sepia|dark)$/.test(th)) document.documentElement.setAttribute('data-theme', th); } catch(e){}
+</script>
+<style>
+/* Pagina di lettura: legge un file Markdown della stessa cartella, indicato nel link come ?f=nome-file.md */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --fg:#1a2025; --muted:#5b6770; --line:#dbe1e5;
+  --accent:#0e6a62; --accent-fg:#ffffff; --mark:#fde9a6; --hit:#ffd966;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Charter,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body-font:var(--serif);
+  --fs:21px;
+  --hl:#dcefec;
+}
+/* Tema: senza scelta manuale segue il telefono; con data-theme vince la scelta. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){--bg:#101417;--surface:#171d21;--fg:#e5e9ec;--muted:#9aa5ad;--line:#293238;--accent:#5fc7bb;--accent-fg:#0a1917;--mark:#5b4b14;--hit:#7a5c00;--hl:#1e3c38}
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="sepia"]{color-scheme:light;--bg:#f4ecd8;--surface:#fbf5e6;--fg:#3b2f1e;--muted:#6f5f47;--line:#decfae;--accent:#8b4a1b;--accent-fg:#ffffff;--mark:#f3d98a;--hit:#f0c75e;--hl:#ecdcae}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101417;--surface:#171d21;--fg:#e5e9ec;--muted:#9aa5ad;--line:#293238;--accent:#5fc7bb;--accent-fg:#0a1917;--mark:#5b4b14;--hit:#7a5c00;--hl:#1e3c38}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;min-height:44px;padding:0 .9rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500;-webkit-tap-highlight-color:transparent}
+.btn.icon{min-width:44px;padding:0}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+#bar{position:sticky;top:0;z-index:9;background:var(--bg);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);transition:transform .2s ease}
+/* Barra a scomparsa: scorrendo verso il basso si nasconde, lasciando visibile solo il filo del progresso. */
+#bar.away{transform:translateY(calc(-100% + 4px))}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+#bar .row{max-width:40rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:56px}
+#bar .name{flex:1;min-width:0;font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel,#tocPanel,#findPanel{max-width:40rem;margin:0 auto;padding:.3rem 0 1rem}
+#panel{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#panel .line{display:flex;align-items:center;gap:.8rem}
+#panel label{font-size:.85rem;color:var(--muted);min-width:5.2rem}
+#panel input[type=range]{flex:1;accent-color:var(--accent);min-height:32px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);min-height:44px;padding:0 1rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+#themeSeg{flex:1;min-width:0}
+#themeSeg button{flex:1;min-width:0;padding:0 .2rem;font-size:.9rem}
+#tocPanel{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}
+#tocPanel button{display:block;width:100%;min-height:44px;padding:.5rem .3rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;line-height:1.3;-webkit-tap-highlight-color:transparent}
+#tocPanel button:last-child{border-bottom:0}
+#tocPanel button.l1{padding-left:1.3rem;color:var(--muted)}
+#tocPanel button.l2{padding-left:2.3rem;color:var(--muted)}
+#findPanel form{display:flex;align-items:center;gap:.4rem}
+#findPanel input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:0 .8rem;font:inherit}
+#fcount{font-size:.82rem;color:var(--muted);min-width:3.4rem;text-align:center}
+.hit{background:var(--hit);color:inherit;border-radius:2px}
+.hit.cur{background:var(--accent);color:var(--accent-fg)}
+.body :is(h1,h2,h3,h4,h5,h6){scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+#tocPanel button.cur{color:var(--accent);font-weight:600}
+#panel .where{font-size:.85rem;color:var(--muted)}
+#panel .filebtn{font-size:1rem;color:var(--fg);min-width:0}
+.again{margin-top:1.4rem}
+/* Telefoni stretti (320-380 px) o testo di sistema grande: i pulsanti della barra cedono un po' di aria per non togliere tutto lo spazio al titolo. */
+@media (max-width:380px){#bar .row{gap:.3rem}#listen,#aa{padding:0 .6rem}}
+#prog{height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) -1px calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+
+.versione{max-width:38rem;margin:2.5rem auto 3rem;padding-top:1rem;border-top:1px solid var(--line);font-family:var(--sans);font-size:11px;color:var(--muted)}
+#msg form{display:flex;gap:.5rem;margin-top:1.4rem}
+#msg input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:0 .8rem;font:inherit}
+article{max-width:38rem;margin:0 auto;padding:1.6rem 0 1rem;font-family:var(--body-font);font-size:var(--fs);line-height:1.62;overflow-wrap:break-word;hyphens:auto}
+article h1.title{font-size:1.75em;line-height:1.2;margin:.2em 0 .5em;font-weight:600;text-wrap:balance;hyphens:manual}
+.meta{font-family:var(--sans);font-size:.82rem;color:var(--muted);margin:0 0 1.6rem;display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+.meta .src{flex-basis:100%;min-width:0;overflow-wrap:anywhere}
+.meta a{color:var(--accent);text-underline-offset:.15em}
+.body h1,.body h2,.body h3,.body h4,.body h5,.body h6{line-height:1.25;text-wrap:balance;hyphens:manual;margin:1.8em 0 .5em}
+.body h1{font-size:1.5em}.body h2{font-size:1.3em;font-weight:600}.body h3{font-size:1.12em;font-weight:600}.body h4,.body h5,.body h6{font-size:1em;font-weight:600;color:var(--muted)}
+.body p{margin:0 0 1em}.body p:empty{display:none}
+.body.plain p{white-space:pre-line}
+.body a{color:var(--accent);text-underline-offset:.15em}
+.body ul,.body ol{padding-left:1.3em;margin:0 0 1em}.body li{margin-bottom:.35em}
+.body blockquote{margin:1.2em 0;padding:.1em 0 .1em 1em;border-left:3px solid var(--accent);color:var(--muted)}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.body mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:3px}
+.body img{max-width:100%;height:auto}
+.body pre{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8em;font-size:.82em;line-height:1.5}
+.body code{font-size:.88em;background:var(--surface);padding:.05em .3em;border-radius:4px}
+.body pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin:1.2em 0;border:1px solid var(--line);border-radius:8px}
+.tw table{border-collapse:collapse;font-family:var(--sans);font-size:.82em;min-width:100%}
+.tw th,.tw td{padding:.55em .75em;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tw th{background:var(--surface);font-weight:600;white-space:nowrap}
+.tw tr:last-child td{border-bottom:0}
+select{font:inherit;flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:0 .6rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+#player{max-width:40rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;padding:0 0 .6rem}
+#player .btn{padding:0 .6rem}
+#player .rg{display:inline-flex;align-items:center;gap:.35rem}
+#player .rate{min-width:2.6rem;text-align:center;font-size:.85rem;color:var(--muted)}
+.reading{background:var(--hl);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Con la lettura vocale attiva un tocco su un paragrafo sposta lì la voce (cursor:pointer serve a iOS per consegnare il clic). */
+body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlight-color:transparent}
+.filebtn{position:relative}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.filebtn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#msg .alt{margin:1.8rem 0 .7rem;font-size:.9rem}
+#msg{max-width:34rem;margin:22vh auto 0;padding-top:env(safe-area-inset-top,0px);text-align:center;color:var(--muted);font-family:var(--sans)}
+#msg strong{display:block;color:var(--fg);font-size:1.15rem;margin-bottom:.4rem}
+</style>
+</head>
+<body>
+<div id="msg" role="status"><strong>Caricamento…</strong></div>
+
+<div id="reader" hidden>
+  <header id="bar">
+    <div class="row">
+      <span class="name" id="barname"></span>
+      <button class="btn icon" id="findBtn" type="button" aria-label="Cerca nel testo" aria-expanded="false" aria-controls="findPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+      <button class="btn icon" id="tocBtn" type="button" aria-label="Indice dei titoli" aria-expanded="false" aria-controls="tocPanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h16"/></svg></button>
+      <button class="btn primary" id="listen" type="button" aria-label="Ascolta l'articolo">&#9654;&#xFE0E; Ascolta</button>
+      <button class="btn" id="aa" type="button" aria-label="Aa: impostazioni di lettura" aria-expanded="false" aria-controls="panel">Aa</button>
+    </div>
+    <div id="player" hidden>
+      <button class="btn" id="tPrev" type="button" aria-label="Blocco precedente">&#8249;</button>
+      <button class="btn primary" id="tPlay" type="button">Pausa</button>
+      <button class="btn" id="tNext" type="button" aria-label="Blocco successivo">&#8250;</button>
+      <button class="btn" id="tStop" type="button">Stop</button>
+      <span class="rg"><button class="btn" id="tSlow" type="button" aria-label="Più lenta">−</button>
+      <span class="rate" id="tRate">1,0×</span>
+      <button class="btn" id="tFast" type="button" aria-label="Più veloce">+</button></span>
+    </div>
+    <div id="panel" hidden>
+      <div class="where" id="where"></div>
+      <div class="line"><label for="size">Grandezza</label><input type="range" id="size" min="15" max="26" step="1"></div>
+      <div class="line"><label>Carattere</label>
+        <span class="seg"><button type="button" id="fSerif" aria-pressed="true">Con grazie</button><button type="button" id="fSans" aria-pressed="false">Senza</button></span>
+      </div>
+      <div class="line"><label>Tema</label>
+        <span class="seg" id="themeSeg"><button type="button" data-theme="auto" aria-pressed="true">Auto</button><button type="button" data-theme="light" aria-pressed="false">Chiaro</button><button type="button" data-theme="sepia" aria-pressed="false">Seppia</button><button type="button" data-theme="dark" aria-pressed="false">Scuro</button></span>
+      </div>
+      <div class="line" id="voiceLine" hidden><label for="voice">Voce</label><select id="voice"></select></div>
+      <label class="btn filebtn" id="openLocal" hidden>Apri un altro file<input type="file" accept=".md,.txt,text/markdown,text/plain"></label>
+    </div>
+    <div id="tocPanel" hidden></div>
+    <div id="findPanel" hidden>
+      <form id="findForm" autocomplete="off">
+        <input type="search" id="q" placeholder="Cerca nel testo" aria-label="Cerca nel testo" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <span id="fcount" role="status" aria-live="polite"></span>
+        <button class="btn icon" id="fPrev" type="button" aria-label="Risultato precedente">&#8593;</button>
+        <button class="btn icon" id="fNext" type="button" aria-label="Risultato successivo">&#8595;</button>
+      </form>
+    </div>
+    <div id="prog"></div>
+  </header>
+  <main>
+    <article>
+      <h1 class="title" id="dtitle"></h1>
+      <p class="meta" id="dmeta"></p>
+      <div class="body" id="content"></div>
+    </article>
+  </main>
+</div>
+
+<footer class="versione">Gilberto Lacchia, 2026 &middot; v1.6.1</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.3.0/lib/marked.umd.min.js" integrity="sha512-A57+Wovzipsnxd8oRg6rlNe0p4X0jfyZN9+Fi1eBSXtaMD59OfgA/eoTT79G9JGwZfHkm83yLZPAuJNWZNTbJw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.0/purify.min.js" integrity="sha512-Z/YCHtdW4tN5E+7OHfnWROZQFSTZZTNyjTAkIpC0Vl/mR7C0brfaMExngNGoBaxyLzAuOsBYQAtwlHsirj8GIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  /* Elementi toccati a ogni scorrimento: cercati una volta sola. */
+  var elReader = $('#reader'), elBar = $('#bar'), elProg = $('#prog'), elPlayer = $('#player');
+  var LS = {
+    get: function(k, d){ try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+  /* Su schermi stretti 21 px lasciano circa 35 caratteri per riga: si parte da 19 (il cursore resta da 15 a 26). */
+  var DEFAULTS = { size: window.innerWidth <= 480 ? 19 : 21, font: 'serif', rate: 1, theme: 'auto' };
+  /* Le impostazioni salvate possono essere incomplete o di tipo sbagliato: si fondono con i valori predefiniti e si riportano nei limiti. */
+  function loadSettings(){
+    var saved = LS.get('leggi.settings.v2', null);
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+    var size = parseFloat(saved.size), rate = parseFloat(saved.rate);
+    var s = {
+      size: isFinite(size) ? Math.min(26, Math.max(15, Math.round(size))) : DEFAULTS.size,
+      font: saved.font === 'sans' ? 'sans' : DEFAULTS.font,
+      theme: /^(light|sepia|dark)$/.test(saved.theme) ? saved.theme : DEFAULTS.theme,
+      rate: isFinite(rate) ? Math.min(1.6, Math.max(0.6, Math.round(rate * 10) / 10)) : DEFAULTS.rate,
+      voices: {}
+    };
+    if (saved.voices && typeof saved.voices === 'object' && !Array.isArray(saved.voices)){
+      Object.keys(saved.voices).forEach(function(k){ if (typeof saved.voices[k] === 'string') s.voices[k] = saved.voices[k]; });
+    }
+    if (typeof saved.voice === 'string' && saved.voice && !s.voices.it) s.voices.it = saved.voice; /* versione precedente: una sola voce, italiana */
+    return s;
+  }
+  var settings = loadSettings();
+  var fileName = null, posKey = null;
+  var docLang = 'it', docWords = 0;
+  var localMode = false; /* true quando i file si scelgono dal dispositivo (nessun ?f= nel link) */
+
+  function box(title, text){
+    elReader.hidden = true;
+    var m = $('#msg'); m.hidden = false; m.textContent = '';
+    var s = document.createElement('strong'); s.textContent = title; m.appendChild(s);
+    if (text) m.appendChild(document.createTextNode(text));
+  }
+  /* Con i file locali un errore non deve lasciare in un vicolo cieco: sotto il messaggio c'è la via per sceglierne un altro. */
+  function message(title, text){
+    box(title, text);
+    if (localMode){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn again'; b.textContent = 'Scegli un altro file';
+      b.addEventListener('click', home); $('#msg').appendChild(b);
+    }
+  }
+
+  function applySettings(){
+    var r = document.documentElement.style;
+    r.setProperty('--fs', settings.size + 'px');
+    r.setProperty('--body-font', settings.font === 'sans' ? 'var(--sans)' : 'var(--serif)');
+    $('#size').value = settings.size;
+    $('#fSerif').setAttribute('aria-pressed', settings.font !== 'sans');
+    $('#fSans').setAttribute('aria-pressed', settings.font === 'sans');
+    if (settings.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', settings.theme);
+    Array.prototype.forEach.call(document.querySelectorAll('#themeSeg button'), function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === settings.theme));
+    });
+  }
+  function saveSettings(){ LS.set('leggi.settings.v2', settings); }
+
+  function clean(v){ return v.trim().replace(/^"(.*)"$/, '$1').replace(/^'(.*)'$/, '$1').replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, '$2'); }
+  function parseFM(block){
+    var meta = {}, key = null;
+    block.split('\n').forEach(function(line){
+      var m = line.match(/^([A-Za-z][\w -]*?):\s*(.*)$/);
+      var li = line.match(/^\s*-\s+(.*)$/);
+      if (m){
+        key = m[1].trim().toLowerCase();
+        var raw = m[2].trim(), il = raw.match(/^\[(?!\[)(.*)\]$/);
+        if (il && key !== 'title') meta[key] = il[1].split(',').map(clean).filter(Boolean); /* lista in linea: author: [A, B] */
+        else { var v = clean(raw); meta[key] = v === '' ? [] : v; }
+      }
+      else if (li && key){ if (!Array.isArray(meta[key])) meta[key] = meta[key] ? [meta[key]] : []; meta[key].push(clean(li[1])); }
+    });
+    return meta;
+  }
+  /* Il codice (blocchi e backtick) si mette al riparo con segnaposto: le sostituzioni sotto non devono toccarlo. */
+  function maskCode(t, store){
+    function put(s){ store.push(s); return '\uE000' + (store.length - 1) + '\uE001'; }
+    var out = [], fence = null, buf = [];
+    t.split('\n').forEach(function(line){
+      if (fence){
+        buf.push(line);
+        var c = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
+        if (c && c[1].charAt(0) === fence.ch && c[1].length >= fence.len){ out.push(put(buf.join('\n'))); fence = null; buf = []; }
+      } else {
+        /* CommonMark: la riga di apertura con backtick non può contenerne altri («```codice```» è codice in linea). */
+        var o = line.match(/^ {0,3}(`{3,})[^`]*$/) || line.match(/^ {0,3}(~{3,})/);
+        if (o){ fence = { ch: o[1].charAt(0), len: o[1].length }; buf = [line]; }
+        else out.push(line);
+      }
+    });
+    if (fence) out.push(put(buf.join('\n')));
+    return out.join('\n').replace(/(`+)(?!`)([^\n]*?[^`\n])\1(?!`)/g, put);
+  }
+  function unmaskCode(t, store){ return t.replace(/\uE000(\d+)\uE001/g, function(_, i){ return store[+i]; }); }
+  function plainInline(s){
+    return s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/(\*\*|__|\*|`)/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function normTitle(s){ return s.toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function prepare(raw){
+    var t = String(raw).replace(/^\uFEFF/, '').normalize('NFC').replace(/\r\n?/g, '\n');
+    var meta = {};
+    var m = t.match(/^---\n([\s\S]*?)\n---[ \t]*(\n|$)/);
+    if (m){ t = t.slice(m[0].length); meta = parseFM(m[1]); }
+    var store = [];
+    t = maskCode(t, store);
+    t = t.replace(/<iframe[\s\S]*?<\/iframe>/gi, '');
+    t = t.replace(/\[Torna all.inizio\]\(#[^)]*\)/gi, '');
+    t = t.replace(/!\[\[[^\]]*\]\]/g, '');
+    t = t.replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, '$2').replace(/\[\[([^\]]*)\]\]/g, '$1');
+    t = t.replace(/==(\S(?:[^=\n]*?\S)?)==/g, '<mark>$1</mark>'); /* niente spazi ai bordi: «a == b == c» non è un'evidenziazione */
+    /* Callout Obsidian: la riga «> [!note] Titolo» diventa il titolo in grassetto su riga propria; senza titolo la riga sparisce. */
+    t = t.replace(/^([ \t]*>)[ \t]*\[![A-Za-z-]+\][+-]?[ \t]*(.*)(\n|$)/gm, function(_, q, title, nl){
+      title = title.trim();
+      return title ? q + ' **' + title + '**\n' + q + nl : '';
+    });
+    /* Titolo: dal frontmatter, altrimenti dal primo «# ...». Se coincide con quel «# ...», la riga si toglie dal corpo (non va letta due volte). */
+    var h1 = t.match(/^#[ \t]+(.+?)[ \t]*$/m);
+    var h1txt = h1 ? plainInline(unmaskCode(h1[1], store)) : ''; /* il codice in linea del titolo va riportato prima di togliere i backtick */
+    var title = (typeof meta.title === 'string' && meta.title) || h1txt || 'Lettura';
+    if (h1 && h1txt && normTitle(h1txt) === normTitle(title)){
+      t = t.slice(0, h1.index) + t.slice(h1.index + h1[0].length).replace(/^\n/, '');
+    }
+    return { meta: meta, body: unmaskCode(t, store), title: title };
+  }
+  /* Un .txt che in realtà è un clipping rinominato (frontmatter o titoli #) si legge come Markdown; altrimenti è testo semplice. */
+  function isPlainText(name, raw){
+    if (!/\.txt$/i.test(name)) return false;
+    var t = String(raw).replace(/^\uFEFF/, '');
+    return !(/^---[ \t]*\r?\n/.test(t) || /^#{1,6}[ \t]+\S/m.test(t));
+  }
+  function plainParagraphs(raw){
+    var t = String(raw).replace(/^\uFEFF/, '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/^[ \t]+$/gm, '');
+    return t.split(/\n{2,}/).map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+  function fmtDate(s){
+    var m = String(Array.isArray(s) ? s[0] : s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    try { return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }); } catch(e){ return ''; }
+  }
+
+  function progress(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var r = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    elProg.style.transform = 'scaleX(' + r + ')';
+    return r;
+  }
+  /* «Dove sono»: percentuale letta e minuti alla fine, nel pannello Aa. */
+  function updateWhere(){
+    var r = progress(), el = $('#where');
+    if (r >= 0.98) el.textContent = 'Sei alla fine del testo';
+    else el.textContent = 'Letto il ' + Math.round(r * 100) + '% · circa ' + Math.max(1, Math.round(docWords * (1 - r) / 200)) + ' min alla fine';
+  }
+  /* Si riparte da pulito: voce, ricerca e pannelli del documento precedente. */
+  function resetReader(){
+    if (tts.on) stopTts();
+    clearFind(); $('#q').value = ''; $('#fcount').textContent = '';
+    hl = null;
+  }
+
+  /* Hook di DOMPurify registrato una volta sola: i link esterni si aprono in una nuova scheda. */
+  if (window.DOMPurify) DOMPurify.addHook('afterSanitizeAttributes', function(node){
+    if (node.tagName === 'A' && /^https?:/i.test(node.getAttribute('href') || '')){
+      node.setAttribute('target', '_blank'); node.setAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  function show(raw){
+    var content = $('#content'), title, meta = {};
+    var plain = isPlainText(fileName, raw);
+    resetReader();
+    if (plain){
+      var paras = plainParagraphs(raw);
+      if (!paras.length){ message('Il file è vuoto.'); return; }
+      content.textContent = '';
+      paras.forEach(function(s){ var el = document.createElement('p'); el.textContent = s; content.appendChild(el); });
+      title = fileName.replace(/\.txt$/i, '').replace(/[-_]+/g, ' ').trim() || 'Lettura';
+    } else {
+      /* Gli strumenti di lettura servono solo al Markdown: un .txt semplice si apre anche senza rete. */
+      if (!window.marked || !window.DOMPurify){ message('Non riesco a caricare gli strumenti di lettura.', 'Controlla la connessione e riprova.'); return; }
+      var p = prepare(raw);
+      if (!p.body.trim()){ message('Il file è vuoto.'); return; }
+      meta = p.meta; title = p.title;
+      content.innerHTML = DOMPurify.sanitize(marked.parse(p.body, { gfm: true }));
+      Array.prototype.forEach.call(content.querySelectorAll('table'), function(t){
+        var w = document.createElement('div'); w.className = 'tw'; t.parentNode.insertBefore(w, t); w.appendChild(t);
+      });
+    }
+    content.classList.toggle('plain', plain);
+    Array.prototype.forEach.call(content.querySelectorAll('img'), function(img){ img.decoding = 'async'; }); /* niente scatti mentre si scorre; il caricamento resta immediato per il ripristino della posizione */
+
+    /* Lingua del documento (campo lang del frontmatter, predefinita italiano): sillabazione e voce di lettura. */
+    var l = typeof (meta.lang || meta.language) === 'string' ? (meta.lang || meta.language).trim() : '';
+    docLang = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(l) ? l : 'it';
+    document.querySelector('article').lang = docLang;
+    if (HAS_TTS) fillVoices();
+
+    var words = (content.textContent.match(/\S+/g) || []).length;
+    docWords = words;
+    $('#openLocal').hidden = !localMode;
+    $('#dtitle').textContent = title;
+    $('#barname').textContent = title;
+    document.title = title;
+
+    var dm = $('#dmeta'); dm.textContent = '';
+    function add(txt){ var s = document.createElement('span'); s.textContent = txt; dm.appendChild(s); }
+    var authors = meta.author; if (authors && !Array.isArray(authors)) authors = [authors];
+    if (authors && authors.length) add(authors.join(', '));
+    var d = fmtDate(meta.created || meta.published || meta.date); if (d) add(d);
+    add(words.toLocaleString('it-IT') + (words === 1 ? ' parola' : ' parole') + ' · circa ' + Math.max(1, Math.round(words / 200)) + ' min di lettura');
+
+    /* Link all'originale: campo source (clipping di Obsidian) o url/link/original del frontmatter; solo indirizzi http(s), su riga propria sotto il tempo di lettura. */
+    var src = '';
+    ['source', 'url', 'link', 'original', 'originale'].some(function(k){
+      var v = Array.isArray(meta[k]) ? meta[k][0] : meta[k];
+      if (typeof v === 'string' && /^https?:\/\/\S+$/i.test(v.trim())){ src = v.trim(); return true; }
+      return false;
+    });
+    if (src){
+      var host = ''; try { host = new URL(src).hostname.replace(/^www\./, ''); } catch(e){}
+      if (host){
+        var row = document.createElement('span'); row.className = 'src';
+        var a = document.createElement('a'); a.href = src; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = 'Originale: ' + host;
+        row.appendChild(a); dm.appendChild(row);
+      }
+    }
+
+    $('#msg').hidden = true;
+    elReader.hidden = false;
+    buildToc();
+    closePanels();
+    setBar(false); lastY = 0;
+    window.scrollTo(0, 0); /* un documento nuovo parte dall'alto, poi si ripristina la sua posizione */
+
+    /* Posizione di lettura: si ripristina e si ripete quando le immagini finiscono di caricare, finché non si tocca lo schermo. */
+    var pos = LS.get(posKey, 0), touched = false;
+    if (typeof pos !== 'number' || !isFinite(pos)) pos = 0;
+    ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(function(ev){
+      window.addEventListener(ev, function(){ touched = true; }, { passive: true, once: true });
+    });
+    function restore(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, pos > 0 && max > 0 ? pos * max : 0);
+      lastY = window.scrollY; /* il salto di ripristino non conta come scorrimento dell'utente */
+      progress();
+    }
+    requestAnimationFrame(restore);
+    if (pos > 0) Array.prototype.forEach.call(content.querySelectorAll('img'), function(img){
+      if (!img.complete) img.addEventListener('load', function(){ if (!touched) restore(); });
+    });
+  }
+
+  /* Barra a scomparsa: giù la nasconde, su la mostra. Resta sempre visibile con un pannello o il player aperti, in cima alla pagina e se riceve il focus da tastiera. */
+  var lastY = 0;
+  var PANELS = [{ p: '#panel', b: '#aa' }, { p: '#tocPanel', b: '#tocBtn' }, { p: '#findPanel', b: '#findBtn' }];
+  PANELS.forEach(function(x){ x.pe = $(x.p); });
+  function setBar(away){ elBar.classList.toggle('away', away); }
+  function anyOpen(){
+    return !elPlayer.hidden || PANELS.some(function(x){ return !x.pe.hidden; });
+  }
+  function onScrollBar(){
+    var y = window.scrollY;
+    if (y <= 40 || anyOpen()){ setBar(false); lastY = y; return; }
+    if (y + window.innerHeight >= document.documentElement.scrollHeight - 2) return; /* fondo pagina: il rimbalzo di iOS non deve riaprirla */
+    var dy = y - lastY;
+    if (Math.abs(dy) < 8) return;
+    setBar(dy > 0); lastY = y;
+  }
+  elBar.addEventListener('focusin', function(){ setBar(false); });
+
+  /* Lo scorrimento si elabora una volta per fotogramma, anche sugli schermi a 120 Hz. */
+  var saveTimer = null, ticking = false;
+  function onScroll(){
+    ticking = false;
+    if (elReader.hidden) return;
+    var r = progress();
+    onScrollBar();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){ LS.set(posKey, r); }, 400);
+  }
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true; requestAnimationFrame(onScroll);
+  }, { passive: true });
+  window.addEventListener('resize', function(){ if (!elReader.hidden) progress(); }); /* cambio di orientamento */
+
+  /* Pannelli della barra (Aa, indice, ricerca): uno solo aperto per volta. */
+  function closeOne(x){
+    if (x.pe.hidden) return;
+    x.pe.hidden = true; $(x.b).setAttribute('aria-expanded', 'false');
+    if (x.p === '#findPanel') clearFind();
+  }
+  function closePanels(except){
+    PANELS.forEach(function(x){ if (x.p !== except) closeOne(x); });
+  }
+  function togglePanel(p, b){
+    var opening = $(p).hidden;
+    closePanels(opening ? p : null);
+    $(p).hidden = !opening; $(b).setAttribute('aria-expanded', String(opening));
+    if (opening) setBar(false);
+    if (!opening && p === '#findPanel') clearFind();
+    return opening;
+  }
+  $('#aa').addEventListener('click', function(){ if (togglePanel('#panel', '#aa')) updateWhere(); });
+  $('#tocBtn').addEventListener('click', function(){ if (togglePanel('#tocPanel', '#tocBtn')) markToc(); });
+  /* Un tocco sul testo chiude Aa e l'indice (la ricerca resta aperta); Esc chiude il pannello aperto e riporta il focus sul suo pulsante. */
+  $('article').addEventListener('click', function(){
+    PANELS.forEach(function(x){ if (x.p !== '#findPanel') closeOne(x); });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    for (var i = 0; i < PANELS.length; i++){
+      if (!PANELS[i].pe.hidden){ e.preventDefault(); closePanels(); $(PANELS[i].b).focus(); return; }
+    }
+  });
+  $('#findBtn').addEventListener('click', function(){
+    if (togglePanel('#findPanel', '#findBtn')){ var q = $('#q'); q.focus(); q.select(); runFind(q.value); }
+  });
+  $('#size').addEventListener('input', function(e){ settings.size = +e.target.value; applySettings(); saveSettings(); });
+  $('#fSerif').addEventListener('click', function(){ settings.font = 'serif'; applySettings(); saveSettings(); });
+  $('#fSans').addEventListener('click', function(){ settings.font = 'sans'; applySettings(); saveSettings(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#themeSeg button'), function(b){
+    b.addEventListener('click', function(){ settings.theme = b.getAttribute('data-theme'); applySettings(); saveSettings(); });
+  });
+  applySettings();
+
+  /* Indice dei titoli: h1-h3 del documento, rientro relativo al livello più alto presente. */
+  var toc = [];
+  function buildToc(){
+    var tp = $('#tocPanel'), hs = Array.prototype.slice.call(document.querySelectorAll('#content h1,#content h2,#content h3'));
+    tp.textContent = ''; toc = [];
+    hs = hs.filter(function(h){ return h.textContent.trim(); });
+    $('#tocBtn').hidden = hs.length < 2;
+    if (hs.length < 2) return;
+    var top = Math.min.apply(null, hs.map(function(h){ return +h.tagName.charAt(1); }));
+    hs.forEach(function(h){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'l' + Math.min(2, +h.tagName.charAt(1) - top);
+      b.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+      b.addEventListener('click', function(){ closePanels(); h.scrollIntoView({ block: 'start' }); });
+      tp.appendChild(b); toc.push({ h: h, b: b });
+    });
+  }
+  /* All'apertura dell'indice: evidenzia il titolo della sezione che si sta leggendo e lo porta al centro del pannello. */
+  function markToc(){
+    var cur = -1, tp = $('#tocPanel');
+    toc.forEach(function(t, i){ if (t.h.getBoundingClientRect().top <= 90) cur = i; });
+    toc.forEach(function(t, i){ t.b.classList.toggle('cur', i === cur); if (i === cur) t.b.setAttribute('aria-current', 'true'); else t.b.removeAttribute('aria-current'); });
+    if (cur >= 0){
+      var b = toc[cur].b;
+      tp.scrollTop = b.getBoundingClientRect().top - tp.getBoundingClientRect().top + tp.scrollTop - (tp.clientHeight - b.offsetHeight) / 2;
+    }
+  }
+  /* Link interni del documento ([testo](#sezione)): marked non mette gli id sui titoli, quindi si cerca il titolo per «slug» (stile GitHub). */
+  var NOPUNCT; try { NOPUNCT = new RegExp('[^\\p{L}\\p{N}\\s_-]', 'gu'); } catch(e){ NOPUNCT = /[^\w\s-]/g; }
+  function slug(s){ return String(s).normalize('NFC').toLowerCase().replace(NOPUNCT, '').trim().replace(/\s+/g, '-'); }
+  $('#content').addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    var frag = a.getAttribute('href').slice(1);
+    try { frag = decodeURIComponent(frag); } catch(err){}
+    var want = slug(frag);
+    if (!want) return;
+    var hs = this.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for (var i = 0; i < hs.length; i++){
+      if (slug(hs[i].textContent) === want){ hs[i].scrollIntoView({ block: 'start' }); return; }
+    }
+  });
+
+  /* Ricerca nel testo: senza distinguere maiuscole e accenti. Trova le parole dentro un solo elemento (non a cavallo di grassetti o link). */
+  var find = { hits: [], i: -1, timer: null, last: null };
+  function fold(s){
+    if (!/[^\x00-\x7f]/.test(s)) return s.toLowerCase(); /* solo ASCII: stessa lunghezza, tutto in codice nativo */
+    var o = '';
+    for (var i = 0; i < s.length; i++){
+      var code = s.charCodeAt(i);
+      if (code < 128){ o += (code >= 65 && code <= 90) ? String.fromCharCode(code + 32) : s.charAt(i); continue; }
+      var c = s.charAt(i).normalize('NFD').charAt(0).toLowerCase();
+      o += c.length === 1 ? c : s.charAt(i); /* sempre un carattere per carattere: gli indici restano validi sul testo originale */
+    }
+    return o;
+  }
+  function clearFind(){
+    var parents = [];
+    find.hits.forEach(function(s){
+      var p = s.parentNode; if (!p) return;
+      while (s.firstChild) p.insertBefore(s.firstChild, s);
+      p.removeChild(s);
+      if (parents.indexOf(p) < 0) parents.push(p);
+    });
+    parents.forEach(function(p){ p.normalize(); });
+    find.hits = []; find.i = -1;
+  }
+  function findCount(){
+    var q = $('#q').value.trim(), c = $('#fcount');
+    c.textContent = find.hits.length ? (find.i + 1) + ' / ' + find.hits.length + (find.hits.length >= 1500 ? '+' : '') : (q.length >= 2 ? 'Nessuno' : '');
+  }
+  function runFind(raw){
+    clearFind(); find.last = raw;
+    var q = fold(raw.trim().normalize('NFC'));
+    if (q.length < 2){ findCount(); return; }
+    var walker = document.createTreeWalker($('#content'), NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walker.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
+    for (var k = 0; k < nodes.length && find.hits.length < 1500; k++){
+      var node = nodes[k], text = node.nodeValue, f = fold(text), at = f.indexOf(q), pos = 0;
+      if (at < 0) continue;
+      var frag = document.createDocumentFragment();
+      while (at >= 0 && find.hits.length < 1500){
+        if (at > pos) frag.appendChild(document.createTextNode(text.slice(pos, at)));
+        var s = document.createElement('span'); s.className = 'hit'; s.textContent = text.slice(at, at + q.length);
+        frag.appendChild(s); find.hits.push(s);
+        pos = at + q.length; at = f.indexOf(q, pos);
+      }
+      if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    }
+    if (find.hits.length) goHit(0); else findCount();
+  }
+  function goHit(i){
+    if (!find.hits.length) return;
+    if (find.i >= 0 && find.hits[find.i]) find.hits[find.i].classList.remove('cur');
+    find.i = (i + find.hits.length) % find.hits.length;
+    var h = find.hits[find.i]; h.classList.add('cur');
+    h.scrollIntoView({ block: 'center' });
+    findCount();
+  }
+  $('#q').addEventListener('input', function(e){ clearTimeout(find.timer); var v = e.target.value; find.timer = setTimeout(function(){ runFind(v); }, 180); });
+  $('#q').addEventListener('keydown', function(e){
+    /* Invio prima che scada la pausa di digitazione: si cerca il testo appena scritto, non si salta al risultato della ricerca vecchia. */
+    if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(find.timer); if (this.value !== find.last) runFind(this.value); else goHit(find.i + (e.shiftKey ? -1 : 1)); if (window.matchMedia('(pointer:coarse)').matches) this.blur(); }
+  });
+  $('#findForm').addEventListener('submit', function(e){ e.preventDefault(); });
+  $('#fNext').addEventListener('click', function(){ goHit(find.i + 1); });
+  $('#fPrev').addEventListener('click', function(){ goHit(find.i - 1); });
+
+  /* Lettura ad alta voce con la sintesi vocale del dispositivo, un blocco alla volta. */
+  var synth = window.speechSynthesis;
+  var HAS_TTS = !!(synth && window.SpeechSynthesisUtterance);
+  var tts = { segs: [], k: 0, on: false, paused: false, gen: 0, cur: null, lock: null };
+  if (!HAS_TTS) $('#listen').hidden = true;
+
+  function ownText(el){
+    var c = el.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('ul,ol,table,pre'), function(n){ n.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function chunks(text){
+    var words = text.split(' '), out = [], cur = '';
+    words.forEach(function(w){
+      cur = cur ? cur + ' ' + w : w;
+      if ((cur.length > 160 && /[.!?;:]$/.test(w)) || cur.length > 300){ out.push(cur); cur = ''; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function collect(){
+    var segs = [];
+    function addEl(el, text){ chunks(text).forEach(function(c){ segs.push({ el: el, text: c }); }); }
+    addEl($('#dtitle'), $('#dtitle').textContent);
+    Array.prototype.forEach.call(document.querySelectorAll('#content h1,#content h2,#content h3,#content h4,#content h5,#content h6,#content p,#content li'), function(el){
+      if (el.closest('table,pre')) return;
+      if (el.tagName === 'P' && el.closest('li')) return;
+      var t = ownText(el);
+      if (t) addEl(el, t);
+    });
+    return segs;
+  }
+  var hl = null;
+  var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function mark(el){
+    if (el && el === hl) return; /* stesso blocco (paragrafo lungo diviso in più pezzi): non riportare lo schermo se chi legge ha scorso */
+    if (hl) hl.classList.remove('reading');
+    hl = el;
+    if (!el) return;
+    el.classList.add('reading');
+    var r = el.getBoundingClientRect();
+    if (r.top < elBar.getBoundingClientRect().bottom + 12 || r.bottom > window.innerHeight - 40) el.scrollIntoView({ block: 'center', behavior: RM && RM.matches ? 'auto' : 'smooth' });
+  }
+  var LANG_FULL = { it: 'it-IT', en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' };
+  function lang2(){ return docLang.slice(0, 2).toLowerCase(); }
+  function voices(){ var p = lang2(); return synth.getVoices().filter(function(v){ return (v.lang || '').slice(0, 2).toLowerCase() === p; }); }
+  function pickVoice(){
+    var vs = voices();
+    return vs.filter(function(v){ return v.voiceURI === settings.voices[lang2()]; })[0]
+      || vs.filter(function(v){ return /premium|enhanced|natural/i.test(v.name); })[0]
+      || vs.filter(function(v){ return v.localService; })[0] || vs[0] || null;
+  }
+  function fillVoices(){
+    var vs = voices(), sel = $('#voice');
+    sel.textContent = '';
+    vs.forEach(function(v){ var o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name; sel.appendChild(o); });
+    var p = pickVoice(); if (p) sel.value = p.voiceURI;
+    $('#voiceLine').hidden = vs.length < 2;
+  }
+  function updatePlayer(){
+    $('#tPlay').textContent = tts.paused ? 'Riprendi' : 'Pausa';
+    $('#tRate').textContent = settings.rate.toFixed(1).replace('.', ',') + '×';
+  }
+  function showPlayer(on){
+    elPlayer.hidden = !on; $('#listen').hidden = on || !HAS_TTS;
+    document.body.classList.toggle('tts-on', on);
+    if (on) setBar(false);
+  }
+  function wake(on){
+    try {
+      if (!on){ if (tts.lock){ tts.lock.release(); tts.lock = null; } return; }
+      if (navigator.wakeLock && !tts.lock){
+        navigator.wakeLock.request('screen').then(function(l){ tts.lock = l; l.addEventListener('release', function(){ tts.lock = null; }); }).catch(function(){});
+      }
+    } catch(e){}
+  }
+  function speakSeg(){
+    if (!tts.on || tts.paused) return;
+    if (tts.k >= tts.segs.length){ stopTts(); return; }
+    var s = tts.segs[tts.k], gen = tts.gen, k = tts.k;
+    mark(s.el);
+    var u = new SpeechSynthesisUtterance(s.text);
+    u.lang = docLang.indexOf('-') > 0 ? docLang : (LANG_FULL[lang2()] || docLang); /* en-GB nel frontmatter resta en-GB */
+    u.rate = settings.rate;
+    var v = pickVoice(); if (v){ u.voice = v; u.lang = v.lang; }
+    u.onend = function(){ if (tts.on && !tts.paused && tts.gen === gen && tts.k === k){ tts.k++; speakSeg(); } };
+    u.onerror = function(e){
+      if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+      if (tts.on && !tts.paused && tts.gen === gen && tts.k === k){ tts.k++; speakSeg(); }
+    };
+    tts.cur = u;
+    synth.speak(u);
+    updatePlayer();
+  }
+  /* Su Safari mobile cancel() e speak() nello stesso istante fanno saltare o ammutolire il primo blocco: si lascia una breve pausa, e un clic più recente annulla il riavvio. */
+  function speakLater(){ var g = tts.gen; setTimeout(function(){ if (tts.gen === g) speakSeg(); }, 70); }
+  /* Con la voce in pausa o ferma non c'è nulla da annullare: speak() resta dentro il gesto dell'utente (Safari iOS lo pretende), come in startTts. */
+  function restartHere(){
+    tts.gen++;
+    if (synth.speaking || synth.pending){ synth.cancel(); speakLater(); } else speakSeg();
+  }
+  /* Blocco precedente/successivo. «Precedente» torna all'inizio del blocco in corso e, se già lì, al blocco prima. */
+  function jump(d){
+    var n = tts.segs.length, k = tts.k;
+    if (!n) return;
+    var el = tts.segs[k].el;
+    if (d > 0){
+      while (k < n && tts.segs[k].el === el) k++;
+      if (k >= n) return;
+    } else {
+      var start = k; while (start > 0 && tts.segs[start - 1].el === el) start--;
+      if (start < k) k = start;
+      else if (start > 0){ var pe = tts.segs[start - 1].el; k = start - 1; while (k > 0 && tts.segs[k - 1].el === pe) k--; }
+      else return;
+    }
+    tts.k = k; tts.paused = false; wake(true); updatePlayer(); restartHere();
+  }
+  /* Primo blocco che inizia sullo schermo sotto la barra; se nessuno inizia lì, quello che la attraversa. */
+  function visibleStart(){
+    var bb = elBar.getBoundingClientRect().bottom, vh = window.innerHeight, across = -1;
+    for (var i = 0; i < tts.segs.length; i++){
+      var r = tts.segs[i].el.getBoundingClientRect();
+      if (r.top >= bb - 2 && r.top < vh) return i;
+      if (across < 0 && r.bottom > bb) across = i;
+    }
+    return across < 0 ? 0 : across;
+  }
+  function startTts(){
+    tts.segs = collect();
+    tts.k = visibleStart();
+    tts.on = true; tts.paused = false; tts.gen++;
+    wake(true); showPlayer(true); updatePlayer();
+    /* Al primo avvio non c'è nulla da annullare: speak() resta dentro il gesto dell'utente, come chiede Safari iOS. */
+    if (synth.speaking || synth.pending){ synth.cancel(); speakLater(); } else speakSeg();
+  }
+  function pauseTts(){ tts.paused = true; tts.gen++; synth.cancel(); wake(false); updatePlayer(); }
+  function resumeTts(){
+    var cur = tts.segs[tts.k];
+    if (cur){
+      var r = cur.el.getBoundingClientRect(), bb = elBar.getBoundingClientRect().bottom;
+      if (r.bottom < bb || r.top > window.innerHeight) tts.k = visibleStart();
+    }
+    tts.paused = false; wake(true); updatePlayer(); restartHere();
+  }
+  function stopTts(){ tts.on = false; tts.paused = false; tts.gen++; synth.cancel(); mark(null); wake(false); tts.k = 0; showPlayer(false); }
+  function setRate(d){
+    settings.rate = Math.min(1.6, Math.max(0.6, Math.round((settings.rate + d) * 10) / 10));
+    saveSettings(); updatePlayer();
+    if (tts.on && !tts.paused) restartHere();
+  }
+
+  if (HAS_TTS){
+    fillVoices();
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', fillVoices); else synth.onvoiceschanged = fillVoices;
+    $('#listen').addEventListener('click', startTts);
+    $('#tPlay').addEventListener('click', function(){ if (tts.paused) resumeTts(); else pauseTts(); });
+    $('#tStop').addEventListener('click', stopTts);
+    $('#tPrev').addEventListener('click', function(){ jump(-1); });
+    $('#tNext').addEventListener('click', function(){ jump(1); });
+    /* Tocco su un blocco con la lettura attiva (anche in pausa): la voce riparte da lì. Non vale per link, selezioni di testo, tabelle e codice. */
+    $('#content').addEventListener('click', function(e){
+      if (!tts.on || e.target.closest('a')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).length) return;
+      var k = -1;
+      for (var el = e.target; el && el !== this && k < 0; el = el.parentElement){
+        for (var i = 0; i < tts.segs.length; i++){ if (tts.segs[i].el === el){ k = i; break; } }
+      }
+      if (k < 0) return;
+      tts.k = k; tts.paused = false; wake(true); updatePlayer(); restartHere();
+    });
+    $('#tSlow').addEventListener('click', function(){ setRate(-0.1); });
+    $('#tFast').addEventListener('click', function(){ setRate(0.1); });
+    $('#voice').addEventListener('change', function(e){ settings.voices[lang2()] = e.target.value; saveSettings(); if (tts.on && !tts.paused) restartHere(); });
+    /* Schermo spento: la lettura non si ferma da sé. Al ritorno si riprende il blocco schermo e, se il sistema ha zittito la voce, il lettore passa onestamente a «Riprendi». */
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden || !tts.on || tts.paused) return;
+      wake(true);
+      if (!synth.speaking && !synth.pending) pauseTts();
+    });
+    window.addEventListener('pagehide', function(){ synth.cancel(); });
+    updatePlayer();
+  }
+
+  /* Il nome file arriva dal link (?f=...). Solo un nome semplice, nella stessa cartella della pagina. */
+  var f = new URLSearchParams(location.search).get('f');
+  function decode(buf){
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch(e){ return new TextDecoder('windows-1252').decode(buf); } /* file non UTF-8, tipico di certi .txt */
+  }
+  /* File del dispositivo: letto sul posto, non viene caricato da nessuna parte. */
+  function openLocal(file){
+    resetReader();
+    if (!/\.(md|txt)$/i.test(file.name)){ message('Posso aprire solo file .md o .txt.'); return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      fileName = file.name; posKey = 'leggi.pos.locale.' + file.name;
+      try { show(decode(rd.result)); }
+      catch(e){ message('Non riesco a mostrare questo documento.', 'Il file è stato letto ma la pagina ha avuto un errore: riprova, o segnalalo.'); }
+    };
+    rd.onerror = function(){ message('Non riesco a leggere questo file.'); };
+    rd.readAsArrayBuffer(file);
+  }
+  function onPick(e){
+    var inp = e.target, file = inp.files && inp.files[0];
+    inp.value = ''; /* lo stesso file si può riscegliere */
+    if (file){ localMode = true; openLocal(file); }
+  }
+  $('#openLocal input').addEventListener('change', onPick);
+
+  /* Schermata iniziale (nessun ?f= nel link): nome di un file del sito oppure file del dispositivo. Ci si torna anche dopo un errore. */
+  function home(){
+    localMode = true;
+    box('Lettore MD', 'Per aprire un documento già caricato su questo sito, scrivi qui solo il nome del file (non un indirizzo web).');
+    var form = document.createElement('form'), inp = document.createElement('input'), go = document.createElement('button');
+    inp.type = 'text'; inp.placeholder = 'nome-del-file.md'; inp.setAttribute('aria-label', 'Nome del file');
+    inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off'); inp.spellcheck = false;
+    go.type = 'submit'; go.className = 'btn primary'; go.textContent = 'Apri dal sito';
+    form.appendChild(inp); form.appendChild(go); $('#msg').appendChild(form);
+    form.addEventListener('submit', function(e){ e.preventDefault(); var v = inp.value.trim(); if (v) location.search = '?f=' + encodeURIComponent(v); });
+    var alt = document.createElement('p'); alt.className = 'alt'; alt.textContent = 'Oppure apri un file salvato su questo dispositivo (resta qui, non viene inviato). Non si possono aprire indirizzi di file online.';
+    var lab = document.createElement('label'), pick = document.createElement('input');
+    lab.className = 'btn filebtn'; lab.appendChild(document.createTextNode('Scegli un file .md o .txt'));
+    pick.type = 'file'; pick.accept = '.md,.txt,text/markdown,text/plain'; lab.appendChild(pick);
+    $('#msg').appendChild(alt); $('#msg').appendChild(lab);
+    pick.addEventListener('change', onPick);
+  }
+  if (!f){ home(); return; }
+  if (!/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,120}\.(md|txt)$/i.test(f) || f.indexOf('..') !== -1){ message('Nome del file non valido.'); return; }
+  fileName = f; posKey = 'leggi.pos.' + f;
+
+  fetch(f, { cache: 'no-cache' }).then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.arrayBuffer();
+  }).then(function(buf){
+    var text = decode(buf);
+    try { show(text); }
+    catch(e){ message('Non riesco a mostrare questo documento.', 'Il file è stato trovato ma la pagina ha avuto un errore: riprova, o segnalalo.'); }
+  }).catch(function(){
+    message('Questo documento non è più disponibile.', 'Il link può essere scaduto, oppure il nome del file è sbagliato.');
+  });
+})();
+</script>
+</body>
+</html>

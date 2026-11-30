@@ -9,7 +9,7 @@
 <title>Lettore MD</title>
 <script>
 /* Tema scelto a mano: applicato subito, prima del disegno, per evitare il lampo del tema sbagliato. */
-try { var th = (JSON.parse(localStorage.getItem('leggi.settings.v2')) || {}).theme; if (/^(light|sepia|dark)$/.test(th)) document.documentElement.setAttribute('data-theme', th); } catch(e){}
+try { var th = (JSON.parse(localStorage.getItem('leggi.settings.v2')) || {}).theme; if (/^(light|sepia|green|dark)$/.test(th)) document.documentElement.setAttribute('data-theme', th); } catch(e){}
 </script>
 <style>
 /* Pagina di lettura: legge un file Markdown della stessa cartella, indicato nel link come ?f=nome-file.md */
@@ -28,6 +28,7 @@ try { var th = (JSON.parse(localStorage.getItem('leggi.settings.v2')) || {}).the
 }
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="sepia"]{color-scheme:light;--bg:#f4ecd8;--surface:#fbf5e6;--fg:#3b2f1e;--muted:#6f5f47;--line:#decfae;--accent:#8b4a1b;--accent-fg:#ffffff;--mark:#f3d98a;--hit:#f0c75e;--hl:#ecdcae}
+:root[data-theme="green"]{color-scheme:light;--bg:#e4eedd;--surface:#eef5e8;--fg:#1f2b20;--muted:#56665a;--line:#c8d9c1;--accent:#2d6a45;--accent-fg:#ffffff;--mark:#f1e29e;--hit:#ebd26c;--hl:#d2e5cb}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#101417;--surface:#171d21;--fg:#e5e9ec;--muted:#9aa5ad;--line:#293238;--accent:#5fc7bb;--accent-fg:#0a1917;--mark:#5b4b14;--hit:#7a5c00;--hl:#1e3c38}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -147,7 +148,7 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
         <span class="seg"><button type="button" id="fSerif" aria-pressed="true">Con grazie</button><button type="button" id="fSans" aria-pressed="false">Senza</button></span>
       </div>
       <div class="line"><label>Tema</label>
-        <span class="seg" id="themeSeg"><button type="button" data-theme="auto" aria-pressed="true">Auto</button><button type="button" data-theme="light" aria-pressed="false">Chiaro</button><button type="button" data-theme="sepia" aria-pressed="false">Seppia</button><button type="button" data-theme="dark" aria-pressed="false">Scuro</button></span>
+        <span class="seg" id="themeSeg"><button type="button" data-theme="auto" aria-pressed="true">Auto</button><button type="button" data-theme="light" aria-pressed="false">Chiaro</button><button type="button" data-theme="sepia" aria-pressed="false">Seppia</button><button type="button" data-theme="green" aria-pressed="false">Verde</button><button type="button" data-theme="dark" aria-pressed="false">Scuro</button></span>
       </div>
       <div class="line" id="voiceLine" hidden><label for="voice">Voce</label><select id="voice"></select></div>
       <label class="btn filebtn" id="openLocal" hidden>Apri un altro file<input type="file" accept=".md,.txt,text/markdown,text/plain"></label>
@@ -172,7 +173,7 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
   </main>
 </div>
 
-<footer class="versione">Gilberto Lacchia, 2026 &middot; v1.6.2</footer>
+<footer class="versione">Gilberto Lacchia, 2026 &middot; v1.7.0</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.3.0/lib/marked.umd.min.js" integrity="sha512-A57+Wovzipsnxd8oRg6rlNe0p4X0jfyZN9+Fi1eBSXtaMD59OfgA/eoTT79G9JGwZfHkm83yLZPAuJNWZNTbJw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.0/purify.min.js" integrity="sha512-Z/YCHtdW4tN5E+7OHfnWROZQFSTZZTNyjTAkIpC0Vl/mR7C0brfaMExngNGoBaxyLzAuOsBYQAtwlHsirj8GIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -195,7 +196,7 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
     var s = {
       size: isFinite(size) ? Math.min(26, Math.max(15, Math.round(size))) : DEFAULTS.size,
       font: saved.font === 'sans' ? 'sans' : DEFAULTS.font,
-      theme: /^(light|sepia|dark)$/.test(saved.theme) ? saved.theme : DEFAULTS.theme,
+      theme: /^(light|sepia|green|dark)$/.test(saved.theme) ? saved.theme : DEFAULTS.theme,
       rate: isFinite(rate) ? Math.min(1.6, Math.max(0.6, Math.round(rate * 10) / 10)) : DEFAULTS.rate,
       voices: {}
     };

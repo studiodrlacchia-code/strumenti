@@ -172,7 +172,7 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
   </main>
 </div>
 
-<footer class="versione">Gilberto Lacchia, 2026 &middot; v1.6.1</footer>
+<footer class="versione">Gilberto Lacchia, 2026 &middot; v1.6.2</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.3.0/lib/marked.umd.min.js" integrity="sha512-A57+Wovzipsnxd8oRg6rlNe0p4X0jfyZN9+Fi1eBSXtaMD59OfgA/eoTT79G9JGwZfHkm83yLZPAuJNWZNTbJw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.0/purify.min.js" integrity="sha512-Z/YCHtdW4tN5E+7OHfnWROZQFSTZZTNyjTAkIpC0Vl/mR7C0brfaMExngNGoBaxyLzAuOsBYQAtwlHsirj8GIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -805,6 +805,7 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
 
   /* Il nome file arriva dal link (?f=...). Solo un nome semplice, nella stessa cartella della pagina. */
   var f = new URLSearchParams(location.search).get('f');
+  if (f) f = f.replace(/^[\s"'“”‘’«»]+|[\s"'“”‘’«»]+$/g, ''); /* virgolette e spazi attorno al nome, tipici di un link copiato male */
   function decode(buf){
     try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
     catch(e){ return new TextDecoder('windows-1252').decode(buf); } /* file non UTF-8, tipico di certi .txt */
@@ -847,10 +848,11 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
     pick.addEventListener('change', onPick);
   }
   if (!f){ home(); return; }
-  if (!/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,120}\.(md|txt)$/i.test(f) || f.indexOf('..') !== -1){ message('Nome del file non valido.'); return; }
+  /* Nome semplice nella stessa cartella: spazi, accenti e parentesi ammessi; vietati percorsi (/ \ ..), caratteri riservati e il punto iniziale. */
+  if (!/^[^\/\\:*?"<>|#%\u0000-\u001f.][^\/\\:*?"<>|#%\u0000-\u001f]{0,120}\.(md|txt)$/i.test(f) || f.indexOf('..') !== -1){ message('Nome del file non valido.'); return; }
   fileName = f; posKey = 'leggi.pos.' + f;
 
-  fetch(f, { cache: 'no-cache' }).then(function(r){
+  fetch(encodeURIComponent(f), { cache: 'no-cache' }).then(function(r){
     if (!r.ok) throw new Error(r.status);
     return r.arrayBuffer();
   }).then(function(buf){

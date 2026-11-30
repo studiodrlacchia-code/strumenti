@@ -173,7 +173,7 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
   </main>
 </div>
 
-<footer class="versione">Gilberto Lacchia, 2026 &middot; v1.7.0</footer>
+<footer class="versione">Gilberto Lacchia, 2026 &middot; v1.7.1</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.3.0/lib/marked.umd.min.js" integrity="sha512-A57+Wovzipsnxd8oRg6rlNe0p4X0jfyZN9+Fi1eBSXtaMD59OfgA/eoTT79G9JGwZfHkm83yLZPAuJNWZNTbJw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.0/purify.min.js" integrity="sha512-Z/YCHtdW4tN5E+7OHfnWROZQFSTZZTNyjTAkIpC0Vl/mR7C0brfaMExngNGoBaxyLzAuOsBYQAtwlHsirj8GIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -853,15 +853,26 @@ body.tts-on .body :is(h1,h2,h3,h4,h5,h6,p,li){cursor:pointer;-webkit-tap-highlig
   if (!/^[^\/\\:*?"<>|#%\u0000-\u001f.][^\/\\:*?"<>|#%\u0000-\u001f]{0,120}\.(md|txt)$/i.test(f) || f.indexOf('..') !== -1){ message('Nome del file non valido.'); return; }
   fileName = f; posKey = 'leggi.pos.' + f;
 
-  fetch(encodeURIComponent(f), { cache: 'no-cache' }).then(function(r){
-    if (!r.ok) throw new Error(r.status);
-    return r.arrayBuffer();
-  }).then(function(buf){
+  /* Caricamento con nuovi tentativi: il primo errore può essere passeggero (rete, cache del browser o della CDN dopo un caricamento appena fatto).
+     Si riprova fino a 3 volte; dal secondo tentativo si aggira la cache con un parametro nell'indirizzo. Un 404 vero si ritenta una volta sola. */
+  function load(attempt){
+    var url = encodeURIComponent(f) + (attempt ? '?r=' + Date.now() : '');
+    return fetch(url, { cache: attempt ? 'reload' : 'no-cache' }).then(function(r){
+      if (r.ok) return r.arrayBuffer();
+      var err = new Error('HTTP ' + r.status); err.status = r.status; throw err;
+    }).catch(function(err){
+      var last = attempt >= (err.status === 404 ? 1 : 2);
+      if (last) throw err;
+      return new Promise(function(ok){ setTimeout(ok, 500); }).then(function(){ return load(attempt + 1); });
+    });
+  }
+  load(0).then(function(buf){
     var text = decode(buf);
     try { show(text); }
     catch(e){ message('Non riesco a mostrare questo documento.', 'Il file è stato trovato ma la pagina ha avuto un errore: riprova, o segnalalo.'); }
-  }).catch(function(){
-    message('Questo documento non è più disponibile.', 'Il link può essere scaduto, oppure il nome del file è sbagliato.');
+  }).catch(function(err){
+    if (err && err.status === 404) message('Questo documento non è più disponibile.', 'Il link può essere scaduto, oppure il nome del file è sbagliato. (Errore 404: sul sito non c\'è «' + f + '».)');
+    else message('Non riesco a caricare questo documento.', 'Il sito non ha risposto come previsto (' + (err && err.status ? 'errore ' + err.status : 'connessione o blocco del browser') + '). Riprova tra poco; se persiste, segnalalo con questo messaggio.');
   });
 })();
 </script>

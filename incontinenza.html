@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Questionario incontinenza urinaria (ICIQ-UI SF)</title>
+<style>
+  :root { --blu:#1f5f8b; --bordo:#d5dde3; --errore:#a32020; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f6f8; color:#1c2328; font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:20px 14px 40px; }
+  h1 { font-size:1.35rem; margin:0 0 6px; color:var(--blu); }
+  fieldset { background:#fff; border:1px solid var(--bordo); border-radius:10px; margin:16px 0; padding:14px; }
+  legend { font-weight:600; padding:0 6px; float:left; width:100%; margin-bottom:8px; }
+  legend + * { clear:both; }
+  label.campo { display:block; margin:10px 0; }
+  input[type=text], input[type=date] { display:block; width:100%; margin-top:4px; padding:11px; font:inherit; border:1px solid var(--bordo); border-radius:8px; background:#fff; color:inherit; }
+  label.scelta { display:flex; gap:12px; align-items:center; padding:11px 10px; border:1px solid var(--bordo); border-radius:8px; margin:7px 0; cursor:pointer; }
+  label.scelta input { width:20px; height:20px; flex:none; margin:0; }
+  label.scelta:has(input:checked) { border-color:var(--blu); background:#e8f2f9; }
+  .scala { display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:6px; }
+  .scala label.scelta { flex-direction:column; gap:4px; margin:0; padding:8px 0; }
+  .nota { font-size:.88rem; color:#55636d; margin:4px 0 8px; }
+  button { width:100%; padding:15px; font:600 1.05rem system-ui,sans-serif; color:#fff; background:var(--blu); border:0; border-radius:10px; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  #messaggio { color:var(--errore); font-weight:600; margin:12px 0; white-space:pre-wrap; }
+  .trappola { position:absolute; left:-9999px; }
+  .credit { text-align:center; font-size:.75rem; color:#8a959d; margin-top:28px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Questionario sull'incontinenza urinaria</h1>
+  <p id="intro">Serve al suo medico per la richiesta degli ausili. Se il paziente non è in grado di compilarlo, può farlo chi lo assiste.</p>
+
+  <form id="modulo" novalidate>
+    <fieldset>
+      <legend>Dati del paziente</legend>
+      <label class="campo">Cognome e nome
+        <input type="text" name="nome" maxlength="80" autocomplete="off">
+      </label>
+      <label class="campo">Data di nascita
+        <input type="date" name="nascita" min="1900-01-01">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Chi sta compilando?</legend>
+      <label class="scelta"><input type="radio" name="chi" value="paziente">Il paziente</label>
+      <label class="scelta"><input type="radio" name="chi" value="assistente">Chi assiste il paziente</label>
+      <div id="datiAssistente" hidden>
+        <label class="campo">Cognome e nome di chi compila
+          <input type="text" name="compilatore" maxlength="80" autocomplete="off">
+        </label>
+        <label class="campo">In qualità di (es. figlia, coniuge, badante)
+          <input type="text" name="qualita" maxlength="60" autocomplete="off">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>1. Quanto spesso le capita di perdere urina?</legend>
+      <div id="q1"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Quanta urina perde di solito?</legend>
+      <div id="q2"></div>
+    </fieldset>
+
+    <fieldset id="blocco3">
+      <legend>3. Nel complesso, quanto la perdita di urina interferisce negativamente con la sua vita quotidiana?</legend>
+      <p class="nota">0 = per niente, 10 = moltissimo</p>
+      <div id="q3" class="scala"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Quando le capita di perdere urina?</legend>
+      <p class="nota">Può scegliere più risposte.</p>
+      <div id="q4"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Informativa sui dati</legend>
+      <p class="nota">I dati inseriti sono inviati al suo medico di famiglia solo per preparare la richiesta degli ausili. La trasmissione avviene tramite servizi di Google e Todoist. Per informazioni o per chiedere la cancellazione si rivolga allo studio. In alternativa può compilare il questionario su carta in ambulatorio.</p>
+      <label class="scelta"><input type="checkbox" name="consenso">Ho letto e acconsento all'invio</label>
+    </fieldset>
+
+    <label class="trappola" aria-hidden="true">Non compilare<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+
+    <div id="messaggio" role="alert"></div>
+    <button type="submit" id="invia">Invia al medico</button>
+  </form>
+
+  <section id="fatto" hidden>
+    <fieldset>
+      <p><strong>Questionario inviato. Grazie.</strong></p>
+      <p>Può chiudere questa pagina.</p>
+    </fieldset>
+  </section>
+
+  <p class="credit">Gilberto Lacchia, 2026 v.1.0</p>
+</main>
+
+<script>
+// Indirizzo dell'applicazione web di Google Apps Script (termina con /exec).
+// Se lo si svuota la pagina è in prova: mostra i dati e non invia nulla.
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbz6VV5R0zo-ZJ7DJNopOjNlk3fXI5EpeNv43mMYbzDZx8NbYXPn2QjqCZBubV5PSm_MWQ/exec";
+
+const Q1 = [[0,"Mai"],[1,"Circa una volta alla settimana o meno"],[2,"Due o tre volte alla settimana"],
+            [3,"Circa una volta al giorno"],[4,"Più volte al giorno"],[5,"Continuamente"]];
+const Q2 = [[0,"Non perdo urina"],[2,"Piccole quantità"],[4,"Modeste quantità"],[6,"Abbondanti quantità"]];
+const Q4 = ["Mai, non perdo urina","Prima di riuscire a raggiungere il bagno","Con i colpi di tosse o gli starnuti",
+            "Mentre dormo","Durante l'attività fisica","Dopo aver urinato, quando mi sono rivestito/a",
+            "Senza una ragione evidente","Continuamente"];
+
+function scelta(contenitore, tipo, nome, valore, testo) {
+  const l = document.createElement("label");
+  l.className = "scelta";
+  const i = document.createElement("input");
+  i.type = tipo; i.name = nome; i.value = valore;
+  l.append(i, document.createTextNode(testo));
+  document.getElementById(contenitore).append(l);
+}
+Q1.forEach(([v,t]) => scelta("q1","radio","q1",v,t));
+Q2.forEach(([v,t]) => scelta("q2","radio","q2",v,t));
+for (let n = 0; n <= 10; n++) scelta("q3","radio","q3",n,String(n));
+Q4.forEach((t,n) => scelta("q4","checkbox","q4",n,t));
+
+const modulo = document.getElementById("modulo");
+const messaggio = document.getElementById("messaggio");
+const bottone = document.getElementById("invia");
+document.querySelector("[name=nascita]").max = new Date().toISOString().slice(0,10);
+
+modulo.addEventListener("change", e => {
+  if (e.target.name === "chi") {
+    const assistente = e.target.value === "assistente";
+    document.getElementById("datiAssistente").hidden = !assistente;
+    // La domanda 3 vale solo se compila direttamente il paziente.
+    document.getElementById("blocco3").hidden = assistente;
+  }
+  if (e.target.name === "q4" && e.target.checked) {
+    // "Mai" esclude le altre risposte e viceversa.
+    modulo.querySelectorAll("[name=q4]").forEach(c => {
+      if (c !== e.target && (e.target.value === "0" || c.value === "0")) c.checked = false;
+    });
+  }
+});
+
+function leggi() {
+  const f = new FormData(modulo);
+  const testo = k => (f.get(k) || "").trim();
+  const numero = k => f.has(k) ? Number(f.get(k)) : null;
+  const assistente = f.get("chi") === "assistente";
+  return {
+    nome: testo("nome"), nascita: testo("nascita"), chi: testo("chi"),
+    compilatore: assistente ? testo("compilatore") : "", qualita: assistente ? testo("qualita") : "",
+    q1: numero("q1"), q2: numero("q2"), q3: assistente ? null : numero("q3"),
+    q4: f.getAll("q4").map(Number), consenso: f.has("consenso"), sito: testo("sito")
+  };
+}
+
+function mancanti(d) {
+  const m = [];
+  if (!d.nome) m.push("cognome e nome del paziente");
+  if (!d.nascita) m.push("data di nascita");
+  if (!d.chi) m.push("chi sta compilando");
+  if (d.chi === "assistente" && (!d.compilatore || !d.qualita)) m.push("dati di chi compila");
+  if (d.q1 === null) m.push("domanda 1");
+  if (d.q2 === null) m.push("domanda 2");
+  if (d.chi === "paziente" && d.q3 === null) m.push("domanda 3");
+  if (!d.q4.length) m.push("domanda 4");
+  if (!d.consenso) m.push("consenso all'invio");
+  return m;
+}
+
+modulo.addEventListener("submit", async e => {
+  e.preventDefault();
+  const dati = leggi();
+  const m = mancanti(dati);
+  if (m.length) { messaggio.textContent = "Manca: " + m.join(", ") + "."; return; }
+  messaggio.textContent = "";
+
+  if (!URL_SCRIPT) {
+    messaggio.textContent = "PROVA (nessun invio):\n" + JSON.stringify(dati, null, 1);
+    return;
+  }
+
+  bottone.disabled = true;
+  bottone.textContent = "Invio in corso…";
+  try {
+    // Senza intestazioni il corpo parte come text/plain: Apps Script lo accetta senza preflight CORS.
+    const r = await fetch(URL_SCRIPT, { method: "POST", body: JSON.stringify(dati) });
+    const esito = await r.json();
+    if (!esito.ok) throw new Error(esito.errore);
+    modulo.hidden = true;
+    document.getElementById("intro").hidden = true;
+    document.getElementById("fatto").hidden = false;
+    window.scrollTo(0, 0);
+  } catch (err) {
+    messaggio.textContent = "Invio non riuscito. Riprovi tra poco o contatti lo studio.";
+    bottone.disabled = false;
+    bottone.textContent = "Invia al medico";
+  }
+});
+</script>
+</body>
+</html>

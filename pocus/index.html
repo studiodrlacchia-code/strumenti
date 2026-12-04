@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ecografia clinica (POCUS) – AFT Ivrea-Pavone</title>
+<style>
+  :root { --blu:#14507a; --chiaro:#eef4f8; --bordo:#c4d3de; --testo:#1c2830; --rosso:#9b1c1c; --giallo:#fff6da; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--testo); background:#f4f6f8; }
+  header, main, footer { max-width:760px; margin:0 auto; padding:0 14px; }
+  header { padding-top:18px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; color:var(--blu); }
+  h2 { font-size:1.05rem; margin:0 0 10px; color:var(--blu); }
+  .sotto { margin:0 0 12px; }
+  .avviso { border-radius:8px; padding:10px 12px; margin:0 0 12px; font-size:.93rem; }
+  .privacy { background:var(--chiaro); border:1px solid var(--bordo); }
+  .urgenza { background:#fdecec; border:1px solid #e7b4b4; }
+  .prova { background:var(--giallo); border:1px solid #e3cc82; }
+  nav { display:flex; gap:6px; margin:6px 0 14px; flex-wrap:wrap; }
+  nav button { flex:1 1 150px; }
+  button { font:inherit; padding:11px 14px; border-radius:8px; border:1px solid var(--blu); background:#fff; color:var(--blu); cursor:pointer; }
+  button.pieno, nav button[aria-selected="true"] { background:var(--blu); color:#fff; }
+  fieldset { background:#fff; border:1px solid var(--bordo); border-radius:10px; margin:0 0 14px; padding:14px; min-width:0; }
+  legend { font-weight:600; color:var(--blu); padding:0 6px; }
+  label { display:block; font-weight:600; font-size:.93rem; margin:10px 0 4px; }
+  label:first-of-type { margin-top:0; }
+  .facolt { font-weight:400; color:#5b6b76; }
+  input, select, textarea { width:100%; font:inherit; padding:9px 10px; border:1px solid #9fb2bf; border-radius:7px; background:#fff; color:inherit; }
+  textarea { min-height:68px; resize:vertical; }
+  .riga { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0 12px; }
+  .riga label { margin-top:10px; }
+  .spunta { display:flex; gap:10px; align-items:flex-start; font-weight:400; margin:10px 0 0; }
+  .spunta input { width:20px; height:20px; flex:none; margin-top:1px; }
+  .errore { border-color:var(--rosso) !important; background:#fff5f5 !important; }
+  .spunta.errore { outline:2px solid var(--rosso); border-radius:6px; padding:6px; }
+  .messaggio { color:var(--rosso); font-weight:600; margin:0 0 10px; }
+  .azioni { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+  .azioni button { flex:1 1 180px; }
+  #esito { display:none; background:#fff; border:2px solid var(--blu); border-radius:10px; padding:14px; margin:0 0 14px; }
+  #esito pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--chiaro); padding:10px; border-radius:7px; font:14px/1.45 ui-monospace,Consolas,monospace; }
+  .foglio { background:#fff; border:1px solid var(--bordo); border-radius:10px; padding:20px; margin:0 0 14px; font-size:1.1rem; }
+  footer { font-size:.82rem; color:#5b6b76; padding-bottom:30px; }
+  [hidden] { display:none !important; }
+  #stampa { display:none; }
+  @media print {
+    body { background:#fff; }
+    header, nav, main, footer { display:none !important; }
+    #stampa { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12pt; line-height:1.5; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ambulatorio di ecografia clinica (POCUS)</h1>
+  <p class="sotto">AFT Ivrea-Pavone · Casa della Comunità di Ivrea</p>
+  <p class="avviso prova" id="avvisoProva" hidden><strong>Versione di prova:</strong> esecutori e indirizzi sono segnaposto. Non inserire dati di pazienti veri.</p>
+  <p class="avviso privacy"><strong>I dati dei pazienti non vengono salvati da nessuna parte da questa pagina:</strong> partono solo con l'email che invii tu (e restano quindi nella tua posta e in quella di chi riceve). Il browser ricorda soltanto nome, telefono ed email del medico inviante.</p>
+  <nav role="tablist">
+    <button type="button" role="tab" data-scheda="invio" aria-selected="true">Richiesta (inviante)</button>
+    <button type="button" role="tab" data-scheda="nota" aria-selected="false">Nota POCUS (esecutore)</button>
+    <button type="button" role="tab" data-scheda="info" aria-selected="false">Informativa paziente</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ RICHIESTA ============ -->
+<form id="invio" novalidate autocomplete="off">
+  <p class="avviso urgenza"><strong>Solo quesiti differibili</strong> (risposta entro cinque giorni lavorativi). Sospetta trombosi venosa profonda, colecistite acuta, ritenzione urinaria acuta, polmonite, sospetto tamponamento cardiaco: percorso urgente abituale (PS o ecografia urgente).</p>
+
+  <fieldset>
+    <legend>1. Quesito clinico</legend>
+    <label for="r_quesito">Quesito</label>
+    <select id="r_quesito" class="quesiti" required></select>
+    <label for="r_precis">Precisazione: sede, lato <span class="facolt">(facoltativa)</span></label>
+    <input id="r_precis">
+    <label for="r_ipotesi">Ipotesi clinica: che cosa sospetti e perché</label>
+    <textarea id="r_ipotesi" required></textarea>
+    <label for="r_si">Se la risposta è <u>sì</u>, che cosa cambia nella gestione?</label>
+    <textarea id="r_si" required></textarea>
+    <label for="r_no">Se la risposta è <u>no</u>, che cosa cambia?</label>
+    <textarea id="r_no" required></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Dati essenziali</legend>
+    <div class="riga">
+      <div><label for="r_sintomo">Sintomo o motivo <span class="facolt">(facoltativo)</span></label><input id="r_sintomo"></div>
+      <div><label for="r_durata">Durata <span class="facolt">(facoltativa)</span></label><input id="r_durata"></div>
+    </div>
+    <label for="r_anamnesi">Anamnesi e terapia rilevanti <span class="facolt">(facoltative)</span></label>
+    <textarea id="r_anamnesi"></textarea>
+    <label for="r_esami">Esami già fatti <span class="facolt">(facoltativi)</span></label>
+    <textarea id="r_esami"></textarea>
+    <label for="r_cronico">Paziente cronico già noto <span class="facolt">(priorità se i posti non bastano)</span></label>
+    <select id="r_cronico"><option value="">No</option><option>Scompenso cardiaco</option><option>Cirrosi</option><option>Insufficienza renale</option><option>Più di una di queste condizioni</option></select>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Paziente</legend>
+    <div class="riga">
+      <div><label for="r_cognome">Cognome</label><input id="r_cognome" required></div>
+      <div><label for="r_nome">Nome</label><input id="r_nome" required></div>
+      <div><label for="r_nascita">Data di nascita</label><input id="r_nascita" type="date" required></div>
+      <div><label for="r_tel">Telefono</label><input id="r_tel" type="tel" required></div>
+    </div>
+    <label class="spunta"><input type="checkbox" id="r_senzamedico"><span>Paziente temporaneamente senza medico (invia il medico in turno in CdC)</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Medico inviante e destinatario</legend>
+    <div class="riga">
+      <div><label for="r_medico">Cognome e nome</label><input id="r_medico" required data-ricorda="medico"></div>
+      <div><label for="r_medtel">Telefono (per reperti urgenti)</label><input id="r_medtel" type="tel" required data-ricorda="medtel"></div>
+      <div><label for="r_medmail">Email (per ricevere la nota)</label><input id="r_medmail" type="email" required data-ricorda="medmail"></div>
+      <div><label for="r_esecutore">Medico esecutore</label><select id="r_esecutore" class="esecutori" required></select></div>
+    </div>
+    <label class="spunta"><input type="checkbox" id="r_differibile" required><span>Confermo che il quesito è <strong>differibile</strong>: la risposta può attendere fino a cinque giorni lavorativi.</span></label>
+  </fieldset>
+
+  <p class="messaggio" hidden></p>
+  <div class="azioni">
+    <button type="submit" class="pieno">Prepara la richiesta</button>
+    <button type="button" class="svuota">Svuota (nuovo paziente)</button>
+  </div>
+</form>
+
+<!-- ============ NOTA POCUS ============ -->
+<form id="nota" novalidate autocomplete="off" hidden>
+  <fieldset>
+    <legend>Parti dalla richiesta ricevuta <span class="facolt">(facoltativo)</span></legend>
+    <label for="n_incolla">Incolla qui il testo dell'email di richiesta</label>
+    <textarea id="n_incolla"></textarea>
+    <div class="azioni" style="margin:10px 0 0"><button type="button" id="compila">Riempi i campi dalla richiesta</button></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dati</legend>
+    <div class="riga">
+      <div><label for="n_data">Data dell'esame</label><input id="n_data" type="date" required></div>
+      <div><label for="n_esecutore">Medico esecutore</label><select id="n_esecutore" class="esecutori" required></select></div>
+      <div><label for="n_medico">Medico inviante</label><input id="n_medico" required></div>
+      <div><label for="n_medmail">Email del medico inviante</label><input id="n_medmail" type="email" required></div>
+      <div><label for="n_cognome">Cognome del paziente</label><input id="n_cognome" required></div>
+      <div><label for="n_nome">Nome</label><input id="n_nome" required></div>
+      <div><label for="n_nascita">Data di nascita</label><input id="n_nascita" type="date" required></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Esame</legend>
+    <label for="n_quesito">Quesito</label>
+    <select id="n_quesito" class="quesiti" required></select>
+    <label for="n_finestra">Finestra esplorata</label>
+    <input id="n_finestra" required>
+    <label for="n_risposta">Risposta al quesito</label>
+    <select id="n_risposta" required><option value="">Scegli…</option><option>Sì</option><option>No</option><option>Non valutabile</option></select>
+    <label for="n_esito">Esito</label>
+    <select id="n_esito" required>
+      <option value="">Scegli…</option>
+      <option>Quesito risolto: il curante procede</option>
+      <option>Quesito risolto, ne nasce un altro</option>
+      <option>L'esame non risponde: serve un accertamento di secondo livello</option>
+      <option>Reperto urgente</option>
+    </select>
+    <p class="avviso urgenza" id="avvisoUrgente" hidden style="margin:10px 0 0"><strong>Reperto urgente:</strong> telefonare subito al curante (o al medico in turno) oppure inviare in pronto soccorso. L'email non basta.</p>
+    <label for="n_reperti">Reperti che generano un nuovo quesito <span class="facolt">(facoltativi)</span></label>
+    <textarea id="n_reperti"></textarea>
+    <label for="n_passo">Passo successivo indicato <span class="facolt">(se serve il secondo livello: quale esame e con quale priorità)</span></label>
+    <textarea id="n_passo" required></textarea>
+    <label for="n_clip">Riferimento della clip o immagine salvata</label>
+    <input id="n_clip" required>
+  </fieldset>
+
+  <p class="messaggio" hidden></p>
+  <div class="azioni">
+    <button type="submit" class="pieno">Prepara la nota</button>
+    <button type="button" class="svuota">Svuota (nuovo paziente)</button>
+  </div>
+</form>
+
+<!-- ============ INFORMATIVA ============ -->
+<section id="info" hidden>
+  <div class="foglio" id="testoInfo">
+    <h2>Informazioni per il paziente</h2>
+    <p>Il suo medico le ha chiesto un'ecografia mirata a una domanda precisa.</p>
+    <p>Non è un'ecografia completa e non dà un referto ecografico: dà una risposta a quella domanda, che il medico che la esegue manda al suo medico.</p>
+    <p>Non si prenota al CUP: la prenotazione la fa il suo medico.</p>
+    <p>Per un esame completo, se servirà, sarà il suo medico a richiederlo.</p>
+  </div>
+  <div class="azioni"><button type="button" class="pieno" id="stampaInfo">Stampa l'informativa</button></div>
+</section>
+
+<section id="esito" aria-live="polite">
+  <h2 id="esitoTitolo"></h2>
+  <p id="esitoDest"></p>
+  <div class="azioni">
+    <button type="button" class="pieno" id="apriMail">Apri la bozza email</button>
+    <button type="button" id="copia">Copia il testo</button>
+    <button type="button" id="stampaTesto">Stampa / salva PDF</button>
+  </div>
+  <p id="stato" role="status"></p>
+  <pre id="anteprima"></pre>
+</section>
+
+</main>
+
+<footer>
+  <p>Ecografia clinica mirata al quesito: non sostituisce un esame ecografico completo.<br>Gilberto Lacchia, 2026 v.0.1</p>
+</footer>
+
+<div id="stampa"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const v = id => document.getElementById(id).value.trim();
+let bozza = null;
+
+/* ---------- elenchi ---------- */
+const righe = (testo, n) => (testo || "").split("\n").map(r => r.split("|").map(c => c.trim()))
+  .filter(c => c.length >= n && c[0]);
+
+function opzione(testo, valore) {
+  const o = document.createElement("option");
+  o.textContent = testo; o.value = valore === undefined ? testo : valore;
+  return o;
+}
+
+function riempiElenchi() {
+  const quesiti = righe(window.ELENCO_QUESITI, 3)
+    .map(c => ({ attivo: /^s[iì]$/i.test(c[0]), distretto: c[1], testo: c.slice(2).join(" ") }));
+  $$("select.quesiti").forEach(sel => {
+    sel.innerHTML = "";
+    sel.append(opzione("Scegli il quesito…", ""));
+    [[true, "Quesiti ammessi"], [false, "Non ancora attivi"]].forEach(([stato, titolo]) => {
+      const lista = quesiti.filter(q => q.attivo === stato);
+      if (!lista.length) return;
+      const g = document.createElement("optgroup"); g.label = titolo;
+      lista.forEach(q => {
+        const o = opzione(q.distretto + " – " + q.testo);
+        o.disabled = !q.attivo; g.append(o);
+      });
+      sel.append(g);
+    });
+  });
+  const esecutori = righe(window.ELENCO_ESECUTORI, 2);
+  $$("select.esecutori").forEach(sel => {
+    sel.innerHTML = "";
+    sel.append(opzione("Scegli…", ""));
+    esecutori.forEach(c => { const o = opzione(c[0]); o.dataset.email = c[1]; sel.append(o); });
+  });
+  $("#avvisoProva").hidden = !esecutori.some(c => /\.invalid$/i.test(c[1]));
+}
+
+function elenchiMancanti() {
+  $$(".messaggio").forEach(m => {
+    m.hidden = false;
+    m.textContent = "Elenco dei quesiti non caricato: ricarica la pagina. Se il problema resta, controlla il file elenchi.js.";
+  });
+}
+
+const s = document.createElement("script");
+s.src = "elenchi.js" + (location.protocol === "file:" ? "" : "?t=" + Date.now());
+s.onload = () => { if (window.ELENCO_QUESITI && window.ELENCO_ESECUTORI) riempiElenchi(); else elenchiMancanti(); };
+s.onerror = elenchiMancanti;
+document.body.append(s);
+
+/* ---------- dati del medico inviante (soli dati ricordati) ---------- */
+$$("[data-ricorda]").forEach(c => {
+  const k = "pocus_" + c.dataset.ricorda;
+  try { c.value = localStorage.getItem(k) || ""; } catch (e) {}
+  c.addEventListener("input", () => { try { localStorage.setItem(k, c.value); } catch (e) {} });
+});
+
+/* ---------- schede ---------- */
+function chiudiEsito() { $("#esito").style.display = "none"; bozza = null; $("#anteprima").textContent = ""; $("#stampa").textContent = ""; }
+$$("nav button").forEach(b => b.addEventListener("click", () => {
+  $$("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["invio", "nota", "info"].forEach(id => document.getElementById(id).hidden = id !== b.dataset.scheda);
+  chiudiEsito();
+}));
+
+/* ---------- controllo e composizione ---------- */
+function valido(form) {
+  let primo = null;
+  form.querySelectorAll("[required]").forEach(c => {
+    const bersaglio = c.type === "checkbox" ? c.closest("label") : c;
+    const ok = c.type === "checkbox" ? c.checked : (c.value.trim() !== "" && c.checkValidity());
+    bersaglio.classList.toggle("errore", !ok);
+    if (!ok && !primo) primo = c;
+  });
+  const m = form.querySelector(".messaggio");
+  m.hidden = !primo;
+  if (primo) { m.textContent = "Completa i campi evidenziati in rosso."; primo.focus(); primo.scrollIntoView({ block: "center" }); }
+  return !primo;
+}
+document.addEventListener("input", e => {
+  const c = e.target; (c.type === "checkbox" ? c.closest("label") : c).classList.remove("errore");
+});
+
+const dataIt = iso => iso ? iso.split("-").reverse().join("/") : "";
+const iniziali = (c, n) => (c.charAt(0) + "." + n.charAt(0) + ".").toUpperCase();
+const unaRiga = t => t.replace(/\s*\n\s*/g, " / ");
+const campo = (etichetta, valore) => valore ? etichetta + ": " + unaRiga(valore) : null;
+const componi = righe => righe.filter(r => r !== null).join("\n");
+const emailDi = id => { const o = document.getElementById(id).selectedOptions[0]; return o ? (o.dataset.email || "") : ""; };
+
+function mostra(titolo, destinatario, oggetto, testo) {
+  bozza = { destinatario, oggetto, testo };
+  $("#esitoTitolo").textContent = titolo;
+  $("#esitoDest").textContent = "A: " + destinatario + " · Oggetto: " + oggetto;
+  $("#anteprima").textContent = testo;
+  $("#stato").textContent = "";
+  $("#esito").style.display = "block";
+  $("#esito").scrollIntoView({ behavior: "smooth" });
+}
+
+$("#invio").addEventListener("submit", e => {
+  e.preventDefault(); chiudiEsito();
+  if (!valido(e.target)) return;
+  const testo = componi([
+    "RICHIESTA DI ECOGRAFIA CLINICA (POCUS)",
+    "AFT Ivrea-Pavone – Casa della Comunità di Ivrea",
+    "",
+    campo("Quesito", v("r_quesito")),
+    campo("Precisazione", v("r_precis")),
+    campo("Ipotesi clinica", v("r_ipotesi")),
+    campo("Se la risposta è sì", v("r_si")),
+    campo("Se la risposta è no", v("r_no")),
+    "",
+    campo("Sintomo o motivo", v("r_sintomo")),
+    campo("Durata", v("r_durata")),
+    campo("Anamnesi e terapia", v("r_anamnesi")),
+    campo("Esami già fatti", v("r_esami")),
+    campo("Cronico noto", v("r_cronico")),
+    "",
+    campo("Cognome", v("r_cognome")),
+    campo("Nome", v("r_nome")),
+    campo("Data di nascita", dataIt(v("r_nascita"))),
+    campo("Telefono paziente", v("r_tel")),
+    $("#r_senzamedico").checked ? "Paziente temporaneamente senza medico" : null,
+    "",
+    campo("Medico inviante", v("r_medico")),
+    campo("Telefono medico", v("r_medtel")),
+    campo("Email medico", v("r_medmail")),
+    campo("Medico esecutore", v("r_esecutore")),
+    "Quesito differibile (fino a cinque giorni lavorativi): confermato"
+  ]).replace(/\n{3,}/g, "\n\n");
+  const breve = v("r_quesito").split("?")[0];
+  mostra("Richiesta pronta", emailDi("r_esecutore"),
+    "Richiesta POCUS – " + breve + " – " + iniziali(v("r_cognome"), v("r_nome")), testo);
+});
+
+$("#nota").addEventListener("submit", e => {
+  e.preventDefault(); chiudiEsito();
+  if (!valido(e.target)) return;
+  const testo = componi([
+    "NOTA POCUS",
+    "AFT Ivrea-Pavone – Casa della Comunità di Ivrea",
+    "",
+    campo("Data dell'esame", dataIt(v("n_data"))),
+    campo("Medico esecutore", v("n_esecutore")),
+    campo("Medico inviante", v("n_medico")),
+    campo("Paziente", v("n_cognome") + " " + v("n_nome") + ", nato/a il " + dataIt(v("n_nascita"))),
+    "",
+    campo("Quesito", v("n_quesito")),
+    campo("Finestra esplorata", v("n_finestra")),
+    campo("Risposta", v("n_risposta")),
+    campo("Esito", v("n_esito")),
+    campo("Reperti che generano un nuovo quesito", v("n_reperti")),
+    campo("Passo successivo indicato", v("n_passo")),
+    campo("Clip o immagine salvata", v("n_clip")),
+    "",
+    "Ecografia clinica mirata al quesito, non sostituisce un esame ecografico completo."
+  ]);
+  mostra("Nota pronta (stampa una copia per il paziente)", v("n_medmail"),
+    "Nota POCUS – " + iniziali(v("n_cognome"), v("n_nome")) + " – " + dataIt(v("n_data")), testo);
+});
+
+$("#n_esito").addEventListener("change", e => $("#avvisoUrgente").hidden = e.target.value !== "Reperto urgente");
+
+/* ---------- dalla richiesta alla nota ---------- */
+$("#compila").addEventListener("click", () => {
+  const t = $("#n_incolla").value.replace(/\r/g, "").replace(/^[>\s]+/gm, "");
+  const leggi = e => { const m = t.match(new RegExp("^" + e + ": *(.+)$", "m")); return m ? m[1].trim() : ""; };
+  const metti = (id, val) => { if (val) { const c = document.getElementById(id); c.value = val; c.classList.remove("errore"); } };
+  metti("n_cognome", leggi("Cognome"));
+  metti("n_nome", leggi("Nome"));
+  metti("n_nascita", leggi("Data di nascita").split("/").reverse().join("-"));
+  metti("n_medico", leggi("Medico inviante"));
+  metti("n_medmail", leggi("Email medico"));
+  metti("n_esecutore", leggi("Medico esecutore"));
+  metti("n_quesito", leggi("Quesito"));
+  const m = $("#nota .messaggio");
+  m.hidden = !!leggi("Cognome");
+  if (!leggi("Cognome")) m.textContent = "Non riconosco il testo: incolla l'intera email di richiesta, oppure compila a mano.";
+});
+
+/* ---------- email, copia, stampa ---------- */
+function copiaTesto(testo) {
+  const ripiego = () => {
+    const a = document.createElement("textarea"); a.value = testo; document.body.append(a); a.select();
+    const ok = document.execCommand("copy"); a.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  };
+  return navigator.clipboard ? navigator.clipboard.writeText(testo).catch(ripiego) : ripiego();
+}
+function linkMail(b) {
+  const base = "mailto:" + encodeURIComponent(b.destinatario).replace(/%40/g, "@") + "?subject=" + encodeURIComponent(b.oggetto) + "&body=";
+  const intero = base + encodeURIComponent(b.testo.replace(/\n/g, "\r\n"));
+  /* oltre circa 1900 caratteri alcuni programmi di posta su Windows troncano o non si aprono */
+  if (intero.length <= 1900) return { url: intero, lungo: false };
+  return { url: base + encodeURIComponent("[Incolla qui il testo copiato]"), lungo: true };
+}
+$("#apriMail").addEventListener("click", () => {
+  if (!bozza) return;
+  const l = linkMail(bozza);
+  if (!l.lungo) {
+    location.href = l.url;
+    $("#stato").textContent = "Controlla la bozza e premi Invia nel programma di posta. Se non si è aperto nulla, usa «Copia il testo».";
+    return;
+  }
+  copiaTesto(bozza.testo).then(() => {
+    $("#stato").textContent = "Testo lungo: l'ho copiato. Incollalo nel corpo della bozza, poi invia.";
+    location.href = l.url;
+  }, () => $("#stato").textContent = "Testo lungo e copia non riuscita: selezionalo qui sotto, copialo e incollalo in una nuova email.");
+});
+$("#copia").addEventListener("click", () => bozza && copiaTesto(bozza.testo).then(
+  () => $("#stato").textContent = "Testo copiato.",
+  () => $("#stato").textContent = "Copia non riuscita: seleziona il testo qui sotto."));
+function stampa(testo) { $("#stampa").textContent = testo; window.print(); }
+$("#stampaTesto").addEventListener("click", () => bozza && stampa(bozza.testo));
+$("#stampaInfo").addEventListener("click", () => stampa(
+  "Ambulatorio di ecografia clinica (POCUS)\nAFT Ivrea-Pavone – Casa della Comunità di Ivrea\n\n" +
+  $$("#testoInfo h2, #testoInfo p").map(x => x.textContent).join("\n\n")));
+
+/* ---------- se il testo cambia dopo la preparazione, la bozza vecchia sparisce ---------- */
+["#invio", "#nota"].forEach(f => $(f).addEventListener("input", () => bozza && chiudiEsito()));
+
+function svuota(form) {
+  form.querySelectorAll("input:not([data-ricorda]), select, textarea").forEach(c => {
+    if (c.type === "checkbox") c.checked = false; else c.value = "";
+  });
+  form.querySelectorAll(".errore").forEach(c => c.classList.remove("errore"));
+  form.querySelector(".messaggio").hidden = true;
+  $("#avvisoUrgente").hidden = true;
+  chiudiEsito();
+}
+$$(".svuota").forEach(b => b.addEventListener("click", () => { svuota(b.closest("form")); window.scrollTo(0, 0); }));
+/* niente dati del paziente ripristinati con il tasto Indietro */
+window.addEventListener("pageshow", e => { if (e.persisted) { svuota($("#invio")); svuota($("#nota")); } });
+</script>
+</body>
+</html>

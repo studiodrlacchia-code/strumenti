@@ -153,8 +153,8 @@
     <p class="avviso urgenza" id="avvisoUrgente" hidden style="margin:10px 0 0"><strong>Reperto urgente:</strong> telefonare subito al curante (o al medico in turno) oppure inviare in pronto soccorso. L'email non basta.</p>
     <label for="n_reperti">Reperti che generano un nuovo quesito <span class="facolt">(facoltativi)</span></label>
     <textarea id="n_reperti"></textarea>
-    <label for="n_passo">Passo successivo indicato <span class="facolt">(se serve il secondo livello: quale esame e con quale priorità)</span></label>
-    <textarea id="n_passo" required></textarea>
+    <label for="n_passo">Passo successivo suggerito <span class="facolt">(facoltativo; se serve il secondo livello: quale esame e con quale priorità)</span></label>
+    <textarea id="n_passo"></textarea>
     <label for="n_clip">Riferimento della clip o immagine salvata</label>
     <input id="n_clip" required>
   </fieldset>
@@ -193,7 +193,7 @@
 </main>
 
 <footer>
-  <p>Ecografia clinica mirata al quesito: non sostituisce un esame ecografico completo.<br>Gilberto Lacchia, 2026 v.0.2</p>
+  <p>Ecografia clinica mirata al quesito: non sostituisce un esame ecografico completo.<br>Gilberto Lacchia, 2026 v.0.3</p>
 </footer>
 
 <div id="stampa"></div>
@@ -350,7 +350,7 @@ $("#nota").addEventListener("submit", e => {
     campo("Risposta", v("n_risposta")),
     campo("Esito", v("n_esito")),
     campo("Reperti che generano un nuovo quesito", v("n_reperti")),
-    campo("Passo successivo indicato", v("n_passo")),
+    campo("Passo successivo suggerito", v("n_passo")),
     campo("Clip o immagine salvata", v("n_clip")),
     "",
     "Ecografia clinica mirata al quesito, non sostituisce un esame ecografico completo."

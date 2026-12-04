@@ -76,32 +76,15 @@
     <legend>1. Quesito clinico</legend>
     <label for="r_quesito">Quesito</label>
     <select id="r_quesito" class="quesiti" required></select>
-    <label for="r_precis">Precisazione: sede, lato <span class="facolt">(facoltativa)</span></label>
-    <input id="r_precis">
     <label for="r_ipotesi">Ipotesi clinica: che cosa sospetti e perché</label>
     <textarea id="r_ipotesi" required></textarea>
-    <label for="r_si">Se la risposta è <u>sì</u>, che cosa cambia nella gestione?</label>
-    <textarea id="r_si" required></textarea>
-    <label for="r_no">Se la risposta è <u>no</u>, che cosa cambia?</label>
-    <textarea id="r_no" required></textarea>
+    <label for="r_dati">Dati essenziali <span class="facolt">(facoltativi: sintomo, durata, terapia, esami già fatti)</span></label>
+    <textarea id="r_dati"></textarea>
+    <label class="spunta"><input type="checkbox" id="r_cronico"><span>Cronico noto (scompenso, cirrosi, insufficienza renale): priorità se i posti non bastano</span></label>
   </fieldset>
 
   <fieldset>
-    <legend>2. Dati essenziali</legend>
-    <div class="riga">
-      <div><label for="r_sintomo">Sintomo o motivo <span class="facolt">(facoltativo)</span></label><input id="r_sintomo"></div>
-      <div><label for="r_durata">Durata <span class="facolt">(facoltativa)</span></label><input id="r_durata"></div>
-    </div>
-    <label for="r_anamnesi">Anamnesi e terapia rilevanti <span class="facolt">(facoltative)</span></label>
-    <textarea id="r_anamnesi"></textarea>
-    <label for="r_esami">Esami già fatti <span class="facolt">(facoltativi)</span></label>
-    <textarea id="r_esami"></textarea>
-    <label for="r_cronico">Paziente cronico già noto <span class="facolt">(priorità se i posti non bastano)</span></label>
-    <select id="r_cronico"><option value="">No</option><option>Scompenso cardiaco</option><option>Cirrosi</option><option>Insufficienza renale</option><option>Più di una di queste condizioni</option></select>
-  </fieldset>
-
-  <fieldset>
-    <legend>3. Paziente</legend>
+    <legend>2. Paziente</legend>
     <div class="riga">
       <div><label for="r_cognome">Cognome</label><input id="r_cognome" required></div>
       <div><label for="r_nome">Nome</label><input id="r_nome" required></div>
@@ -112,7 +95,7 @@
   </fieldset>
 
   <fieldset>
-    <legend>4. Medico inviante e destinatario</legend>
+    <legend>3. Medico inviante e destinatario</legend>
     <div class="riga">
       <div><label for="r_medico">Cognome e nome</label><input id="r_medico" required data-ricorda="medico"></div>
       <div><label for="r_medtel">Telefono (per reperti urgenti)</label><input id="r_medtel" type="tel" required data-ricorda="medtel"></div>
@@ -210,7 +193,7 @@
 </main>
 
 <footer>
-  <p>Ecografia clinica mirata al quesito: non sostituisce un esame ecografico completo.<br>Gilberto Lacchia, 2026 v.0.1</p>
+  <p>Ecografia clinica mirata al quesito: non sostituisce un esame ecografico completo.<br>Gilberto Lacchia, 2026 v.0.2</p>
 </footer>
 
 <div id="stampa"></div>
@@ -329,16 +312,9 @@ $("#invio").addEventListener("submit", e => {
     "AFT Ivrea-Pavone – Casa della Comunità di Ivrea",
     "",
     campo("Quesito", v("r_quesito")),
-    campo("Precisazione", v("r_precis")),
     campo("Ipotesi clinica", v("r_ipotesi")),
-    campo("Se la risposta è sì", v("r_si")),
-    campo("Se la risposta è no", v("r_no")),
-    "",
-    campo("Sintomo o motivo", v("r_sintomo")),
-    campo("Durata", v("r_durata")),
-    campo("Anamnesi e terapia", v("r_anamnesi")),
-    campo("Esami già fatti", v("r_esami")),
-    campo("Cronico noto", v("r_cronico")),
+    campo("Dati essenziali", v("r_dati")),
+    $("#r_cronico").checked ? "Paziente cronico noto (scompenso, cirrosi, insufficienza renale)" : null,
     "",
     campo("Cognome", v("r_cognome")),
     campo("Nome", v("r_nome")),

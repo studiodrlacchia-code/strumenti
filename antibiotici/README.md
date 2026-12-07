@@ -2,6 +2,8 @@
 
 Database consultabile estratto da quattro Quaderni dell'ASL TO4 per i MMG (2026). Apri `index.html` nel browser: ricerca libera senza accenti, schede Schemi, Farmaci, Schede, Da verificare. Funziona offline, anche da iPhone.
 
+Online (GitHub Pages, repo pubblico `strumenti`): https://studiodrlacchia-code.github.io/strumenti/antibiotici/ — v.1.0.1 del 07/12/2026 (v.1.0.1: favicon). Questa cartella è l'archivio: si modifica qui, poi si copia nel repo (cartella `antibiotici/`).
+
 ## File
 
 - `dati.json`: unica fonte. Si modifica solo questo.

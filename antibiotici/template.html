@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antibiotici: Quaderni ASL TO4</title>
+<style>
+:root{--bg:#f6f7f8;--card:#fff;--tx:#1d2429;--mut:#5d6870;--line:#dde2e6;--ac:#1f6f78;--ac2:#e3f1f2;
+--l1:#1e7a46;--l1b:#e1f3e8;--l2:#946200;--l2b:#fbf0d6;--l3:#2c5aa0;--l3b:#e2ebf8;--l0:#555;--l0b:#eceef0;--warn:#a23b1f;--warnb:#fbe8e2}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--card:#1d2328;--tx:#e6eaed;--mut:#9aa6ae;--line:#2f383e;--ac:#59b4bd;--ac2:#1d3336;
+--l1:#6fd197;--l1b:#16301f;--l2:#e2b64f;--l2b:#35290d;--l3:#8db4ee;--l3b:#18283f;--l0:#bbb;--l0b:#2a3034;--warn:#f0a58f;--warnb:#3a1f17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+header{padding:18px 0 8px}
+h1{font-size:1.35rem;margin:0 0 2px}
+.sub{color:var(--mut);font-size:.88rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+#q{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx)}
+#q:focus{outline:2px solid var(--ac);border-color:transparent}
+.tabs{display:flex;gap:4px;margin-top:8px;overflow-x:auto}
+.tab{flex:1 0 auto;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:8px;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{padding:4px 11px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:99px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ac2);border-color:var(--ac);color:var(--ac);font-weight:600}
+.count{color:var(--mut);font-size:.85rem;margin:10px 2px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.card>h2,.card>summary{margin:0;padding:11px 14px;font-size:1rem;line-height:1.3}
+.card>h2{background:var(--ac2);display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.src{flex:none;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--card);border:1px solid var(--ac);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.gnota{padding:8px 14px;font-size:.88rem;color:var(--mut);border-bottom:1px solid var(--line)}
+.riga{display:grid;grid-template-columns:118px 1.4fr 1fr 1.1fr;gap:4px 14px;padding:10px 14px;border-top:1px solid var(--line);font-size:.93rem}
+.card>h2+.riga,.gnota+.riga{border-top:0}
+.tag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;align-self:start;justify-self:start;padding:2px 8px;border-radius:6px;background:var(--l0b);color:var(--l0)}
+.l1 .tag{background:var(--l1b);color:var(--l1)}.l2 .tag{background:var(--l2b);color:var(--l2)}.l3 .tag{background:var(--l3b);color:var(--l3)}
+.riga b{display:block}
+.lab{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ped{margin-top:3px;color:var(--mut);font-size:.88rem}
+.nt{color:var(--mut);font-size:.88rem}
+details.card>summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▸";color:var(--ac);margin-right:2px}
+details[open].card>summary::before{content:"▾"}
+.sum{flex:1;font-weight:600}
+.badge{font-size:.78rem;color:var(--mut)}
+.body{padding:2px 14px 12px}
+.body ul{margin:6px 0;padding-left:20px}
+.body li{margin:4px 0}
+.info{background:var(--ac2);border-radius:8px;padding:8px 11px;margin:8px 0;font-size:.9rem}
+.ind{font-size:.9rem}
+.ind .q{font-size:.72rem;font-weight:700;color:var(--ac);margin-right:4px}
+.cat{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.sch{padding:11px 14px 12px}
+.sch h3{margin:2px 0 4px;font-size:1rem;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.sch ul{margin:6px 0 0;padding-left:20px}.sch li{margin:5px 0;font-size:.93rem}
+.seg{padding:10px 14px;border-left:4px solid var(--warn);background:var(--warnb);border-radius:0 10px 10px 0;margin:10px 0;font-size:.93rem}
+.seg.min{border-left-color:var(--mut);background:var(--l0b)}
+.seg .src{margin-right:6px}
+.note{color:var(--mut);font-size:.85rem;margin:12px 2px}
+.vuoto{padding:30px 10px;text-align:center;color:var(--mut)}
+footer{margin-top:26px;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:700px){.riga{grid-template-columns:1fr;gap:5px}.tag{justify-self:start}}
+@media print{.bar,.chips{display:none}body{background:#fff;color:#000}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Antibiotici: Quaderni ASL TO4</h1>
+  <div class="sub">Schemi estratti dai Quaderni 2026 per i MMG. Fa fede il PDF; verificare le dosi anche sulla scheda tecnica.</div>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Cerca: farmaco, sindrome, parola (es. nitrofurantoina, gravidanza, CAP, TAVI)" autocomplete="off" aria-label="Cerca">
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div>
+<div id="chips" class="chips"></div>
+<div id="count" class="count"></div>
+<main id="out"></main>
+<details class="card" style="margin-top:22px"><summary><span class="sum">Fonti</span></summary><div class="body" id="fonti"></div></details>
+<footer>Estratto dai Quaderni dell'ASL TO4 (Assistenza sanitaria territoriale). Aggiornato al <span id="agg"></span>. Le righe «Da verificare» elencano incoerenze trovate nei PDF: controllare l'originale prima di citare. La ricerca avviene nel tuo browser: nulla viene inviato o salvato. Gilberto Lacchia, 2026 v.1.0</footer>
+</div>
+
+<script id="dati" type="application/json">/*DATI*/</script>
+<script>
+const D=JSON.parse(document.getElementById('dati').textContent);
+const $=s=>document.querySelector(s);
+const norm=s=>String(s==null?'':s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FONTI={};D.meta.fonti.forEach(f=>FONTI[f.id]=f);
+const state={tab:'schemi',q:'',area:'',quad:''};
+const TABS=[['schemi','Schemi'],['farmaci','Farmaci'],['schede','Schede'],['segnalazioni','Da verificare']];
+const terms=()=>norm(state.q).split(/\s+/).filter(Boolean);
+const match=(hay,ts)=>{const h=norm(hay);return ts.every(t=>h.includes(t))};
+const lc=l=>/^prima/.test(l)?'l1':/^seconda/.test(l)?'l2':/^allergia/.test(l)?'l3':'';
+const rowHay=r=>[r.farmaco,r.dose,r.dosePed,r.durata,r.note,r.linea,(r.principi||[]).join(' ')].join(' ');
+const srcTag=(q,p)=>`<span class="src" title="${esc((FONTI[q]||{}).titolo||'')}">${esc(q)} · p.${esc(p)}</span>`;
+
+function renderSchemi(){
+  const ts=terms(),groups=new Map();
+  D.schemi.forEach(r=>{
+    if(state.area&&r.area!==state.area)return;
+    const k=r.q+'|'+r.gruppo;
+    if(!groups.has(k))groups.set(k,{r0:r,rows:[],nota:''});
+    const g=groups.get(k);g.rows.push(r);if(r.gruppoNota)g.nota=r.gruppoNota;
+  });
+  let n=0,out='';
+  groups.forEach(g=>{
+    const gh=g.r0.gruppo+' '+g.r0.area+' '+g.nota;
+    const rows=g.rows.filter(r=>match(gh+' '+rowHay(r),ts));
+    if(!rows.length)return;
+    n+=rows.length;
+    out+=`<section class="card"><h2><span>${esc(g.r0.gruppo)}</span>${srcTag(g.r0.q,g.r0.pag)}</h2>`;
+    if(g.nota)out+=`<div class="gnota">${esc(g.nota)}</div>`;
+    rows.forEach(r=>{
+      out+=`<div class="riga ${lc(r.linea)}"><div class="tag">${esc(r.linea)}</div>
+      <div><b>${esc(r.farmaco)}</b>${esc(r.dose)}${r.dosePed?`<div class="ped">Pediatrico: ${esc(r.dosePed)}</div>`:''}</div>
+      <div><span class="lab">Durata</span>${esc(r.durata||'—')}</div>
+      <div class="nt">${esc(r.note||'')}</div></div>`;
+    });
+    out+='</section>';
+  });
+  return {n,unit:'righe',html:out};
+}
+
+function renderFarmaci(){
+  const ts=terms();let n=0,out='';
+  D.farmaci.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'it')).forEach(f=>{
+    const rows=D.schemi.filter(r=>(r.principi||[]).includes(f.key));
+    if(!rows.length&&!f.info.length)return;
+    const info=f.info.map(i=>i.testo+' '+i.fonte).join(' ');
+    const hay=f.nome+' '+info+' '+rows.map(r=>r.gruppo+' '+r.area+' '+rowHay(r)).join(' ');
+    if(!match(hay,ts))return;
+    n++;
+    const aree=[...new Set(rows.map(r=>r.area))].join(' · ');
+    out+=`<details class="card"${ts.length?' open':''}><summary><span class="sum">${esc(f.nome)}</span><span class="badge">${rows.length} indicazioni${aree?' · '+esc(aree):''}</span></summary><div class="body">`;
+    f.info.forEach(i=>{out+=`<div class="info">${esc(i.testo)} <span class="badge">(${esc(i.fonte)})</span></div>`});
+    if(rows.length){
+      out+='<ul>';
+      rows.forEach(r=>{
+        const multi=(r.principi||[]).length>1?` <i>(${esc(r.farmaco)})</i>`:'';
+        out+=`<li class="ind"><span class="q">${esc(r.q)} p.${esc(r.pag)}</span><b>${esc(r.gruppo)}</b> · ${esc(r.linea)}${multi}<br>${esc(r.dose)}${r.dosePed?` <span class="ped">[pediatrico: ${esc(r.dosePed)}]</span>`:''} · durata: ${esc(r.durata||'—')}${r.note?`<br><span class="nt">${esc(r.note)}</span>`:''}</li>`;
+      });
+      out+='</ul>';
+    }
+    out+='</div></details>';
+  });
+  const pre=`<div class="note">Dove non indicato diversamente: prescrivibile dal MMG/MAP con ricetta ripetibile, distribuzione in farmacia aperta al pubblico. Le fasce provengono dalle tabelle di Q02 (p.11) e Q05 (p.7).</div>`;
+  return {n,unit:'farmaci',html:pre+out};
+}
+
+function renderSchede(){
+  const ts=terms();let n=0,out='';
+  D.schede.forEach(s=>{
+    if(state.quad&&s.q!==state.quad)return;
+    if(!match(s.titolo+' '+s.categoria+' '+s.punti.join(' '),ts))return;
+    n++;
+    out+=`<section class="card sch"><div class="cat">${esc(s.categoria)}</div><h3><span>${esc(s.titolo)}</span>${srcTag(s.q,s.pag)}</h3><ul>${s.punti.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></section>`;
+  });
+  return {n,unit:'schede',html:out};
+}
+
+function renderSeg(){
+  const ts=terms();let n=0,out='';
+  D.segnalazioni.forEach(s=>{
+    if(!match(s.q+' '+s.tipo+' '+s.testo,ts))return;
+    n++;
+    out+=`<div class="seg${s.tipo==='Minore'?' min':''}"><span class="src">${esc(s.q)} · p.${esc(s.pag)}</span><b>${esc(s.tipo)}.</b> ${esc(s.testo)}</div>`;
+  });
+  return {n,unit:'segnalazioni',html:out};
+}
+
+function renderChips(){
+  let items=[];
+  if(state.tab==='schemi')items=[...new Set(D.schemi.map(r=>r.area))].map(a=>[a,a,'area']);
+  if(state.tab==='schede')items=D.meta.fonti.map(f=>[f.id,f.id+' · '+f.corto,'quad']);
+  $('#chips').innerHTML=items.map(([v,l,k])=>`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${state[k]===v}">${esc(l)}</button>`).join('');
+}
+
+function render(){
+  $('#tabs').innerHTML=TABS.map(([id,l])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="${state.tab===id}">${l}</button>`).join('');
+  renderChips();
+  const r={schemi:renderSchemi,farmaci:renderFarmaci,schede:renderSchede,segnalazioni:renderSeg}[state.tab]();
+  $('#count').textContent=r.n+' '+r.unit;
+  $('#out').innerHTML=r.n?r.html:'<div class="vuoto">Nessun risultato. Prova con meno parole o con un\'altra scheda.</div>';
+}
+
+$('#q').addEventListener('input',e=>{state.q=e.target.value;render()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');
+  if(t){state.tab=t.dataset.tab;render();return}
+  const c=e.target.closest('.chip');
+  if(c){const k=c.dataset.k;state[k]=state[k]===c.dataset.v?'':c.dataset.v;render()}
+});
+$('#fonti').innerHTML='<ul>'+D.meta.fonti.map(f=>`<li><b>${esc(f.id)}</b> · ${esc(f.numero)}: ${esc(f.titolo)} (${esc(f.data)})</li>`).join('')+'</ul>';
+$('#agg').textContent=D.meta.aggiornato.split('-').reverse().join('/');
+render();
+</script>
+</body>
+</html>

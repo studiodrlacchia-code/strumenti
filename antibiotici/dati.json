@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "titolo": "Antibiotici: schemi dei Quaderni ASL TO4",
+    "aggiornato": "2026-12-07",
+    "fonti": [
+      {"id": "Q01", "corto": "Principi generali", "numero": "Quaderno 01/2026", "titolo": "La terapia antibiotica empirica nell'adulto", "data": "gennaio 2026"},
+      {"id": "Q02", "corto": "IVU", "numero": "Quaderno 2/2026", "titolo": "La terapia antibiotica delle infezioni delle vie urinarie nell'adulto", "data": "marzo 2026"},
+      {"id": "Q03", "corto": "Endocardite", "numero": "Quaderno 2/2025 sulla copertina (il file è numerato 03)", "titolo": "Antibiotico profilassi nella endocardite batterica", "data": "giugno 2026"},
+      {"id": "Q05", "corto": "CAP", "numero": "Quaderno 5/2026", "titolo": "La terapia antibiotica delle CAP nell'adulto", "data": "2026"}
+    ]
+  },
+
+  "schemi": [
+    {"q": "Q02", "pag": 4, "area": "IVU", "gruppo": "Cistite: terapia empirica (resistenze non note)", "gruppoNota": "Patogeni principali: E. coli, E. faecalis, K. pneumoniae, E. faecium. Vale anche nei portatori di catetere vescicale.", "linea": "prima", "principi": ["nitrofurantoina"], "farmaco": "Nitrofurantoina", "dose": "50–100 mg per os ogni 6 ore (4 volte al giorno)", "durata": "Almeno una settimana; minimo 5 giorni", "note": "Gravidanza: evitare dalla 38ª alla 42ª settimana."},
+    {"q": "Q02", "pag": 4, "area": "IVU", "gruppo": "Cistite: terapia empirica (resistenze non note)", "linea": "prima (alternativa)", "principi": ["fosfomicina"], "farmaco": "Fosfomicina", "dose": "3 g/die per os", "durata": "Singola somministrazione", "note": ""},
+    {"q": "Q02", "pag": 4, "area": "IVU", "gruppo": "Cistite: terapia empirica (resistenze non note)", "linea": "seconda", "principi": ["cotrimossazolo"], "farmaco": "Co-trimossazolo (sulfametossazolo + trimetoprim)", "dose": "160/800 mg per os ogni 12 ore", "durata": "Almeno 5 giorni", "note": "Gravidanza: evitare nel I trimestre."},
+    {"q": "Q02", "pag": 4, "area": "IVU", "gruppo": "Cistite: terapia empirica (resistenze non note)", "linea": "seconda", "principi": ["pivmecillinam"], "farmaco": "Pivmecillinam", "dose": "400 mg ogni 8 ore", "durata": "3 giorni", "note": ""},
+
+    {"q": "Q02", "pag": 6, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "gruppoNota": "La seconda scelta è la prima scelta per le IVU sostenute da batteri diversi da E. coli.", "linea": "prima", "principi": ["nitrofurantoina"], "farmaco": "Nitrofurantoina", "dose": "50–100 mg per os ogni 6 ore", "durata": "Almeno una settimana; minimo 5 giorni", "note": "Solo per infezioni da E. coli."},
+    {"q": "Q02", "pag": 6, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "prima", "principi": ["fosfomicina"], "farmaco": "Fosfomicina", "dose": "3 g per os", "durata": "3 g/die in singola somministrazione", "note": "Solo per infezioni da E. coli."},
+    {"q": "Q02", "pag": 6, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["cotrimossazolo"], "farmaco": "Co-trimossazolo", "dose": "160/800 mg per os ogni 12 ore", "durata": "Almeno 5 giorni", "note": ""},
+    {"q": "Q02", "pag": 6, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["amikacina"], "farmaco": "Amikacina", "dose": "15 mg/kg/dose IM/EV (dose massima 1,5 g/die)", "durata": "Singola somministrazione", "note": "Non indicati in presenza di alternative meno tossiche."},
+    {"q": "Q02", "pag": 6, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["gentamicina"], "farmaco": "Gentamicina", "dose": "3–5 mg/kg/dose IM/EV", "durata": "Dose giornaliera (durata non indicata)", "note": "Non indicati in presenza di alternative meno tossiche."},
+    {"q": "Q02", "pag": 6, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["levofloxacina"], "farmaco": "Levofloxacina", "dose": "250 mg (via e frequenza non indicate)", "durata": "3 giorni", "note": "Non indicati in presenza di alternative meno tossiche."},
+    {"q": "Q02", "pag": 6, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["ciprofloxacina"], "farmaco": "Ciprofloxacina", "dose": "«250 mg per 2 o 500 mg x2» (testo del quaderno)", "durata": "3 giorni", "note": "Non indicati in presenza di alternative meno tossiche."},
+
+    {"q": "Q02", "pag": 7, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "gruppoNota": "Valutare eventuale ricovero. La seconda scelta è la prima scelta per le IVU sostenute da batteri diversi da E. coli.", "linea": "prima", "principi": ["amikacina"], "farmaco": "Amikacina", "dose": "15 mg/kg/dose IM/EV (dose massima 1,5 g/die)", "durata": "Singola somministrazione, oppure al massimo 7–10 giorni senza superare 1,5 g/die", "note": "Valutare funzione renale e ototossicità."},
+    {"q": "Q02", "pag": 7, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "prima", "principi": ["gentamicina"], "farmaco": "Gentamicina", "dose": "3–5 mg/kg/dose IM/EV", "durata": "7–10 giorni", "note": "Valutare funzione renale e ototossicità."},
+    {"q": "Q02", "pag": 7, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["cotrimossazolo"], "farmaco": "Co-trimossazolo", "dose": "160/800 mg per os ogni 12 ore", "durata": "Almeno 5 giorni, massimo 7", "note": ""},
+    {"q": "Q02", "pag": 7, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["levofloxacina"], "farmaco": "Levofloxacina", "dose": "500 mg per os", "durata": "7–14 giorni", "note": ""},
+    {"q": "Q02", "pag": 7, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti alle cefalosporine di 3ª generazione (terapia mirata)", "linea": "seconda", "principi": ["ciprofloxacina"], "farmaco": "Ciprofloxacina", "dose": "500 mg per os ogni 12 ore", "durata": "7 giorni", "note": ""},
+
+    {"q": "Q02", "pag": 8, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "gruppoNota": "Buona pratica clinica (LG AIFA OPERA, IDSA): come prima scelta aminoglicosidi in singola somministrazione, co-trimossazolo o nitrofurantoina (solo E. coli); fosfomicina orale per le infezioni da E. coli.", "linea": "prima", "principi": ["amikacina"], "farmaco": "Amikacina", "dose": "15 mg/kg/dose IM/EV (dose massima 1,5 g/die)", "durata": "Singola somministrazione", "note": "Non indicati in presenza di alternative meno tossiche. Nella cella della tabella compare anche «Infezioni sostenute da E. coli»."},
+    {"q": "Q02", "pag": 8, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "linea": "prima", "principi": ["gentamicina"], "farmaco": "Gentamicina", "dose": "3–5 mg/kg/dose IM/EV", "durata": "Dose giornaliera (durata non indicata)", "note": "Non indicati in presenza di alternative meno tossiche."},
+    {"q": "Q02", "pag": 8, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "linea": "prima", "principi": ["nitrofurantoina"], "farmaco": "Nitrofurantoina", "dose": "50–100 mg per os ogni 6 ore", "durata": "Almeno una settimana; minimo 5 giorni", "note": "Solo per infezioni da E. coli."},
+    {"q": "Q02", "pag": 8, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "linea": "prima", "principi": ["cotrimossazolo"], "farmaco": "Co-trimossazolo", "dose": "160/800 mg per os ogni 12 ore", "durata": "Almeno 5 giorni", "note": ""},
+    {"q": "Q02", "pag": 8, "area": "IVU", "gruppo": "IVU non complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "linea": "seconda", "principi": ["fosfomicina"], "farmaco": "Fosfomicina", "dose": "3 g per os", "durata": "1 giorno", "note": "Solo per infezioni da E. coli."},
+
+    {"q": "Q02", "pag": 9, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "gruppoNota": "Senza segni di sepsi e senza compromissione della funzione renale si possono considerare come prima scelta aminoglicosidi o co-trimossazolo (buona pratica clinica). Valutare eventuale ricovero.", "linea": "prima", "principi": ["cotrimossazolo"], "farmaco": "Co-trimossazolo", "dose": "6 compresse da 160/800 mg per os (intervallo di somministrazione non indicato)", "durata": "7 giorni", "note": "Off label per posologia e durata."},
+    {"q": "Q02", "pag": 9, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "linea": "prima", "principi": ["amikacina"], "farmaco": "Amikacina", "dose": "15 mg/kg/dose IM/EV (dose massima 1,5 g/die)", "durata": "Al massimo 7–10 giorni senza superare 1,5 g/die", "note": "Non indicati in presenza di alternative meno tossiche."},
+    {"q": "Q02", "pag": 9, "area": "IVU", "gruppo": "IVU complicata: Enterobacterales resistenti ai carbapenemi (CRE)", "linea": "prima", "principi": ["gentamicina"], "farmaco": "Gentamicina", "dose": "3–5 mg/kg/dose IM/EV", "durata": "7–10 giorni", "note": "Non indicati in presenza di alternative meno tossiche."},
+
+    {"q": "Q02", "pag": 10, "area": "IVU", "gruppo": "IVU complicata: Pseudomonas difficile da trattare (DTR)", "gruppoNota": "DTR = ceppo resistente a ceftazidime, piperacillina-tazobactam, cefepime, aztreonam, meropenem, imipenem-cilastatina, levofloxacina, ciprofloxacina (definizione ESCMID, CMI 2022).", "linea": "prima", "principi": ["amikacina"], "farmaco": "Amikacina", "dose": "15 mg/kg/dose IM/EV (dose massima 1,5 g/die)", "durata": "Dose singola («one shot»)", "note": ""},
+    {"q": "Q02", "pag": 10, "area": "IVU", "gruppo": "IVU complicata: Pseudomonas difficile da trattare (DTR)", "linea": "prima", "principi": ["gentamicina"], "farmaco": "Gentamicina", "dose": "3–5 mg/kg/dose IM/EV", "durata": "Dose singola («one shot»)", "note": ""},
+
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: paziente con meno di 65 anni, immunocompetente", "gruppoNota": "Durata generale della terapia: non meno di 5 giorni, anche nell'immunocompetente senza comorbidità.", "linea": "prima", "principi": ["amoxicillina"], "farmaco": "Amoxicillina", "dose": "1 g per os ogni 8 ore", "durata": "Almeno 5 giorni", "note": ""},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: paziente con meno di 65 anni, immunocompetente", "linea": "seconda", "principi": ["amoxicillina-clavulanato"], "farmaco": "Amoxicillina-acido clavulanico", "dose": "875/125 mg: 1 g ogni 8 ore", "durata": "Almeno 5 giorni", "note": ""},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: paziente con meno di 65 anni, immunocompetente", "linea": "seconda", "principi": ["ceftriaxone"], "farmaco": "Ceftriaxone", "dose": "1–2 g IM, 1 fiala al giorno", "durata": "Almeno 5 giorni", "note": "Con fattori di rischio e necessità di via EV contattare lo specialista."},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: paziente con meno di 65 anni, immunocompetente", "linea": "seconda", "principi": ["cefditoren"], "farmaco": "Cefditoren", "dose": "200–400 mg: 1 cpr ogni 12 ore", "durata": "Almeno 5 giorni", "note": "Nel testo «Ceftidoren»."},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: paziente con meno di 65 anni, immunocompetente", "linea": "allergia", "principi": ["levofloxacina"], "farmaco": "Levofloxacina (monoterapia)", "dose": "500 mg, 1 o 2 volte al giorno", "durata": "Almeno 5 giorni", "note": "Allergia ai beta-lattamici. Tendenzialmente risparmiare i chinoloni. Non associare chinoloni e macrolidi (torsione di punta)."},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: paziente con meno di 65 anni, immunocompetente", "linea": "allergia", "principi": ["doxiciclina"], "farmaco": "Doxiciclina (monoterapia)", "dose": "100 mg: 2 cpr il primo giorno, poi 1 cpr al giorno (1 cpr ogni 12 ore: off label)", "durata": "Almeno 5 giorni", "note": "Allergia ai beta-lattamici."},
+
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: polmonite severa o rischio di germi atipici (Mycoplasma: 10–20% delle CAP)", "gruppoNota": "Valutare un agente attivo sugli intracellulari (Mycoplasma, Legionella, Chlamydia), in accordo con le schede tecniche.", "linea": "prima", "principi": ["amoxicillina"], "farmaco": "Amoxicillina", "dose": "1 g per os ogni 8 ore", "durata": "Almeno 5 giorni", "note": ""},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: polmonite severa o rischio di germi atipici (Mycoplasma: 10–20% delle CAP)", "linea": "associazione facoltativa", "principi": ["doxiciclina", "claritromicina", "azitromicina"], "farmaco": "± Doxiciclina o macrolide (claritromicina, azitromicina)", "dose": "Doxiciclina 100 mg: 2 cpr il primo giorno, poi 1 cpr al giorno. Claritromicina 250 o 500 mg: 1 cpr ogni 12 ore. Azitromicina 500 mg: 1 cpr al giorno per 3 giorni.", "durata": "Azitromicina 3 giorni; gli altri almeno 5", "note": "Azitromicina in alternativa: 500 mg il 1° giorno, poi 250 mg/die per 4 giorni (il quaderno non completa la frase sulla prescrivibilità)."},
+
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: più di 65 anni, fragile, con fattori di rischio o polipatologia (CAD, diabete, nefropatie), in RSA o immunodepresso", "gruppoNota": "Durata generale della terapia: non meno di 5 giorni.", "linea": "prima", "principi": ["amoxicillina-clavulanato"], "farmaco": "Amoxicillina-acido clavulanico", "dose": "875/125 mg: 1 g ogni 8 ore", "durata": "Almeno 5 giorni", "note": "Associare doxiciclina o macrolide (riga seguente)."},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: più di 65 anni, fragile, con fattori di rischio o polipatologia (CAD, diabete, nefropatie), in RSA o immunodepresso", "linea": "associazione", "principi": ["doxiciclina", "claritromicina", "azitromicina"], "farmaco": "+ Doxiciclina o macrolide (claritromicina, azitromicina)", "dose": "Doxiciclina 100 mg: 2 cpr il primo giorno, poi 1 cpr al giorno. Claritromicina 250 o 500 mg: 1 cpr ogni 12 ore. Azitromicina 500 mg: 1 cpr al giorno per 3 giorni.", "durata": "Azitromicina 3 giorni; gli altri almeno 5", "note": "Vale sia per la prima linea sia per la seconda."},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: più di 65 anni, fragile, con fattori di rischio o polipatologia (CAD, diabete, nefropatie), in RSA o immunodepresso", "linea": "seconda", "principi": ["ceftriaxone"], "farmaco": "Ceftriaxone + doxiciclina o macrolide", "dose": "1–2 g IM, 1 fiala al giorno", "durata": "Almeno 5 giorni", "note": "Con fattori di rischio e necessità di via EV contattare lo specialista."},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: più di 65 anni, fragile, con fattori di rischio o polipatologia (CAD, diabete, nefropatie), in RSA o immunodepresso", "linea": "seconda", "principi": ["cefditoren"], "farmaco": "Cefditoren + doxiciclina o macrolide", "dose": "200–400 mg: 1 cpr ogni 12 ore", "durata": "Almeno 5 giorni", "note": "Nel testo «Ceftidoren»."},
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP: più di 65 anni, fragile, con fattori di rischio o polipatologia (CAD, diabete, nefropatie), in RSA o immunodepresso", "linea": "allergia", "principi": ["levofloxacina"], "farmaco": "Levofloxacina (monoterapia)", "dose": "500 mg, 1 o 2 volte al giorno", "durata": "Almeno 5 giorni", "note": "Allergia ai beta-lattamici. Non associare a macrolidi (torsione di punta)."},
+
+    {"q": "Q05", "pag": 3, "area": "CAP", "gruppo": "CAP da aspirazione", "gruppoNota": "Amoxicillina e amoxicillina-clavulanato sono comunque attive contro gli anaerobi.", "linea": "prima", "principi": ["amoxicillina", "amoxicillina-clavulanato"], "farmaco": "Amoxicillina o amoxicillina-clavulanato", "dose": "Amoxicillina 1 g ogni 8 ore; amoxicillina-clavulanato 875/125 mg: 1 g ogni 8 ore", "durata": "Almeno 5 giorni", "note": ""},
+    {"q": "Q05", "pag": 4, "area": "CAP", "gruppo": "CAP da aspirazione", "linea": "casi severi", "principi": ["piperacillina-tazobactam"], "farmaco": "Piperacillina-tazobactam", "dose": "4,5 g: 1 fiala ogni 8–6 ore, in infusione prolungata (3–4 ore)", "durata": "Non indicata", "note": "Esempio: paziente in RSA non ospedalizzabile. Rivolgersi allo specialista se non risponde alla terapia iniziale, con secrezioni purulente o verdastre o recente isolamento respiratorio e sospetta polmonite da Pseudomonas aeruginosa. Formulazione 4,5 g in fascia H-OSP."},
+
+    {"q": "Q03", "pag": 6, "area": "Profilassi endocardite", "gruppo": "Procedure odontoiatriche (singola dose 30–60 min prima)", "gruppoNota": "Bersaglio: streptococchi. Profilassi per i pazienti ad alto rischio; nel rischio intermedio da valutare caso per caso.", "linea": "prima", "principi": ["amoxicillina"], "farmaco": "Amoxicillina", "dose": "2 g per os", "dosePed": "50 mg/kg per os (max 2 g)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Prima scelta. Ottima biodisponibilità per via orale."},
+    {"q": "Q03", "pag": 6, "area": "Profilassi endocardite", "gruppo": "Procedure odontoiatriche (singola dose 30–60 min prima)", "linea": "prima", "principi": ["ampicillina"], "farmaco": "Ampicillina", "dose": "2 g IM o EV", "dosePed": "50 mg/kg IM o EV (max 2 g)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Non buona disponibilità per via orale."},
+    {"q": "Q03", "pag": 6, "area": "Profilassi endocardite", "gruppo": "Procedure odontoiatriche (singola dose 30–60 min prima)", "linea": "seconda", "principi": ["cefazolina", "ceftriaxone"], "farmaco": "Cefazolina o ceftriaxone", "dose": "1 g IM o EV", "dosePed": "50 mg/kg IM o EV (max 1 g)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Seconda scelta."},
+    {"q": "Q03", "pag": 6, "area": "Profilassi endocardite", "gruppo": "Procedure odontoiatriche (singola dose 30–60 min prima)", "linea": "allergia", "principi": ["azitromicina", "claritromicina"], "farmaco": "Azitromicina o claritromicina", "dose": "500 mg per os", "dosePed": "15 mg/kg per os (max 500 mg)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Allergia a penicillina o ampicillina."},
+    {"q": "Q03", "pag": 6, "area": "Profilassi endocardite", "gruppo": "Procedure odontoiatriche (singola dose 30–60 min prima)", "linea": "allergia", "principi": ["doxiciclina"], "farmaco": "Doxiciclina", "dose": "100 mg per os", "dosePed": "Meno di 45 kg: 2,2 mg/kg per os (max 100 mg). Più di 45 kg: 100 mg per os", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Allergia a penicillina o ampicillina. Sotto i 12 anni solo se non esistono assolutamente alternative."},
+
+    {"q": "Q03", "pag": 7, "area": "Profilassi endocardite", "gruppo": "Procedure cardiache (singola dose 30–60 min prima)", "gruppoNota": "Profilassi per impianto di dispositivi elettronici, interventi chirurgici o transcatetere di impianto di valvole protesiche, materiale protesico intravascolare, altro materiale estraneo. Per la chirurgia cardiaca alcune linee guida valutano la profilassi fino a 48 ore; una recente revisione (rif. 18 del quaderno) ha mostrato che non serve.", "linea": "prima", "principi": ["amoxicillina"], "farmaco": "Amoxicillina", "dose": "2 g per os", "dosePed": "50 mg/kg per os (max 2 g)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Prima scelta. Ottima biodisponibilità per via orale."},
+    {"q": "Q03", "pag": 7, "area": "Profilassi endocardite", "gruppo": "Procedure cardiache (singola dose 30–60 min prima)", "linea": "prima", "principi": ["ampicillina"], "farmaco": "Ampicillina", "dose": "2 g IM o EV", "dosePed": "50 mg/kg IM o EV (max 2 g)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Non buona disponibilità per via orale."},
+    {"q": "Q03", "pag": 7, "area": "Profilassi endocardite", "gruppo": "Procedure cardiache (singola dose 30–60 min prima)", "linea": "seconda", "principi": ["cefazolina", "ceftriaxone"], "farmaco": "Cefazolina o ceftriaxone", "dose": "1 g IM o EV", "dosePed": "50 mg/kg IM o EV (max 1 g)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Seconda scelta."},
+    {"q": "Q03", "pag": 7, "area": "Profilassi endocardite", "gruppo": "Procedure cardiache (singola dose 30–60 min prima)", "linea": "allergia", "principi": ["azitromicina", "claritromicina"], "farmaco": "Azitromicina o claritromicina", "dose": "500 mg per os", "dosePed": "15 mg/kg per os (max 500 mg)", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Allergia a penicillina o ampicillina."},
+    {"q": "Q03", "pag": 7, "area": "Profilassi endocardite", "gruppo": "Procedure cardiache (singola dose 30–60 min prima)", "linea": "allergia", "principi": ["doxiciclina"], "farmaco": "Doxiciclina", "dose": "100 mg per os", "dosePed": "Meno di 45 kg: 2,2 mg/kg per os (max 100 mg). Più di 45 kg: 100 mg per os", "durata": "Singola dose, 30–60 min prima della procedura", "note": "Allergia a penicillina o ampicillina. Sotto i 12 anni solo se non esistono assolutamente alternative."},
+
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: tratto respiratorio, esofago", "gruppoNota": "Antibiotico idealmente 30–60 minuti prima dell'intervento. Valutare quando impostare una terapia e non una profilassi. Clindamicina non più raccomandata (LG ESC 2023).", "linea": "prima", "principi": ["amoxicillina", "ampicillina"], "farmaco": "Amoxicillina o ampicillina", "dose": "Amoxicillina 2 g per os; ampicillina 2 g EV", "durata": "Singola dose", "note": ""},
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: tratto respiratorio, esofago", "linea": "allergia", "principi": ["azitromicina", "claritromicina"], "farmaco": "Azitromicina o claritromicina", "dose": "500 mg per os", "durata": "Singola dose", "note": "Allergia ai beta-lattamici."},
+
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: tratto gastrointestinale e genitourinario, paziente ad alto rischio", "gruppoNota": "Antibiotico idealmente 30–60 minuti prima dell'intervento. Valutare quando impostare una terapia e non una profilassi.", "linea": "profilassi", "principi": ["ampicillina", "amoxicillina-clavulanato", "amoxicillina", "gentamicina"], "farmaco": "Ampicillina, oppure amoxicillina-clavulanato, + gentamicina", "dose": "Ampicillina 2 g EV, oppure amoxicillina-clavulanato 2,2 g poi amoxicillina 1 g per os dopo 6 ore; + gentamicina 1,5–3 mg/kg in 60 minuti", "durata": "Singola dose (amoxicillina 1 g dopo 6 ore se si usa lo schema orale)", "note": ""},
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: tratto gastrointestinale e genitourinario, paziente ad alto rischio", "linea": "allergia", "principi": ["vancomicina", "teicoplanina", "gentamicina"], "farmaco": "Vancomicina o teicoplanina + gentamicina", "dose": "Vancomicina 15 mg/kg in 60 minuti, oppure teicoplanina 9–12 mg/kg; + gentamicina 1,5–3 mg/kg in 60 minuti", "durata": "Singola dose", "note": "Allergia ai beta-lattamici."},
+
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: tratto gastrointestinale e genitourinario, paziente a rischio moderato-basso", "linea": "profilassi", "principi": ["amoxicillina", "ampicillina"], "farmaco": "Amoxicillina o ampicillina", "dose": "Amoxicillina 2 g per os; ampicillina 2 g EV", "durata": "Singola dose", "note": ""},
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: tratto gastrointestinale e genitourinario, paziente a rischio moderato-basso", "linea": "allergia", "principi": ["vancomicina", "teicoplanina", "gentamicina"], "farmaco": "Vancomicina o teicoplanina + gentamicina", "dose": "Vancomicina 15 mg/kg in 60 minuti, oppure teicoplanina 9–12 mg/kg; + gentamicina 1,5–3 mg/kg in 60 minuti", "durata": "Singola dose", "note": "La cella è unita a quella dell'alto rischio. La tabella regionale di p.8 indica invece vancomicina 1 g EV da sola."},
+
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: cute, tessuti molli, apparato osteoarticolare", "linea": "profilassi", "principi": ["cefazolina"], "farmaco": "Cefazolina", "dose": "1 g EV", "durata": "Singola dose", "note": "Indicata in presenza di tessuto infetto o fortemente colonizzato, o intervento urgente (valutare terapia invece che profilassi)."},
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: cute, tessuti molli, apparato osteoarticolare", "linea": "allergia", "principi": ["vancomicina"], "farmaco": "Vancomicina", "dose": "1 g EV", "durata": "Singola dose", "note": "Anche se sospetto MRSA."},
+
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: regione buccale e dentaria", "linea": "profilassi", "principi": ["amoxicillina-clavulanato"], "farmaco": "Amoxicillina-clavulanato", "dose": "2,2 g EV, oppure 2 g per os", "durata": "Singola dose", "note": "Il quaderno cita l'alta prevalenza di germi ESBL-produttori. A p.6 la prima scelta per le procedure odontoiatriche è amoxicillina 2 g."},
+    {"q": "Q03", "pag": 10, "area": "Profilassi endocardite", "gruppo": "Tabella per singola manovra: regione buccale e dentaria", "linea": "allergia", "principi": ["azitromicina", "claritromicina"], "farmaco": "Azitromicina o claritromicina", "dose": "500 mg per os", "durata": "Singola dose", "note": "Allergia ai beta-lattamici."},
+
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: odontoiatriche, tratto respiratorio, esofago", "gruppoNota": "Dal Manuale di terapia antibiotica empirica, proposta regionale (v. 1 del 04/11/2021, revisione finale 19/03/2023). Se il paziente è già in terapia antibiotica, l'antibiotico va comunque dato 30–60 min prima. La clindamicina non è più raccomandata (LG ESC 2023, nota del quaderno).", "linea": "profilassi", "principi": ["amoxicillina", "ampicillina"], "farmaco": "Amoxicillina o ampicillina", "dose": "Amoxicillina 2 g per os; ampicillina 2 g", "durata": "Singola dose, 30–60 min prima", "note": ""},
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: odontoiatriche, tratto respiratorio, esofago", "linea": "allergia", "principi": ["clindamicina", "azitromicina", "claritromicina"], "farmaco": "Clindamicina, oppure azitromicina o claritromicina", "dose": "Clindamicina 600 mg per os o EV; azitromicina o claritromicina 500 mg per os", "durata": "Singola dose, 30–60 min prima", "note": "Clindamicina: non più raccomandata."},
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: gastroenterologiche e genitourinarie, alto rischio", "linea": "profilassi", "principi": ["ampicillina", "gentamicina", "amoxicillina"], "farmaco": "Ampicillina + gentamicina; amoxicillina dopo 6 ore", "dose": "Ampicillina 2 g EV + gentamicina 1,5 mg/kg; amoxicillina 1 g per os 6 ore dopo", "durata": "Singola dose, 30–60 min prima", "note": ""},
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: gastroenterologiche e genitourinarie, alto rischio", "linea": "allergia", "principi": ["vancomicina", "gentamicina"], "farmaco": "Vancomicina + gentamicina", "dose": "Vancomicina 1 g EV + gentamicina 1,5 mg/kg", "durata": "Singola dose, 30–60 min prima", "note": ""},
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: gastroenterologiche e genitourinarie, rischio moderato", "linea": "profilassi", "principi": ["amoxicillina", "ampicillina"], "farmaco": "Amoxicillina o ampicillina", "dose": "Amoxicillina 2 g per os; ampicillina 2 g", "durata": "Singola dose, 30–60 min prima", "note": ""},
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: gastroenterologiche e genitourinarie, rischio moderato", "linea": "allergia", "principi": ["vancomicina"], "farmaco": "Vancomicina", "dose": "1 g EV", "durata": "Singola dose, 30–60 min prima", "note": ""},
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: cute, strutture cutanee, tessuto muscoloscheletrico", "linea": "profilassi", "principi": ["cefazolina"], "farmaco": "Cefazolina", "dose": "1 g EV", "durata": "Singola dose, 30–60 min prima", "note": ""},
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: cute, strutture cutanee, tessuto muscoloscheletrico", "linea": "allergia", "principi": ["clindamicina", "vancomicina"], "farmaco": "Clindamicina o vancomicina", "dose": "Clindamicina 600 mg per os o EV; vancomicina 1 g EV", "durata": "Singola dose, 30–60 min prima", "note": "Clindamicina: non più raccomandata."}
+  ],
+
+  "farmaci": [
+    {"key": "amikacina", "nome": "Amikacina", "info": [{"fonte": "Q02 p.11", "testo": "IM/EV, fiale. Fascia A con nota 55."}]},
+    {"key": "amoxicillina", "nome": "Amoxicillina", "info": [{"fonte": "Q02 p.11, Q05 p.7", "testo": "Orale: compresse, capsule, sospensione. Fascia A."}]},
+    {"key": "amoxicillina-clavulanato", "nome": "Amoxicillina + inibitore delle beta-lattamasi", "info": [{"fonte": "Q02 p.11, Q05 p.7", "testo": "Orale: compresse, sospensione. Fascia A."}]},
+    {"key": "ampicillina", "nome": "Ampicillina", "info": []},
+    {"key": "azitromicina", "nome": "Azitromicina", "info": [{"fonte": "Q05 p.7", "testo": "Orale: compresse, sospensione. Fascia A."}]},
+    {"key": "cefazolina", "nome": "Cefazolina", "info": []},
+    {"key": "cefditoren", "nome": "Cefditoren", "info": [{"fonte": "Q05 p.7", "testo": "Orale: compresse. Fascia A."}]},
+    {"key": "ceftriaxone", "nome": "Ceftriaxone", "info": [{"fonte": "Q02 p.11, Q05 p.7", "testo": "IM, fiala: fascia A. La formulazione EV è in fascia H-RNRL e non è prescrivibile dal MMG/MAP."}]},
+    {"key": "ciprofloxacina", "nome": "Ciprofloxacina", "info": [{"fonte": "Q02 p.11", "testo": "Orale: compresse. Fascia A."}]},
+    {"key": "claritromicina", "nome": "Claritromicina", "info": [{"fonte": "Q05 p.7", "testo": "Orale: compresse. Fascia A."}]},
+    {"key": "clindamicina", "nome": "Clindamicina", "info": []},
+    {"key": "cotrimossazolo", "nome": "Co-trimossazolo", "info": [{"fonte": "Q02 p.11", "testo": "Orale: compresse. Fascia A."}]},
+    {"key": "doxiciclina", "nome": "Doxiciclina", "info": [{"fonte": "Q05 p.7", "testo": "Orale: compresse. Fascia A."}]},
+    {"key": "fosfomicina", "nome": "Fosfomicina", "info": [{"fonte": "Q02 p.11", "testo": "Orale: granulato. Fascia A."}]},
+    {"key": "gentamicina", "nome": "Gentamicina", "info": [{"fonte": "Q02 p.11", "testo": "IM, fiala 80 mg/2 ml (3F). Fascia C."}]},
+    {"key": "levofloxacina", "nome": "Levofloxacina", "info": [{"fonte": "Q02 p.11, Q05 p.7", "testo": "Orale: compresse. Fascia A."}]},
+    {"key": "nitrofurantoina", "nome": "Nitrofurantoina", "info": [{"fonte": "Q02 p.11", "testo": "Orale: 20 capsule (fascia non leggibile nel PDF). Dosaggio 50 mg in 15 compresse: fascia C."}]},
+    {"key": "piperacillina-tazobactam", "nome": "Piperacillina-tazobactam", "info": [{"fonte": "Q05 p.4", "testo": "Formulazione 4,5 g in fascia H-OSP."}]},
+    {"key": "pivmecillinam", "nome": "Pivmecillinam", "info": [{"fonte": "Q02 p.11", "testo": "Orale: compresse. Fascia C."}]},
+    {"key": "teicoplanina", "nome": "Teicoplanina", "info": []},
+    {"key": "vancomicina", "nome": "Vancomicina", "info": []}
+  ],
+
+  "schede": [
+    {"q": "Q01", "pag": "3-4", "categoria": "Principi", "titolo": "Infezione o colonizzazione?", "punti": [
+      "Colonizzazione: presenza, crescita e moltiplicazione di un germe senza sintomi, senza danno cellulare e senza invasione tissutale. Nessuna risposta immunitaria né manifestazione clinica: l'antibiotico non è indicato.",
+      "Infezione: ingresso, moltiplicazione e invasione dei tessuti, con risposta infiammatoria. Segni locali (segni di Celso: arrossamento, gonfiore, dolore, calore, essudato purulento) o sistemici (febbre, malessere).",
+      "Le semplici colonizzazioni vanno riconosciute e non trattate: il trattamento può danneggiare il paziente e favorisce nuove resistenze."]},
+    {"q": "Q01", "pag": "4, 7", "categoria": "Principi", "titolo": "Infezioni lievi che si possono curare senza antibiotici (Manuale AWaRe)", "punti": [
+      "Diarrea acuta: sì nella maggior parte dei casi, salvo diarrea emorragica significativa. Cardine: reidratazione e reintegrazione elettrolitica.",
+      "Bronchite: sì. Quasi tutti i casi sono virali.",
+      "Riacutizzazioni di BPCO: sì nella maggior parte dei casi lievi. Solo in alcuni casi l'antibiotico giova.",
+      "Infezioni dentali: sì nella maggior parte dei casi lievi. Di norma è più appropriato il trattamento odontoiatrico.",
+      "Otite media: sì nella maggior parte dei casi lievi (trattamento sintomatico).",
+      "Faringite: sì nella maggior parte dei casi lievi (infezione virale).",
+      "Sinusite: sì nella maggior parte dei casi lievi (infezione virale).",
+      "Cute e tessuti molli (lievi): solo per determinate patologie e pazienti. Ferite a basso rischio: nessun antibiotico. Morsi di animali: beneficiano solo le ferite in sedi ad alto rischio e i pazienti con grave immunosoppressione.",
+      "Basse vie urinarie: solo in pazienti selezionati senza fattori di rischio per infezione complicata. Nelle donne giovani non gravide, con sintomi lievi e che vogliono evitare o ritardare l'antibiotico, si può considerare il solo trattamento sintomatico."]},
+    {"q": "Q01", "pag": "4-5", "categoria": "Principi", "titolo": "Prima di prescrivere: promemoria", "punti": [
+      "Astenersi nelle infezioni virali e nelle infezioni batteriche autolimitanti.",
+      "Considerare di differire la prescrizione (per esempio otite media acuta, rinosinusite acuta) con un'adeguata rete di sicurezza.",
+      "Usare punteggi o liste di controllo dei sintomi per decidere su test, terapia e invio urgente.",
+      "Scegliere l'antimicrobico adeguato, alla dose appropriata, per la durata efficace più breve, per via appropriata (preferibilmente orale).",
+      "Tenere conto di età, comorbidità (immunodeficienza), funzione epatica e renale, gravidanza, allattamento, allergie, dispositivi medici o protesi.",
+      "Spettro d'azione il più ridotto possibile.",
+      "Fare la diagnosi in una visita di persona.",
+      "Profilassi antimicrobica solo se indicata. Evitare le associazioni senza una chiara indicazione.",
+      "Se non serve l'antibiotico: spiegare il decorso naturale e l'assenza di benefici, dare consigli sui sintomi e su cosa fare se peggiora (rete di sicurezza)."]},
+    {"q": "Q01", "pag": 6, "categoria": "Principi", "titolo": "Le 8 D", "punti": [
+      "Diagnosi: qual è la diagnosi clinica? C'è evidenza di infezione batterica significativa?",
+      "Decidere: gli antibiotici servono davvero? Servono colture o altri test?",
+      "Drug: quale antibiotico? Access, Watch o Reserve? Allergie, interazioni, controindicazioni?",
+      "Dose: quale dose e quante volte al giorno? Servono aggiustamenti (per esempio insufficienza renale)?",
+      "Delivery: quale formulazione? Se serve la via EV, quando passare all'orale?",
+      "Durata: per quanto tempo? Qual è la data di fine?",
+      "Discutere: informare su diagnosi, durata probabile dei sintomi, tossicità, cosa fare se non si guarisce.",
+      "Documentare: annotare decisioni e piano di gestione."]},
+    {"q": "Q01", "pag": 16, "categoria": "Principi", "titolo": "Classificazione AWaRe", "punti": [
+      "Access (verde): prima scelta per le infezioni comuni. Spettro ristretto, basso costo, buon profilo di sicurezza, basso potenziale di resistenza. Opzioni empiriche di prima o seconda scelta.",
+      "Watch (giallo): ampio spettro, generalmente più costosi. Prima scelta solo per quadri più gravi o infezioni in cui i patogeni resistono più probabilmente agli Access (per esempio le infezioni delle alte vie urinarie).",
+      "Reserve (rosso): ultima scelta per infezioni multiresistenti, con estrema parsimonia, nei casi estremamente gravi.",
+      "Il quaderno rimanda al Manuale AIFA «antibiotici AWaRe» (edizione italiana, gennaio 2023)."]},
+    {"q": "Q01", "pag": "13-15", "categoria": "Principi", "titolo": "Antibiotici tempo-dipendenti e concentrazione-dipendenti (PK/PD)", "punti": [
+      "Tempo-dipendenti: beta-lattamici (penicilline, cefalosporine, carbapenemi tranne imipenem), glicopeptidi, rifamicine, streptogramine, fluorochinoloni (per gli stafilococchi).",
+      "Tempo-dipendenti, obiettivo t > MIC: nell'immunocompetente almeno il 50–60% dell'intervallo tra le dosi; nell'immunocompromesso o nelle infezioni gravi il 100%. Concentrazioni più alte non aumentano l'effetto, solo la tossicità. Effetto post-antibiotico ridotto o assente.",
+      "Tempo-dipendenti, posologia: frazionare la dose giornaliera, tanto più spesso quanto più breve è l'emivita. Valutare l'infusione continua quando possibile (stabilità del farmaco in soluzione).",
+      "Concentrazione-dipendenti: aminoglicosidi, fluorochinoloni (bacilli Gram-negativi), carbapenemi (solo imipenem), metronidazolo.",
+      "Concentrazione-dipendenti, parametri: Cmax/MIC di 10–12 volte; AUC/MIC superiore a 40–50 per i Gram-positivi e superiore a 100–125 per i Gram-negativi.",
+      "Concentrazione-dipendenti, posologia: monosomministrazione giornaliera o al massimo due."]},
+    {"q": "Q01", "pag": "11-12, 15", "categoria": "Principi", "titolo": "Meccanismo, tipo d'azione e spettro", "punti": [
+      "Parete cellulare (generalmente battericidi): beta-lattamine (penicilline, cefalosporine, carbapenemi, monobactami), glicopeptidi.",
+      "Sintesi proteica: aminoglicosidi (battericidi) e tetracicline (batteriostatici); macrolidi, cloramfenicolo, lincosamidi, streptogramine, ossazolidinoni (principalmente batteriostatici).",
+      "Acidi nucleici: fluorochinoloni, rifamicine.",
+      "Acido folico e folinico: sulfamidici, trimetoprim.",
+      "Per le infezioni gravi e/o nei soggetti immunodepressi è raccomandato un antibiotico battericida.",
+      "Ampio spettro: utile quando il germe è ignoto o nelle infezioni miste, ma l'uso massiccio favorisce resistenze (esempio: amoxicillina-acido clavulanico). Spettro ristretto: preferito quando si conosce il patogeno, perché più selettivo e meno dannoso per la flora normale."]},
+    {"q": "Q01", "pag": "8-10", "categoria": "Principi", "titolo": "Concetti di farmacocinetica", "punti": [
+      "Assorbimento: dipende da via di somministrazione (l'EV non ha fase di assorbimento), forma farmaceutica, liposolubilità e idrosolubilità.",
+      "Biodisponibilità: percentuale della dose che raggiunge la circolazione sistemica; dipende da assorbimento e metabolismo di primo passaggio epatico. Per via EV è il 100%.",
+      "AUC: area sotto la curva concentrazione-tempo; misura l'esposizione totale ed è proporzionale alla biodisponibilità.",
+      "Finestra terapeutica: intervallo tra la concentrazione minima efficace e quella tossica. Un indice terapeutico ristretto può richiedere il controllo del dosaggio sulle concentrazioni plasmatiche.",
+      "Tmax ed emivita: determinano frequenza di somministrazione e durata della terapia. Funzione renale o epatica, età e interazioni possono prolungare o ridurre l'emivita."]},
+    {"q": "Q01", "pag": "17-18", "categoria": "Principi", "titolo": "Escalation e de-escalation", "punti": [
+      "Escalation: terapia empirica ragionata, con passaggio a spettro più ampio o ad associazioni se le circostanze lo richiedono. Attuabile in paziente stabile, senza immunodepressione o fragilità (età molto avanzata, diabete, gravidanza) e con sindrome non severa o facilmente controllabile. Richiede monitoraggio e rivalutazione.",
+      "De-escalation: passaggio a spettro meno ampio o sospensione dell'associazione, di norma dopo isolamento del germe e antibiogramma. È fortemente raccomandata nell'Antimicrobial Stewardship.",
+      "Obiettivo secondario: sospendere presto l'antibiotico se l'infezione non si è realmente instaurata. Preferire, quando possibile, un singolo antibiotico."]},
+    {"q": "Q01", "pag": "19-20", "categoria": "Principi", "titolo": "Leggere la MIC e i breakpoint (EUCAST)", "punti": [
+      "MIC: la più bassa concentrazione di antibiotico che blocca la crescita visibile del batterio in vitro.",
+      "Breakpoint (EUCAST): soglie che classificano il batterio come Sensibile (S), Intermedio (I: sensibile con esposizione aumentata) o Resistente (R).",
+      "Per scegliere la terapia mirata non confrontare i valori di MIC tra antibiotici cercando il più basso: conta la distanza dal breakpoint.",
+      "Esempio del quaderno: antibiotico A con MIC 0,5 mg/L e breakpoint 2 mg/L; antibiotico B con MIC 2 mg/L e breakpoint 16 mg/L. B è la scelta più favorevole.",
+      "Più la MIC è distante dal breakpoint, minore è la probabilità di insorgenza di resistenza."]},
+
+    {"q": "Q02", "pag": 2, "categoria": "Definizioni", "titolo": "Definizioni di IVU (LG AIFA OPERA)", "punti": [
+      "IVU complicata: presenza di almeno uno tra gravidanza, segni di infezione sistemica o di invasione tissutale, alterazione del tratto urinario (ostruzione, calcolosi, derivazioni urinarie, cateterizzazione), patologie renali o comorbidità sistemiche (diabete mellito, neoplasie o malattie immunodepressive).",
+      "IVU non complicata: assenza delle condizioni e dei fattori di rischio appena elencati.",
+      "Enterobacterales: Enterobacteriaceae (Escherichia, Klebsiella, Salmonella, Shigella, Citrobacter, Enterobacter), Yersiniaceae (Yersinia, Serratia), Morganellaceae (Proteus, Providencia, Morganella)."]},
+    {"q": "Q02", "pag": "2-4", "categoria": "Quando trattare", "titolo": "Batteriuria asintomatica", "punti": [
+      "Definizione: una o più urinocolture positive con almeno 10^5 UFC/ml (con o senza piuria), senza segni acuti né sintomi di infezione urinaria.",
+      "Diabete, catetere, stent o nefrostomia, neutropenia, trapianto (oltre il primo mese dall'intervento, da valutare caso per caso) e anomalie congenite delle vie urinarie, da soli, non sono indicazione al trattamento.",
+      "Trattare solo se: intervento endoscopico con interruzione della continuità della mucosa; prima di procedure chirurgiche sulle vie urinarie o sostituzione di nefrostomia o stent; gravidanza. Da valutare nei pazienti in chemioterapia attiva o gravemente immunodepressi (nota degli autori).",
+      "Elenco di p.3: gravidanza, immunodepressi in chemioterapia attiva, oncologici, terapia con immunosoppressori, trapiantati renali, manovre invasive sulle vie urinarie. Nella tabella di p.4 compare anche il reflusso vescico-ureterale.",
+      "Gravidanza: evitare co-trimossazolo nel I trimestre e nitrofurantoina dalla 38ª alla 42ª settimana.",
+      "La sola piuria all'esame chimico-fisico o allo stick urinario non è indicazione a chiedere l'urinocoltura.",
+      "In caso di dubbio: esame urine con urinocoltura (se negativa, nessun antibiotico) e imaging (ecografia, TC, RM). Si possono valutare i probiotici."]},
+    {"q": "Q02", "pag": 5, "categoria": "Quando inviare", "titolo": "Invio in DEA e accertamenti (LG qSOFA)", "punti": [
+      "Valutare l'invio in DEA se: sospetto di sepsi (per esempio pielonefrite) o IVU complicata (per esempio coliche renali).",
+      "Segni: febbre o ipotermia, Giordano positivo, ematuria persistente, ipotensione, GCS < 15, tachipnea.",
+      "Fattori di rischio: età avanzata; immunodepressione (chemioterapia, biologici); trapianto renale; diabete mellito; nefropatie, insufficienza renale, dialisi; frequenti ricoveri, paziente di RSA, pregresso isolamento di MDRO.",
+      "Esami di prima linea: urinocoltura con esame urine. Seconda linea: emocromo, PCR, creatininemia, elettroliti, eventualmente transaminasi, LDH, CPK. Terza linea (imaging): ecografia, TC, RM.",
+      "Nella pagina 3 tra gli elementi da valutare per il DEA compaiono anche clinica, sospetta calcolosi, immunodepressione ed età."]},
+    {"q": "Q02", "pag": 9, "categoria": "Raccomandazioni", "titolo": "IVU da CRE: raccomandazioni (buona pratica clinica)", "punti": [
+      "IVU non complicate da CRE: come prima scelta aminoglicosidi in singola somministrazione, co-trimossazolo o nitrofurantoina (solo E. coli).",
+      "IVU non complicate da CRE: considerare la fosfomicina orale per le infezioni da E. coli.",
+      "IVU complicate da CRE senza segni di sepsi: si possono considerare come prima scelta aminoglicosidi o co-trimossazolo, purché la funzione renale non sia compromessa."]},
+
+    {"q": "Q03", "pag": 2, "categoria": "Rischio", "titolo": "Alto rischio di endocardite: profilassi antibiotica raccomandata", "punti": [
+      "Pregresso episodio di endocardite batterica.",
+      "Protesi valvolari biologiche o meccaniche, comprese le valvole transcatetere, o riparazione valvolare con materiale protesico.",
+      "Cardiopatia congenita cianogena non operata.",
+      "Cardiopatia congenita cianogena operata con materiale protesico (chirurgico o percutaneo): nei primi 6 mesi dopo l'intervento, o indefinitamente se restano shunt o insufficienza valvolare.",
+      "Chiusura percutanea di difetti settali o dell'auricola sinistra, filtri cavali: nei primi 6 mesi dopo l'intervento.",
+      "Trapianto cardiaco. Sistemi di assistenza ventricolare (cuore artificiale).",
+      "Consulto con il cardiologo curante anche dopo i 6 mesi, per valutare l'esito dopo l'ecocardiogramma transesofageo (di norma a circa 3 mesi): endotelizzazione del dispositivo e leak residui."]},
+    {"q": "Q03", "pag": 2, "categoria": "Rischio", "titolo": "Rischio intermedio: profilassi non sempre di routine, da valutare caso per caso", "punti": [
+      "Cardiopatia reumatica. Malattia valvolare degenerativa non reumatica.",
+      "Anomalie valvolari congenite: bicuspidia aortica, prolasso mitralico con importante inspessimento dei foglietti.",
+      "Cardiomiopatia ipertrofica.",
+      "Dispositivi cardiovascolari impiantati elettronici (CIED).",
+      "Cardiopatia congenita non cianogena (escluso il difetto del setto atriale tipo 2)."]},
+    {"q": "Q03", "pag": 3, "categoria": "Prevenzione", "titolo": "Misure generali per rischio alto e intermedio", "punti": [
+      "Pulizia regolare dei denti (almeno 2 volte al giorno).",
+      "Controllo odontoiatrico con detartrasi: una volta all'anno nel rischio intermedio, 2 volte all'anno nell'alto rischio.",
+      "Igiene accurata della cute e disinfezione delle ferite.",
+      "Trattare con antibiotico un eventuale focus infettivo, evitando l'autoprescrizione.",
+      "Limitare cateteri venosi e procedure invasive; seguire i bundle di gestione dei cateteri venosi centrali e periferici.",
+      "Asepsi e disinfezione cutanea nelle procedure invasive.",
+      "Sconsigliare piercing e tatuaggi."]},
+    {"q": "Q03", "pag": 4, "categoria": "Procedure", "titolo": "Procedure cardiache", "punti": [
+      "Eseguire la profilassi per: impianto di dispositivi elettronici; interventi chirurgici o transcatetere di impianto di valvole protesiche; materiale protesico intravascolare; altro materiale estraneo.",
+      "Valutare il «search and destroy»: tampone nasale per MRSA e decolonizzazione con mupirocina e bagni di clorexidina. È previsto per la chirurgia cardiotoracica e ortopedica; non emerge un'utilità di routine in altri pazienti. Si può considerare per l'impianto di PM o ICD, soprattutto in immunocompromessi, defedati o con malattie croniche (diabete non compensato, insufficienza renale).",
+      "In caso di infezione in atto (soprattutto dentaria o di dispositivi intravascolari) è auspicabile trattarla prima della procedura cardiaca, salvo urgenza. In questi casi il «search and destroy» non sembra indispensabile di routine.",
+      "Procedure valvolari transcatetere (per esempio TAVI): più frequenti le infezioni da stafilococco ed enterococco, con l'enterococco prevalente in fase periprocedurale. La Società Internazionale per le Malattie Infettive Cardiovascolari raccomanda la copertura di Enterococcus spp. Contano anche le misure asettiche nell'inserzione dei cateteri vascolari (flora inguinale con accesso femorale)."]},
+    {"q": "Q03", "pag": 4, "categoria": "Procedure", "titolo": "Procedure odontoiatriche", "punti": [
+      "Bersaglio della profilassi: gli streptococchi.",
+      "Procedure: estrazioni dentali; chirurgia orale (periodontale, implantologia, biopsie orali); manipolazione gengivale o della regione periapicale (compresi i canali radicolari).",
+      "Il quaderno invita a tenere presenti i rischi di una profilassi antibiotica non necessaria."]},
+    {"q": "Q03", "pag": 5, "categoria": "Procedure", "titolo": "Procedure non dentali: AHA 2021 e ESC 2023", "punti": [
+      "AHA 2021: profilassi non raccomandata per alcune procedure, tra cui ecocardiografia transesofagea, EGDS, colonscopia, cistoscopia.",
+      "ESC 2023: la profilassi può essere presa in considerazione nei pazienti ad alto rischio sottoposti a procedure invasive diagnostiche o terapeutiche su apparato respiratorio, gastrointestinale, genitourinario, cute o apparato muscoloscheletrico.",
+      "La differenza riflette la mancanza di prove a favore e la divergenza di opinioni degli esperti.",
+      "Studi osservazionali associano a un aumento del rischio di endocardite interventi cardiovascolari, procedure cutanee e gestione delle ferite, trasfusioni, dialisi, puntura del midollo osseo e procedure endoscopiche: garantire sempre un ambiente asettico.",
+      "Per la radiologia interventistica il quaderno rimanda alle LG della Society of Interventional Radiology (Venkatesan et al.)."]},
+    {"q": "Q03", "pag": 9, "categoria": "Procedure", "titolo": "Quando è indicata la profilassi, per apparato", "punti": [
+      "Regione buccale e dentaria: indicata per estrazioni, chirurgia periodontale, impianti, cure endocanalari, rimozione del tartaro e in generale per manipolazione del tessuto gengivale, della regione periapicale o perforazione della mucosa orale.",
+      "Tratto respiratorio ed esofago: indicata per broncoscopia con broncoscopio rigido e per incisione della mucosa (tonsillectomia, adenoidectomia, drenaggio di ascessi). Non raccomandata per broncoscopia con broncoscopio flessibile.",
+      "Tratto gastrointestinale: non raccomandata per gastroscopia o colonscopia (anche con polipectomia), TEE, intubazione oro-tracheale. Indicata per dilatazione dell'esofago, sclerosi di varici esofagee, sfinterotomia e altri interventi sulle vie biliari, o intervento chirurgico urgente.",
+      "Cute, tessuti molli, apparato osteoarticolare: indicata in presenza di tessuto infetto (per esempio incisione di ascesso) o fortemente colonizzato, o intervento urgente (valutare terapia invece di profilassi).",
+      "Tratto genitourinario: indicata per cistoscopia, dilatazione uretrale, TURP, interventi sugli ureteri, biopsia prostatica, o intervento urgente.",
+      "In caso di intervento chirurgico urgente valutare l'eventuale terapia."]},
+    {"q": "Q03", "pag": "8, 10", "categoria": "Sicurezza", "titolo": "Clindamicina: non più raccomandata", "punti": [
+      "Nello studio di Thornhill et al. (rif. 23 del quaderno) la clindamicina ha avuto il tasso più alto di reazioni avverse, fatali e non, tra gli antibiotici comunemente prescritti dai dentisti.",
+      "Per questo non è più raccomandata nelle LG ESC 2023.",
+      "In caso di allergia o intolleranza anche agli antibiotici alternativi si valuta una profilassi mirata (per esempio una cefalosporina di 2ª generazione)."]},
+
+    {"q": "Q05", "pag": 2, "categoria": "Eziologia", "titolo": "Agenti infettivi più comuni nelle CAP", "punti": [
+      "Batteri tipici: S. pneumoniae (la causa batterica più comune), Haemophilus influenzae, Moraxella catarrhalis, Staphylococcus aureus, streptococchi di gruppo A, Gram-negativi aerobi (Klebsiella, E. coli), microaerofili e anaerobi (aspirazione). Vaccinazione disponibile per pneumococco e H. influenzae nelle categorie a rischio (PNPV 2020-25).",
+      "Batteri atipici: Legionella, Mycoplasma pneumoniae, Chlamydia pneumoniae, Chlamydia psittaci, Coxiella burnetii. Privi di parete cellulare: resistenti a beta-lattamine e aminoglicosidi, difficili da colorare e coltivare.",
+      "Virus: influenza A e B, SARS-CoV-2, altri coronavirus, rhinovirus, virus parainfluenzali, adenovirus, VRS, metapneumovirus, bocavirus.",
+      "Se si isola un virus respiratorio e non c'è evidenza o forte sospetto di CAP batterica, considerare di NON impostare l'antibiotico.",
+      "Influenza: valutare oseltamivir (o altri agenti idonei). Profilassi del VRS: immunizzazione passiva in neonati e lattanti; immunizzazione attiva per anziani e donne in gravidanza."]},
+    {"q": "Q05", "pag": 5, "categoria": "Terapia", "titolo": "Durata e note sulla terapia", "punti": [
+      "Durata: non meno di 5 giorni, anche nell'immunocompetente senza comorbidità.",
+      "Durata più lunga, anche se clinicamente stabili e con procalcitonina bassa, se: la terapia iniziale non era attiva sul patogeno poi identificato; si identifica un'infezione extrapolmonare (per esempio meningite o endocardite); la polmonite è causata da un patogeno insolito (per esempio miceti).",
+      "Durate più lunghe anche in casi particolari: polmonite necrotizzante, empiema, ascesso polmonare, versamenti parapneumonici, comorbidità o patogeni particolari. In questi casi valutare consulto o invio in DEA.",
+      "Il numero di giorni delle durate più lunghe è omesso nel testo del quaderno."]},
+    {"q": "Q05", "pag": 5, "categoria": "Terapia", "titolo": "Note sui farmaci", "punti": [
+      "Considerare nella terapia empirica un agente attivo sugli intracellulari: Mycoplasma (10–20% delle polmoniti), ma anche Legionella e Chlamydia.",
+      "Tendenzialmente risparmiare i chinoloni.",
+      "Non associare chinoloni e macrolidi (rischio di torsione di punta); valutare le interazioni farmacologiche.",
+      "Attenzione ad allergie e intolleranze (per esempio al lattosio).",
+      "Corticosteroidi: utili nelle CAP batteriche severe (RSA, da ospedalizzare), NON nelle CAP non severe. Da valutare nelle polmoniti interstiziali virali.",
+      "Polmoniti da aspirazione: amoxicillina e amoxicillina-clavulanato coprono gli anaerobi; nei casi severi (per esempio RSA non ospedalizzabili) si può considerare piperacillina-tazobactam."]},
+    {"q": "Q05", "pag": 6, "categoria": "Diagnostica", "titolo": "Note sulla diagnostica", "punti": [
+      "Valutare esami batteriologici, se disponibili. Emocolture non sempre necessarie, soprattutto nei pazienti da non ospedalizzare.",
+      "La procalcitonina non è inizialmente necessaria né raccomandata nelle CAP non severe o da non ospedalizzare.",
+      "Valutare antigeni urinari per pneumococco e legionella, sierologia per Mycoplasma, test per influenza (periodi epidemici) e SARS-CoV-2.",
+      "Quasi mai necessario ripetere esami radiologici di controllo. Valutare controllo o TC del torace (HRCT) in caso di dubbio diagnostico (sospetta TB, neoplasia, ascesso, empiema)."]},
+    {"q": "Q05", "pag": 6, "categoria": "Quando inviare", "titolo": "Invio in DEA e ricovero", "punti": [
+      "Valutare: clinica, punteggio CURB-65 oppure PSI/PORT/PSI-HR, comorbidità, età (paziente pediatrico o anziano), alcolismo, immunodepressione.",
+      "Ricovero per i pazienti con saturazione periferica di ossigeno inferiore al 92% in aria ambiente (e variazione significativa rispetto al basale).",
+      "Di norma ricovero anche con PSI almeno III e CURB-65 almeno 1 (o CURB-65 almeno 2 se l'età è superiore a 65 anni).",
+      "Monitoraggio attento di chi ha segni precoci di sepsi, malattia rapidamente progressiva o sospetta infezione da patogeni aggressivi.",
+      "Ragioni pratiche per il ricovero: incapacità di assumere farmaci per os; deterioramento cognitivo o funzionale o problemi sociali che compromettono l'aderenza o il ritorno alle cure (abuso di sostanze, assenza di fissa dimora, residenza lontana da una struttura medica)."]}
+  ],
+
+  "segnalazioni": [
+    {"q": "Q03", "pag": "6 e 10", "tipo": "Da verificare", "testo": "Profilassi dentale: a p.6 la prima scelta è amoxicillina 2 g per os; a p.10, nella tabella per singola manovra, la regione buccale-dentaria riporta amoxicillina-clavulanato 2,2 g EV o 2 g per os (per l'alta prevalenza di ESBL). Le due indicazioni non coincidono."},
+    {"q": "Q03", "pag": "8 e 10", "tipo": "Da verificare", "testo": "La tabella regionale di p.8 riporta ancora la clindamicina (600 mg) come alternativa in allergia, mentre la nota sotto la stessa tabella e la nota di p.10 dicono che non è più raccomandata (ESC 2023). Inoltre le dosi di p.8 differiscono da quelle di p.10: gentamicina 1,5 mg/kg contro 1,5–3 mg/kg; vancomicina 1 g da sola contro 15 mg/kg + gentamicina nel rischio moderato."},
+    {"q": "Q03", "pag": "2 e 8", "tipo": "Da verificare", "testo": "Classificazione del rischio: p.2 usa «alto» e «intermedio» (con CIED e cardiopatie congenite non cianogene tra gli intermedi); la tabella di p.8 usa «alto» e «moderato» con elenchi diversi (per esempio cardiomiopatia ipertrofica ostruttiva, nessun CIED)."},
+    {"q": "Q03", "pag": "4, 7, 12", "tipo": "Da verificare", "testo": "Citazioni bibliografiche non allineate: a p.4 il rif. (18,19) sostiene la raccomandazione ISCVID sull'enterococco nella TAVI, ma 18 è la revisione sulla durata della profilassi in chirurgia cardiaca e 19 è il documento SIAARTI. Le revisioni sulla TAVI sono 21 e 22."},
+    {"q": "Q03", "pag": "1", "tipo": "Minore", "testo": "La copertina porta «Quaderno 2/2025» e «Pag. 1 di 13», il file è numerato 03, la data di pubblicazione è giugno 2026."},
+    {"q": "Q02", "pag": 11, "tipo": "Da verificare", "testo": "Tabella dei farmaci: per la nitrofurantoina la cella «Fascia» è incompleta. Resta solo la nota «dosaggio 50 mg ma 15 compresse: fascia C»."},
+    {"q": "Q02", "pag": 6, "tipo": "Da verificare", "testo": "Ciprofloxacina nell'IVU non complicata da cefalosporine-resistenti: la dose è scritta «250 mg per 2 o 500 mg x2», ambigua. Anche levofloxacina 250 mg non indica frequenza né via."},
+    {"q": "Q02", "pag": 9, "tipo": "Da verificare", "testo": "Co-trimossazolo nelle IVU complicate da CRE: «6 compresse da 160/800 mg per os» senza intervallo di somministrazione (giorno? dose?), segnato come off label per posologia e durata."},
+    {"q": "Q02", "pag": 3, "tipo": "Minore", "testo": "I numeri di citazione sembrano slittati di uno: «urinocoltura (15)» punta a una revisione sul trapianto renale, la revisione su urinocolture e esame urine è la 16; «probiotici (16)» dovrebbe essere la 17."},
+    {"q": "Q05", "pag": 5, "tipo": "Da verificare", "testo": "Azitromicina: la frase sullo schema alternativo (500 mg il 1° giorno poi 250 mg/die per 4 giorni) è interrotta («è una prescrizione - in Italia»). Nella stessa pagina le durate più lunghe mostrano «(ad es. giorni)» senza numero e una frase sul patogeno insolito è incompleta."},
+    {"q": "Q05", "pag": 6, "tipo": "Da verificare", "testo": "Soglia di ricovero: «CURB-65 ≥1 (o ≥2 se età >65 anni)» assegna la soglia più bassa ai più giovani, al contrario dell'uso abituale. Controllare il testo originale prima di citarla."},
+    {"q": "Q05", "pag": "3-4", "tipo": "Minore", "testo": "Refusi: «Ceftidoren» per cefditoren, «Cefriaxone» per ceftriaxone, «AmoxicillinaClavunalato» nella tabella delle posologie."}
+  ]
+}

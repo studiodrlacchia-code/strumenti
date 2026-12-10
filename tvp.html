@@ -48,6 +48,7 @@
   .r-info { background: var(--vl); border: 2px solid var(--v); }
   .r-info h3 { color: var(--vd); }
   .r-wait { background: #f4f4f4; border: 2px dashed #bbb; color: #555; }
+  .result .caut { background: #fff4d6; border-left: 4px solid #b7791f; border-radius: 4px; padding: 8px 12px; margin: 10px 0; color: #4a3200; }
   .thr { font-size: 14px; color: #444; margin-top: 8px; }
   .note { font-size: 13.5px; color: #444; border-top: 1px solid rgba(0,0,0,.12); margin-top: 10px; padding-top: 8px; }
   footer { padding: 18px 20px 26px; font-size: 13px; color: #555; }
@@ -103,7 +104,7 @@
     <p>I dati inseriti restano nel tuo browser: non vengono inviati né salvati da nessuna parte.</p>
     <p>Lo strumento aiuta a seguire il percorso diagnostico e non sostituisce il giudizio clinico. Con un sospetto che resta alto, o sintomi che peggiorano, l'ecografia si chiede comunque.</p>
     <p>Fonti: Le Gal G et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12771389/" target="_blank" rel="noopener">Age-adjusted D-dimer cutoff levels to rule out deep vein thrombosis</a>. JAMA 2026;335(5):416-424 (studio ADJUST-DVT). Probabilità per classe di Wells: UpToDate, 2026.</p>
-    <p>Gilberto Lacchia, 2026 v.1.0</p>
+    <p>Gilberto Lacchia, 2026 v.1.1</p>
   </footer>
 </div>
 
@@ -200,9 +201,14 @@
     var negTxt = '<p><b>TVP esclusa</b>: niente ecografia né anticoagulante. Spiegare al paziente di tornare se i sintomi peggiorano o compare dispnea.</p>';
     var posTxt = '<p>Chiedere l\'<b>ecografia con compressione</b>.</p>';
 
+    function caut(v, t) {
+      if (v < t * 0.9) return '';
+      return '<p class="caut"><b>Cautela: valore al limite</b>, a meno del 10% dalla soglia. Una piccola variazione del dosaggio potrebbe renderlo positivo. Se il quadro clinico non convince, chiedere comunque l\'<b>ecografia</b> o rivedere il paziente a breve.</p>';
+    }
+
     if (unit === 'ddu') {
       var note = '<p class="note">La soglia età × 10 è validata per i dosaggi in FEU con soglia di 500 µg/L. Con un dosaggio in DDU si usa la soglia del laboratorio, senza correzione per l\'età: chiedere al laboratorio se ne prevede una.</p>';
-      if (val < lab) show('r-neg', 'D-dimero negativo (soglia del laboratorio)', negTxt + note);
+      if (val < lab) show('r-neg', 'D-dimero negativo (soglia del laboratorio)', negTxt + caut(val, lab) + note);
       else show('r-pos', 'D-dimero positivo (soglia del laboratorio)', posTxt + note);
       return;
     }
@@ -211,7 +217,7 @@
     var vUg = val * f, labUg = lab * f;
     if (Math.abs(labUg - 500) > 0.5) {
       var n2 = '<p class="note">La soglia per l\'età è validata per i dosaggi con soglia di 500 µg/L FEU. Il tuo laboratorio ne usa un\'altra (' + fmt(labUg, 0) + ' µg/L): qui vale la soglia del laboratorio, senza correzione. Chiedere al laboratorio prima di applicarla.</p>';
-      if (vUg < labUg) show('r-neg', 'D-dimero negativo (soglia del laboratorio)', negTxt + n2);
+      if (vUg < labUg) show('r-neg', 'D-dimero negativo (soglia del laboratorio)', negTxt + caut(vUg, labUg) + n2);
       else show('r-pos', 'D-dimero positivo (soglia del laboratorio)', posTxt + n2);
       return;
     }
@@ -225,7 +231,7 @@
         extra = '<p class="note">Con la soglia classica di 500 µg/L il test sarebbe stato positivo. È la fascia studiata in ADJUST-DVT: nessuna tromboembolia a tre mesi in 161 pazienti (IC 95% 0-2,3%).' +
           (age >= 75 ? ' Oltre i 75 anni i pazienti in questa fascia erano solo 66: dato rassicurante ma impreciso.' : '') + '</p>';
       }
-      show('r-neg', 'D-dimero negativo', negTxt + thrTxt + extra);
+      show('r-neg', 'D-dimero negativo', negTxt + caut(vUg, thr) + thrTxt + extra);
     } else {
       show('r-pos', 'D-dimero positivo', posTxt + thrTxt);
     }

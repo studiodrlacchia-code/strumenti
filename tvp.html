@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sospetta TVP: Wells e D-dimero per l'età</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23670035'/%3E%3Cpath d='M32 10C32 10 16 30 16 41a16 16 0 0 0 32 0C48 30 32 10 32 10z' fill='%23fff'/%3E%3Cpath d='M25 42h14M32 35v14' stroke='%23670035' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#670035">
+<style>
+  :root { --v: #670035; --vd: #4a0026; --vl: #f7edf2; --line: #e6d3dd; --ok: #1f6b3a; --okl: #e8f4ec; --ko: #8a1c1c; --kol: #fbeaea; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #faf7f8; }
+  body { font-family: -apple-system, "Segoe UI", Arial, Helvetica, sans-serif; color: #222; font-size: 16px; line-height: 1.45; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; min-height: 100vh; }
+  header { background: var(--v); color: #fff; padding: 18px 20px 16px; }
+  header h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.25; }
+  header p { margin: 0; font-size: 14px; opacity: .92; }
+  .warn { background: var(--vl); border-left: 4px solid var(--v); margin: 16px 20px 0; padding: 10px 14px; font-size: 14px; }
+  section { padding: 18px 20px 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--vd); margin: 0 0 10px; }
+  h2 .n { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--v); color: #fff; margin-right: 6px; font-size: 12px; }
+  .field { display: flex; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap; }
+  .field label { min-width: 150px; font-size: 15px; }
+  input[type=text], select { font-size: 16px; padding: 8px 10px; border: 1.5px solid #c9a9b9; border-radius: 6px; background: #fff; color: #222; }
+  input[type=text] { width: 120px; }
+  input[type=text]:focus, select:focus { outline: 2px solid var(--v); outline-offset: 1px; }
+  .seg { display: inline-flex; border: 1.5px solid var(--v); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; color: var(--v); padding: 8px 12px; font-size: 14px; cursor: pointer; }
+  .seg button.on { background: var(--v); color: #fff; }
+  .crit { display: flex; align-items: flex-start; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .crit input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--v); flex: none; }
+  .crit span { flex: 1; font-size: 15px; }
+  .crit b { color: var(--v); width: 28px; text-align: right; flex: none; }
+  .crit.minus { background: var(--vl); }
+  .crit.off { opacity: .4; cursor: default; }
+  .score { margin: 12px 0 4px; padding: 12px 14px; border: 2px solid var(--v); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .score .big { font-size: 26px; font-weight: bold; color: var(--v); }
+  .score .cls { font-size: 15px; font-weight: bold; }
+  .hint { font-size: 13px; color: #666; margin: 4px 0 8px; }
+  .disabled { opacity: .4; pointer-events: none; }
+  .result { margin: 18px 20px 6px; border-radius: 8px; padding: 14px 16px; font-size: 15.5px; }
+  .result h3 { margin: 0 0 6px; font-size: 18px; }
+  .result p { margin: 6px 0; }
+  .r-neg { background: var(--okl); border: 2px solid var(--ok); }
+  .r-neg h3 { color: var(--ok); }
+  .r-pos { background: var(--kol); border: 2px solid var(--ko); }
+  .r-pos h3 { color: var(--ko); }
+  .r-info { background: var(--vl); border: 2px solid var(--v); }
+  .r-info h3 { color: var(--vd); }
+  .r-wait { background: #f4f4f4; border: 2px dashed #bbb; color: #555; }
+  .thr { font-size: 14px; color: #444; margin-top: 8px; }
+  .note { font-size: 13.5px; color: #444; border-top: 1px solid rgba(0,0,0,.12); margin-top: 10px; padding-top: 8px; }
+  footer { padding: 18px 20px 26px; font-size: 13px; color: #555; }
+  footer p { margin: 6px 0; }
+  footer a { color: var(--v); }
+  .reset { margin: 14px 20px 0; background: #fff; border: 1.5px solid var(--v); color: var(--v); border-radius: 6px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sospetta TVP: Wells e D-dimero corretto per l'età</h1>
+    <p>Trombosi venosa profonda dell'arto inferiore, paziente ambulatoriale</p>
+  </header>
+
+  <div class="warn"><b>Non usare</b> in gravidanza, con sintomi di embolia polmonare, in chi è già in terapia anticoagulante, sotto i 18 anni, per la TVP dell'arto superiore. Sono i criteri di esclusione dello studio che ha validato la soglia per l'età.</div>
+
+  <section>
+    <h2><span class="n">1</span>Età</h2>
+    <div class="field"><label for="age">Età del paziente (anni)</label><input type="text" id="age" inputmode="numeric" autocomplete="off" placeholder="es. 78"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Punteggio di Wells</h2>
+    <div class="field"><label>Versione</label>
+      <div class="seg" id="mode"><button type="button" data-m="3" class="on">a tre livelli</button><button type="button" data-m="2">a due livelli</button></div>
+    </div>
+    <div class="hint">Le due versioni sono state usate entrambe nello studio. La «TVP documentata in passato» conta solo in quella a due livelli.</div>
+    <div id="crits"></div>
+    <div class="score"><div>Punteggio <span class="big" id="sc">0</span></div><div class="cls" id="cls"></div></div>
+  </section>
+
+  <section id="dd">
+    <h2><span class="n">3</span>D-dimero</h2>
+    <label class="crit" id="expHighL"><input type="checkbox" id="expHigh"><span>Mi aspetto già un D-dimero alto per un'altra causa (infezione, tumore attivo, chirurgia o trauma recenti, ricovero)</span></label>
+    <div class="field" style="margin-top:12px"><label for="unit">Unità del laboratorio</label>
+      <select id="unit">
+        <option value="ug">µg/L FEU (= ng/mL FEU)</option>
+        <option value="mg">mg/L FEU (= µg/mL FEU)</option>
+        <option value="ddu">DDU (qualsiasi unità)</option>
+      </select>
+    </div>
+    <div class="field"><label for="lab">Soglia del laboratorio</label><input type="text" id="lab" inputmode="decimal" autocomplete="off" value="500"><span id="labU">µg/L</span></div>
+    <div class="field"><label for="val">Valore del paziente</label><input type="text" id="val" inputmode="decimal" autocomplete="off" placeholder="es. 650"><span id="valU">µg/L</span></div>
+    <div class="hint">Dosaggio quantitativo ad alta sensibilità. Unità e soglia sono scritte sul referto o si chiedono al laboratorio.</div>
+  </section>
+
+  <div id="out" class="result r-wait"><h3>In attesa dei dati</h3><p>Inserire età, criteri di Wells e, se richiesto, il D-dimero.</p></div>
+
+  <button type="button" class="reset" id="reset">Nuovo paziente</button>
+
+  <footer>
+    <p>I dati inseriti restano nel tuo browser: non vengono inviati né salvati da nessuna parte.</p>
+    <p>Lo strumento aiuta a seguire il percorso diagnostico e non sostituisce il giudizio clinico. Con un sospetto che resta alto, o sintomi che peggiorano, l'ecografia si chiede comunque.</p>
+    <p>Fonti: Le Gal G et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12771389/" target="_blank" rel="noopener">Age-adjusted D-dimer cutoff levels to rule out deep vein thrombosis</a>. JAMA 2026;335(5):416-424 (studio ADJUST-DVT). Probabilità per classe di Wells: UpToDate, 2026.</p>
+    <p>Gilberto Lacchia, 2026 v.1.0</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var CRIT = [
+    ['Tumore attivo (in trattamento, trattato negli ultimi 6 mesi o in cure palliative)', 1],
+    ['Paralisi, paresi o recente immobilizzazione in gesso di un arto inferiore', 1],
+    ['Allettamento per più di 3 giorni o chirurgia maggiore nelle ultime 12 settimane', 1],
+    ['Dolorabilità localizzata lungo il decorso delle vene profonde', 1],
+    ['Gonfiore di tutta la gamba', 1],
+    ['Circonferenza del polpaccio superiore di oltre 3 cm al controlaterale (10 cm sotto la tuberosità tibiale)', 1],
+    ['Edema improntabile limitato alla gamba sintomatica', 1],
+    ['Vene superficiali collaterali (non varicose)', 1],
+    ['TVP documentata in passato', 1, 'prior'],
+    ['Diagnosi alternativa probabile almeno quanto la TVP', -2, 'alt']
+  ];
+  var mode = 3;
+  var box = document.getElementById('crits');
+  CRIT.forEach(function (c, i) {
+    var l = document.createElement('label');
+    l.className = 'crit' + (c[2] === 'alt' ? ' minus' : '');
+    if (c[2] === 'prior') l.id = 'priorL';
+    l.innerHTML = '<input type="checkbox" data-i="' + i + '"><span>' + c[0] + '</span><b>' + (c[1] > 0 ? '+' : '−') + Math.abs(c[1]) + '</b>';
+    box.appendChild(l);
+  });
+
+  function $(id) { return document.getElementById(id); }
+  function num(s, unit) {
+    s = String(s || '').trim().replace(/\s/g, '');
+    if (!s) return NaN;
+    if (unit === 'ug' && /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    s = s.replace(',', '.');
+    if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  function fmt(x, d) { return x.toLocaleString('it-IT', { maximumFractionDigits: d, minimumFractionDigits: 0 }); }
+
+  function score() {
+    var s = 0;
+    box.querySelectorAll('input').forEach(function (cb) {
+      var c = CRIT[+cb.dataset.i];
+      if (c[2] === 'prior' && mode === 3) return;
+      if (cb.checked) s += c[1];
+    });
+    return s;
+  }
+
+  function update() {
+    var prior = $('priorL');
+    prior.classList.toggle('off', mode === 3);
+    prior.querySelector('input').disabled = (mode === 3);
+
+    var s = score(), high, cls;
+    if (mode === 3) {
+      if (s <= 0) cls = 'Probabilità bassa (circa 3%)';
+      else if (s <= 2) cls = 'Probabilità moderata (circa 17%)';
+      else cls = 'Probabilità alta (50-75%)';
+      high = s >= 3;
+    } else {
+      cls = s <= 1 ? 'TVP improbabile' : 'TVP probabile';
+      high = s >= 2;
+    }
+    $('sc').textContent = (s < 0 ? '−' + Math.abs(s) : s);
+    $('cls').textContent = cls;
+
+    var unit = $('unit').value;
+    var u = unit === 'ug' ? 'µg/L' : unit === 'mg' ? 'mg/L' : 'DDU';
+    $('labU').textContent = u; $('valU').textContent = u;
+
+    $('dd').classList.toggle('disabled', high);
+    var out = $('out');
+    function show(c, h, body) { out.className = 'result ' + c; out.innerHTML = '<h3>' + h + '</h3>' + body; }
+
+    if (high) {
+      show('r-pos', 'Probabilità alta: ecografia, senza D-dimero',
+        '<p>Con probabilità alta un D-dimero negativo non basta a escludere la TVP. Chiedere l\'<b>ecografia con compressione</b>.</p>' +
+        '<p>Se l\'ecografia non è disponibile in giornata: <b>eparina a basso peso molecolare a dose terapeutica</b>, salvo rischio emorragico alto. Con sintomi importanti o terapia a domicilio non sicura, pronto soccorso.</p>');
+      return;
+    }
+    if ($('expHigh').checked) {
+      show('r-info', 'Il D-dimero non aiuta: ecografia',
+        '<p>Se ci si aspetta già un valore alto per un\'altra causa, il test sarà quasi certamente positivo. Chiedere direttamente l\'<b>ecografia con compressione</b>.</p>');
+      return;
+    }
+
+    var age = num($('age').value, 'int');
+    var val = num($('val').value, unit);
+    var lab = num($('lab').value, unit);
+    if (isNaN(age) || age < 18 || age > 120) { show('r-wait', 'Manca l\'età', '<p>Inserire l\'età (18 anni o più).</p>'); return; }
+    if (isNaN(lab) || lab <= 0) { show('r-wait', 'Manca la soglia del laboratorio', '<p>Inserire la soglia indicata sul referto.</p>'); return; }
+    if (isNaN(val)) { show('r-wait', 'Manca il D-dimero', '<p>Probabilità non alta: chiedere il D-dimero e inserire il valore.</p>'); return; }
+
+    var negTxt = '<p><b>TVP esclusa</b>: niente ecografia né anticoagulante. Spiegare al paziente di tornare se i sintomi peggiorano o compare dispnea.</p>';
+    var posTxt = '<p>Chiedere l\'<b>ecografia con compressione</b>.</p>';
+
+    if (unit === 'ddu') {
+      var note = '<p class="note">La soglia età × 10 è validata per i dosaggi in FEU con soglia di 500 µg/L. Con un dosaggio in DDU si usa la soglia del laboratorio, senza correzione per l\'età: chiedere al laboratorio se ne prevede una.</p>';
+      if (val < lab) show('r-neg', 'D-dimero negativo (soglia del laboratorio)', negTxt + note);
+      else show('r-pos', 'D-dimero positivo (soglia del laboratorio)', posTxt + note);
+      return;
+    }
+
+    var f = unit === 'ug' ? 1 : 1000;
+    var vUg = val * f, labUg = lab * f;
+    if (Math.abs(labUg - 500) > 0.5) {
+      var n2 = '<p class="note">La soglia per l\'età è validata per i dosaggi con soglia di 500 µg/L FEU. Il tuo laboratorio ne usa un\'altra (' + fmt(labUg, 0) + ' µg/L): qui vale la soglia del laboratorio, senza correzione. Chiedere al laboratorio prima di applicarla.</p>';
+      if (vUg < labUg) show('r-neg', 'D-dimero negativo (soglia del laboratorio)', negTxt + n2);
+      else show('r-pos', 'D-dimero positivo (soglia del laboratorio)', posTxt + n2);
+      return;
+    }
+
+    var thr = age >= 50 ? Math.floor(age) * 10 : 500;
+    var thrTxt = '<p class="thr">Soglia ' + (age >= 50 ? 'per l\'età (' + Math.floor(age) + ' × 10)' : 'classica (sotto i 50 anni)') + ': <b>' + fmt(thr, 0) + ' µg/L</b> = ' + fmt(thr / 1000, 2) + ' mg/L FEU. Valore del paziente: ' + fmt(vUg, 0) + ' µg/L.</p>';
+
+    if (vUg < thr) {
+      var extra = '';
+      if (vUg >= 500) {
+        extra = '<p class="note">Con la soglia classica di 500 µg/L il test sarebbe stato positivo. È la fascia studiata in ADJUST-DVT: nessuna tromboembolia a tre mesi in 161 pazienti (IC 95% 0-2,3%).' +
+          (age >= 75 ? ' Oltre i 75 anni i pazienti in questa fascia erano solo 66: dato rassicurante ma impreciso.' : '') + '</p>';
+      }
+      show('r-neg', 'D-dimero negativo', negTxt + thrTxt + extra);
+    } else {
+      show('r-pos', 'D-dimero positivo', posTxt + thrTxt);
+    }
+  }
+
+  document.querySelectorAll('#mode button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = +b.dataset.m;
+      document.querySelectorAll('#mode button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      update();
+    });
+  });
+  $('unit').addEventListener('change', function () {
+    var u = $('unit').value;
+    $('lab').value = u === 'ug' ? '500' : u === 'mg' ? '0,5' : '';
+    update();
+  });
+  document.querySelectorAll('input').forEach(function (el) {
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', update);
+  });
+  $('reset').addEventListener('click', function () {
+    document.querySelectorAll('input[type=checkbox]').forEach(function (c) { c.checked = false; });
+    $('age').value = ''; $('val').value = '';
+    $('unit').value = 'ug'; $('lab').value = '500';
+    update();
+    window.scrollTo(0, 0);
+  });
+  update();
+})();
+</script>
+</body>
+</html>

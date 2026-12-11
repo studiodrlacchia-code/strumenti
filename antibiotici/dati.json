@@ -1,12 +1,13 @@
 {
   "meta": {
     "titolo": "Antibiotici: schemi dei Quaderni ASL TO4",
-    "aggiornato": "2026-12-07",
+    "aggiornato": "2026-12-11",
     "fonti": [
       {"id": "Q01", "corto": "Principi generali", "numero": "Quaderno 01/2026", "titolo": "La terapia antibiotica empirica nell'adulto", "data": "gennaio 2026"},
       {"id": "Q02", "corto": "IVU", "numero": "Quaderno 2/2026", "titolo": "La terapia antibiotica delle infezioni delle vie urinarie nell'adulto", "data": "marzo 2026"},
       {"id": "Q03", "corto": "Endocardite", "numero": "Quaderno 2/2025 sulla copertina (il file è numerato 03)", "titolo": "Antibiotico profilassi nella endocardite batterica", "data": "giugno 2026"},
-      {"id": "Q05", "corto": "CAP", "numero": "Quaderno 5/2026", "titolo": "La terapia antibiotica delle CAP nell'adulto", "data": "2026"}
+      {"id": "Q04", "corto": "Zecche", "numero": "Quaderno 03/2026 sulla copertina (il file è numerato 04)", "titolo": "La gestione delle punture di zecca", "data": "agosto 2026"},
+      {"id": "Q05", "corto": "CAP", "numero": "Quaderno 5/2026", "titolo": "La terapia antibiotica per la polmonite acquisita in comunità (CAP) nell'adulto", "data": "versione del 09/12/2026"}
     ]
   },
 
@@ -96,7 +97,12 @@
     {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: gastroenterologiche e genitourinarie, rischio moderato", "linea": "profilassi", "principi": ["amoxicillina", "ampicillina"], "farmaco": "Amoxicillina o ampicillina", "dose": "Amoxicillina 2 g per os; ampicillina 2 g", "durata": "Singola dose, 30–60 min prima", "note": ""},
     {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: gastroenterologiche e genitourinarie, rischio moderato", "linea": "allergia", "principi": ["vancomicina"], "farmaco": "Vancomicina", "dose": "1 g EV", "durata": "Singola dose, 30–60 min prima", "note": ""},
     {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: cute, strutture cutanee, tessuto muscoloscheletrico", "linea": "profilassi", "principi": ["cefazolina"], "farmaco": "Cefazolina", "dose": "1 g EV", "durata": "Singola dose, 30–60 min prima", "note": ""},
-    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: cute, strutture cutanee, tessuto muscoloscheletrico", "linea": "allergia", "principi": ["clindamicina", "vancomicina"], "farmaco": "Clindamicina o vancomicina", "dose": "Clindamicina 600 mg per os o EV; vancomicina 1 g EV", "durata": "Singola dose, 30–60 min prima", "note": "Clindamicina: non più raccomandata."}
+    {"q": "Q03", "pag": 8, "area": "Profilassi endocardite", "gruppo": "Tabella regionale riprodotta a p.8: cute, strutture cutanee, tessuto muscoloscheletrico", "linea": "allergia", "principi": ["clindamicina", "vancomicina"], "farmaco": "Clindamicina o vancomicina", "dose": "Clindamicina 600 mg per os o EV; vancomicina 1 g EV", "durata": "Singola dose, 30–60 min prima", "note": "Clindamicina: non più raccomandata."},
+
+    {"q": "Q04", "pag": 3, "area": "Zecche", "gruppo": "Puntura di zecca: dopo la rimozione, eventuale antibiotico locale", "gruppoNota": "Il quaderno chiede di valutare l'antibiotico sistemico; eventualmente solo quello locale.", "linea": "profilassi", "principi": ["clortetraciclina", "mupirocina", "gentamicina"], "farmaco": "Clortetraciclina, mupirocina o gentamicina (uso locale)", "dose": "Posologia non indicata", "durata": "Non indicata", "note": "Nomi commerciali citati: Auromicina®, Bactroban®, Gentalyn®."},
+    {"q": "Q04", "pag": 12, "area": "Zecche", "gruppo": "Puntura di zecca: profilassi della malattia di Lyme (opzione 2)", "gruppoNota": "Criteri: zecca adulta o ninfa di Ixodes ricinus o I. scapularis; morso in area (altamente) endemica; zecca attaccata da almeno 36 ore; inizio entro 72 ore dalla rimozione; nessuna controindicazione alla doxiciclina. Chi non può assumerla: nessun altro antibiotico, valutare con lo specialista.", "linea": "profilassi", "principi": ["doxiciclina"], "farmaco": "Doxiciclina", "dose": "Adulti e ragazzi sopra i 12 anni e oltre 45 kg: 200 mg in dose singola", "dosePed": "Il quaderno scrive «bambini > 12 anni e < 45 kg»: 4,4 mg/kg (max 200 mg) in dose singola. Tra 8 e 12 anni solo se la situazione lo giustifica.", "durata": "Dose singola, entro 72 ore dalla rimozione", "note": "Gravidanza: si può considerare se il rapporto rischio/beneficio è favorevole, consultando l'ostetrico-ginecologo. Poi osservazione per 7–21 giorni."},
+    {"q": "Q04", "pag": 12, "area": "Zecche", "gruppo": "Puntura di zecca: terapia preventiva precauzionale (opzione 3)", "gruppoNota": "Procedura non standardizzata. Da valutare soprattutto nei pazienti ad alto rischio o se è possibile una rickettsiosi. Copre anche altri patogeni trasmessi dalla zecca. Poi osservazione per 7–21 giorni.", "linea": "profilassi", "principi": ["doxiciclina"], "farmaco": "Doxiciclina", "dose": "100 mg ogni 12 ore", "durata": "10 giorni, poi valutare", "note": "Dopo i 10 giorni valutare se proseguire o cambiare."},
+    {"q": "Q04", "pag": 12, "area": "Zecche", "gruppo": "Puntura di zecca: terapia preventiva precauzionale (opzione 3)", "linea": "profilassi", "principi": ["amoxicillina"], "farmaco": "Amoxicillina (eventuale cambio nella prosecuzione, solo per Lyme)", "dose": "Dose non indicata", "durata": "Non indicata", "note": "In sostituzione della doxiciclina dopo i primi 10 giorni."}
   ],
 
   "farmaci": [
@@ -111,11 +117,13 @@
     {"key": "ciprofloxacina", "nome": "Ciprofloxacina", "info": [{"fonte": "Q02 p.11", "testo": "Orale: compresse. Fascia A."}]},
     {"key": "claritromicina", "nome": "Claritromicina", "info": [{"fonte": "Q05 p.7", "testo": "Orale: compresse. Fascia A."}]},
     {"key": "clindamicina", "nome": "Clindamicina", "info": []},
+    {"key": "clortetraciclina", "nome": "Clortetraciclina (locale)", "info": [{"fonte": "Q04 p.3", "testo": "Uso locale (Auromicina®). Il quaderno non indica fascia né prescrivibilità."}]},
     {"key": "cotrimossazolo", "nome": "Co-trimossazolo", "info": [{"fonte": "Q02 p.11", "testo": "Orale: compresse. Fascia A."}]},
     {"key": "doxiciclina", "nome": "Doxiciclina", "info": [{"fonte": "Q05 p.7", "testo": "Orale: compresse. Fascia A."}]},
     {"key": "fosfomicina", "nome": "Fosfomicina", "info": [{"fonte": "Q02 p.11", "testo": "Orale: granulato. Fascia A."}]},
-    {"key": "gentamicina", "nome": "Gentamicina", "info": [{"fonte": "Q02 p.11", "testo": "IM, fiala 80 mg/2 ml (3F). Fascia C."}]},
+    {"key": "gentamicina", "nome": "Gentamicina", "info": [{"fonte": "Q02 p.11", "testo": "IM, fiala 80 mg/2 ml (3F). Fascia C."}, {"fonte": "Q04 p.3", "testo": "Uso locale (Gentalyn®) dopo puntura di zecca. Il quaderno non indica fascia né prescrivibilità."}]},
     {"key": "levofloxacina", "nome": "Levofloxacina", "info": [{"fonte": "Q02 p.11, Q05 p.7", "testo": "Orale: compresse. Fascia A."}]},
+    {"key": "mupirocina", "nome": "Mupirocina (locale)", "info": [{"fonte": "Q04 p.3", "testo": "Uso locale (Bactroban®). Il quaderno non indica fascia né prescrivibilità."}]},
     {"key": "nitrofurantoina", "nome": "Nitrofurantoina", "info": [{"fonte": "Q02 p.11", "testo": "Orale: 20 capsule (fascia non leggibile nel PDF). Dosaggio 50 mg in 15 compresse: fascia C."}]},
     {"key": "piperacillina-tazobactam", "nome": "Piperacillina-tazobactam", "info": [{"fonte": "Q05 p.4", "testo": "Formulazione 4,5 g in fascia H-OSP."}]},
     {"key": "pivmecillinam", "nome": "Pivmecillinam", "info": [{"fonte": "Q02 p.11", "testo": "Orale: compresse. Fascia C."}]},
@@ -265,6 +273,72 @@
       "Per questo non è più raccomandata nelle LG ESC 2023.",
       "In caso di allergia o intolleranza anche agli antibiotici alternativi si valuta una profilassi mirata (per esempio una cefalosporina di 2ª generazione)."]},
 
+    {"q": "Q04", "pag": 3, "categoria": "Procedure", "titolo": "Zecca attaccata: come rimuoverla", "punti": [
+      "Cercare bene la zecca, anche nelle zone con peli (ascelle, pube): la larva misura pochi millimetri e può sembrare un neo.",
+      "Pinzetta il più vicino possibile alla cute, trazione lenta e perpendicolare (oppure leggera rotazione) per estrarre il rostro intero. Esistono estrattori a rotazione.",
+      "Non schiacciare il corpo della zecca: il rigurgito aumenta il rischio di trasmissione.",
+      "Mai usare alcol, benzina, acetone, trielina, ammoniaca, olio o grassi, oggetti arroventati, fiammiferi o sigarette.",
+      "Dopo: disinfettare senza prodotti che colorano la cute (come la tintura di iodio); valutare la profilassi antitetanica; valutare impacco con soluzione di Burow 1:20 (p.12).",
+      "Se possibile conservare la zecca in alcol al 70%."]},
+    {"q": "Q04", "pag": "11-12", "categoria": "Quando trattare", "titolo": "Dopo la puntura di zecca: tre opzioni", "punti": [
+      "Opzione 1, vigile attesa (nessuna terapia né profilassi): se la zecca è stata riconosciuta e rimossa entro 36 ore e non è gonfia di sangue. L'antibiotico sistemico preventivo è generalmente sconsigliato perché può mascherare i segni di malattia.",
+      "Opzione 2, profilassi della malattia di Lyme: doxiciclina in dose singola se ricorrono i criteri (zecca Ixodes, area endemica, attaccata da almeno 36 ore, entro 72 ore dalla rimozione, nessuna controindicazione).",
+      "Opzione 3, terapia preventiva precauzionale, non standardizzata: doxiciclina 100 mg ogni 12 ore per 10 giorni, soprattutto se il rischio è alto o è possibile una rickettsiosi.",
+      "Osservazione per 7–21 giorni: eritema migrante, febbre, malessere, artralgie, altri esantemi, tache noire (da distinguere dal bottone d'Oriente della leishmaniosi).",
+      "Gli anticorpi monoclonali per la prevenzione della Lyme sono difficilmente disponibili in Italia."]},
+    {"q": "Q04", "pag": 11, "categoria": "Diagnostica", "titolo": "Esami dopo la puntura di zecca", "punti": [
+      "La sierologia al momento della puntura non serve (citazione da UpToDate).",
+      "Negli asintomatici in genere nessun controllo di routine a 4–6 settimane; il beneficio della terapia negli asintomatici non è chiaro (UpToDate).",
+      "Esami ematici: emocromo, PCR, AST, ALT, creatininemia.",
+      "Primo livello infettivologico: sierologia per Borrelia (se positiva, Western blot reflex) e per Rickettsia, almeno 14–20 giorni dopo la puntura oppure all'esordio di segni o sintomi.",
+      "Secondo e terzo livello (PCR, striscio e goccia spessa per emoparassiti): fuori dalla gestione immediata."]},
+    {"q": "Q04", "pag": "6", "categoria": "Diagnostica", "titolo": "Lyme: eritema migrante o reazione infiammatoria?", "punti": [
+      "Eritema migrante: si allarga, a volte con centro più chiaro («a bersaglio»); di solito senza prurito, calore o dolore; compare in genere dopo 1–4 settimane (da 3 giorni a 3 mesi) nella sede del morso e dura diverse settimane.",
+      "Reazione infiammatoria (non è eritema migrante): di norma compare e si risolve entro 48 ore; dà prurito, calore e dolore; può essere infiammazione, infezione cutanea comune o allergia alla saliva.",
+      "Secondo il quaderno l'arrossamento, anche di 10–15 cm, compare nel 90% dei casi; nell'altro 10% la malattia si presenta con febbre, dolori articolari, cefalea, fino a meningite, paralisi facciale, complicanze cardiache, disturbi della vista, artrite cronica.",
+      "Terapia: antibiotica, fondamentalmente beta-lattamici o doxiciclina (posologia non indicata)."]},
+    {"q": "Q04", "pag": "4-5", "categoria": "Eziologia", "titolo": "Malattie trasmesse da zecche", "punti": [
+      "Principali in Italia: Lyme ed encefalite da zecca (zecca dei boschi, Ixodes ricinus), rickettsiosi (soprattutto zecca del cane), babesiosi, bartonellosi, tularemia, ehrlichiosi, febbre ricorrente, febbre Q.",
+      "La grande maggioranza delle punture non trasmette malattie. Nelle fasi iniziali l'antibiotico è generalmente risolutivo, soprattutto nelle forme batteriche.",
+      "Febbre bottonosa del Mediterraneo (Rickettsia conorii, zecca del cane): incubazione 5–7 giorni, febbre, esantema papuloso diffuso, tache noire nella sede del morso. Di solito benigna, può complicarsi negli immunocompromessi.",
+      "Ehrlichiosi e anaplasmosi: esordio brusco simil-influenzale, rash poco frequente; possibili CID, insufficienza multiorgano, convulsioni, coma. PCR su sangue; meglio iniziare la doxiciclina prima del risultato (posologia non indicata).",
+      "Babesiosi: da protozoi, colpisce soprattutto i cani, molto raramente l'uomo.",
+      "Paralisi da zecche (neurotossine): recede rapidamente con la rimozione. Diagnosi differenziale con Guillain-Barré, botulismo, miastenia grave, tumori midollari."]},
+    {"q": "Q04", "pag": 7, "categoria": "Eziologia", "titolo": "Febbre Q", "punti": [
+      "Da Coxiella burnetii. Secondo p.7 non si trasmette con il morso di zecca: di solito per inalazione di aerosol infetti (capre, pecore) o ingestione di latte crudo.",
+      "Forma acuta: febbre improvvisa, cefalea, malessere, polmonite interstiziale, talvolta interessamento del fegato. In gravidanza aumenta il rischio di aborto e parto pretermine.",
+      "Forma cronica (meno del 5%): spesso endocardite o epatite; possibile osteomielite.",
+      "Diagnosi con sierologia, isolamento o PCR. Trattamento: doxiciclina (posologia non indicata)."]},
+    {"q": "Q04", "pag": "8-9", "categoria": "Eziologia", "titolo": "Forme rare ed emergenti da zecche", "punti": [
+      "Rickettsiosi minori: R. monacensis e R. helvetica (Ixodes ricinus); R. slovaca, con escara al cuoio capelluto e linfadenopatia cervicale (SENLAT, zecche Dermacentor).",
+      "Febbre emorragica di Crimea-Congo: virale, da Hyalomma marginatum, letalità circa 30%. Nessun caso umano riportato in Italia; nessun vaccino.",
+      "Neoehrlichia mikurensis: patogeno emergente, da monitorare soprattutto nei pazienti fragili.",
+      "Virus Yezo (Giappone): febbre, pancitopenia, enzimi epatici alterati, artralgie; nessun decesso riportato.",
+      "Allergia ad alfa-gal: reazione a carni rosse e derivati dopo il morso, soprattutto di Amblyomma americanum (non presente in Italia); possibile, meno spesso, anche con Ixodes ricinus."]},
+    {"q": "Q04", "pag": "5, 13-14", "categoria": "Eziologia", "titolo": "Encefalite da zecche (TBE): malattia e diffusione", "punti": [
+      "Virus trasmesso dal morso di zecca, o con latte e latticini non pastorizzati.",
+      "Circa 70% dei casi con decorso trascurabile; nel 30% fase febbrile, intervallo di circa una settimana, poi encefalite e paralisi flaccide, fino a coma e morte. Mortalità in Italia circa 1–2%.",
+      "Al momento non rilevata in Piemonte.",
+      "Endemica nel Nord-Est (Trentino-Alto Adige, Veneto soprattutto Belluno, Friuli-Venezia Giulia); casi sporadici in Emilia-Romagna, Toscana e Lazio."]},
+    {"q": "Q04", "pag": 13, "categoria": "Prevenzione", "titolo": "Vaccino anti-TBE (Ticovac®): chi e come", "punti": [
+      "Raccomandato a chi vive o si reca in aree endemiche boschive e rurali e passa molto tempo all'aperto per lavoro o svago (pesca, caccia, campeggio, funghi, attività forestale, allevamento, addestramento militare).",
+      "Dai 12 mesi compiuti; sotto i 6 anni valutare in base all'esposizione. Vaccino inattivato IM: 0,25 ml pediatrico (da 1 a 15 anni compiuti), 0,5 ml adulti.",
+      "Schema normale: giorno 0; seconda dose dopo 1–3 mesi; terza 5–12 mesi dopo la seconda.",
+      "Schema rapido: seconda dose dopo 14 giorni; terza 5–12 mesi dopo la seconda. La risposta anticorpale sembra meno efficace.",
+      "Richiami: il primo dopo 3 anni, poi ogni 5 anni (per gli over 60 non oltre i 3 anni).",
+      "Preferibile fare le prime due dosi in inverno."]},
+    {"q": "Q04", "pag": 14, "categoria": "Sicurezza", "titolo": "Vaccino anti-TBE: controindicazioni ed effetti indesiderati", "punti": [
+      "Controindicato in caso di ipersensibilità al principio attivo, agli eccipienti, a neomicina o gentamicina, o di precedente reazione allergica grave a uova o pollo. Rimandare in caso di malattia acuta.",
+      "Con immunodepressione o immunosoppressori la risposta può essere insufficiente. Gravidanza e allattamento: studi insufficienti, valutare in base al rischio.",
+      "Non protegge dagli altri patogeni trasmessi dalle zecche.",
+      "Molto comuni: dolore nella sede di iniezione. Comuni: cefalea, nausea, dolori muscolari e articolari, stanchezza. Non comuni: linfonodi ingrossati, vomito, febbre, lividi. Rari: reazioni allergiche, sonnolenza, cinetosi, diarrea, dolore addominale, reazioni locali."]},
+    {"q": "Q04", "pag": "15-17", "categoria": "Procedure", "titolo": "Inviare la zecca all'Istituto Zooprofilattico", "punti": [
+      "Conservarla in alcol non denaturato al 70% (non alcol rosa) oppure congelata.",
+      "Compilare il «Verbale prelievo zecca da uomo» (pp.16-17), timbrato e firmato da un medico registrato su SIGLA web2 (http://siglaweb2.izsto.it/SiglaWEB/login.do). Registrandosi, nel campo «gestore» inserire LIBERO PROFESSIONISTA e nelle note «medico… presso ASL…».",
+      "Consegna a una sede dell'IZS di Piemonte, Liguria e Valle d'Aosta. Torino: accettazione in via Paganini 25, lun-ven 9-12.30 e 13.30-16.30. Altre sedi: https://www.izsplv.it/it/istituto/288-dove-siamo-1.html",
+      "Tutte le zecche vengono identificate. Ricerca gratuita di Borrelia, Rickettsia e Anaplasma sotto i 14 anni, sopra i 65, o su richiesta del medico per pazienti con sintomi.",
+      "La ricerca del virus TBE si fa solo su campione congelato.",
+      "Gli esiti si scaricano da SIGLA web2."]},
     {"q": "Q05", "pag": 2, "categoria": "Eziologia", "titolo": "Agenti infettivi più comuni nelle CAP", "punti": [
       "Batteri tipici: S. pneumoniae (la causa batterica più comune), Haemophilus influenzae, Moraxella catarrhalis, Staphylococcus aureus, streptococchi di gruppo A, Gram-negativi aerobi (Klebsiella, E. coli), microaerofili e anaerobi (aspirazione). Vaccinazione disponibile per pneumococco e H. influenzae nelle categorie a rischio (PNPV 2020-25).",
       "Batteri atipici: Legionella, Mycoplasma pneumoniae, Chlamydia pneumoniae, Chlamydia psittaci, Coxiella burnetii. Privi di parete cellulare: resistenti a beta-lattamine e aminoglicosidi, difficili da colorare e coltivare.",
@@ -306,8 +380,18 @@
     {"q": "Q02", "pag": 6, "tipo": "Da verificare", "testo": "Ciprofloxacina nell'IVU non complicata da cefalosporine-resistenti: la dose è scritta «250 mg per 2 o 500 mg x2», ambigua. Anche levofloxacina 250 mg non indica frequenza né via."},
     {"q": "Q02", "pag": 9, "tipo": "Da verificare", "testo": "Co-trimossazolo nelle IVU complicate da CRE: «6 compresse da 160/800 mg per os» senza intervallo di somministrazione (giorno? dose?), segnato come off label per posologia e durata."},
     {"q": "Q02", "pag": 3, "tipo": "Minore", "testo": "I numeri di citazione sembrano slittati di uno: «urinocoltura (15)» punta a una revisione sul trapianto renale, la revisione su urinocolture e esame urine è la 16; «probiotici (16)» dovrebbe essere la 17."},
+    {"q": "Q04", "pag": "12", "tipo": "Da verificare", "testo": "Dose pediatrica della profilassi: il testo dice «Bambini > 12 anni e < 45 kg», ma subito dopo parla della fascia tra 8 e 12 anni. I criteri sono inoltre introdotti con «per adulti»."},
+    {"q": "Q04", "pag": "3 e 11-12", "tipo": "Da verificare", "testo": "Durata dell'osservazione: a p.3 «almeno 21 giorni», alle pp.11-12 «7–21 giorni». A p.6 l'eritema migrante può comparire fino a 3 mesi dopo il morso."},
+    {"q": "Q04", "pag": "11", "tipo": "Da verificare", "testo": "Sierologia: la tabella la indica «dopo almeno 14-20 giorni» dalla puntura oppure all'esordio dei sintomi; la citazione soprastante dice che negli asintomatici in genere non si fanno test di controllo. Non è chiaro se valga anche senza sintomi."},
+    {"q": "Q04", "pag": "12", "tipo": "Da verificare", "testo": "Anticorpi monoclonali indicati come efficaci nella prevenzione della Lyme: il lavoro citato (rif. 7) è uno studio nel topo."},
+    {"q": "Q04", "pag": "4 e 7", "tipo": "Da verificare", "testo": "Febbre Q: a p.4 è nell'elenco delle malattie veicolate da zecche; a p.7 «NON è trasmessa dal morso di zecca»."},
+    {"q": "Q04", "pag": "4 e 6", "tipo": "Da verificare", "testo": "A p.6 la malattia di Lyme è presentata come la forma più nota di febbre ricorrente da zecche; a p.4 le due sono elencate come malattie distinte."},
+    {"q": "Q04", "pag": "3, 12", "tipo": "Minore", "testo": "Posologie assenti: antibiotici locali (p.3) e amoxicillina nell'opzione 3 (p.12)."},
+    {"q": "Q04", "pag": "1", "tipo": "Minore", "testo": "La copertina porta «Quaderno 03/2026», il file è numerato 04."},
+    {"q": "Q04", "pag": "4-18", "tipo": "Minore", "testo": "Refusi: «Riphicefalus» per Rhipicephalus e «Guillan» per Guillain (p.4); «Dermatocenter» per Dermacentor (p.8); «cervi e procioni shika» (p.9); a p.9 si cita uno studio su Nature Communications, il rif. 14 è sul J Infect Dis; nel rif. 1 l'anno è troncato, «201» (p.18)."},
     {"q": "Q05", "pag": 5, "tipo": "Da verificare", "testo": "Azitromicina: la frase sullo schema alternativo (500 mg il 1° giorno poi 250 mg/die per 4 giorni) è interrotta («è una prescrizione - in Italia»). Nella stessa pagina le durate più lunghe mostrano «(ad es. giorni)» senza numero e una frase sul patogeno insolito è incompleta."},
     {"q": "Q05", "pag": 6, "tipo": "Da verificare", "testo": "Soglia di ricovero: «CURB-65 ≥1 (o ≥2 se età >65 anni)» assegna la soglia più bassa ai più giovani, al contrario dell'uso abituale. Controllare il testo originale prima di citarla."},
-    {"q": "Q05", "pag": "3-4", "tipo": "Minore", "testo": "Refusi: «Ceftidoren» per cefditoren, «Cefriaxone» per ceftriaxone, «AmoxicillinaClavunalato» nella tabella delle posologie."}
+    {"q": "Q05", "pag": 3, "tipo": "Da verificare", "testo": "Impaginazione della tabella di terapia: nella versione del 09/12/2026 «+/- Doxiciclina o Macrolide» finisce nella riga del paziente con meno di 65 anni e solo «(Claritro/Azitro)» resta nella riga della polmonite severa o del rischio di atipici. Nella versione del 04/12/2026 la cella era unica per le due righe. Gli schemi qui assegnano l'associazione facoltativa alla polmonite severa o con rischio di atipici."},
+    {"q": "Q05", "pag": "2-4, 7", "tipo": "Minore", "testo": "Refusi: «Ceftidoren» per cefditoren; «Cefriaxone» (p.3) e «Ceftriazone» (p.4) per ceftriaxone; «secrezioni respiratore» (p.4); «Amoxicillina + inibitore» senza «delle beta-lattamasi» (p.7); a p.2 le parole «ed» e «a» sono fuori posto nella frase sulla vaccinazione."}
   ]
 }

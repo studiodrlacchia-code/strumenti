@@ -76,7 +76,7 @@
     <div class="field"><label>Versione</label>
       <div class="seg" id="mode"><button type="button" data-m="3" class="on">a tre livelli</button><button type="button" data-m="2">a due livelli</button></div>
     </div>
-    <div class="hint">Le due versioni sono state usate entrambe nello studio. La «TVP documentata in passato» conta solo in quella a due livelli.</div>
+    <div class="hint">Le due versioni sono state usate entrambe nello studio. La «Pregressa TVP documentata» conta solo in quella a due livelli.</div>
     <div id="crits"></div>
     <div class="score"><div>Punteggio <span class="big" id="sc">0</span></div><div class="cls" id="cls"></div></div>
   </section>
@@ -104,23 +104,23 @@
     <p>I dati inseriti restano nel tuo browser: non vengono inviati né salvati da nessuna parte.</p>
     <p>Lo strumento aiuta a seguire il percorso diagnostico e non sostituisce il giudizio clinico. Con un sospetto che resta alto, o sintomi che peggiorano, l'ecografia si chiede comunque.</p>
     <p>Fonti: Le Gal G et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12771389/" target="_blank" rel="noopener">Age-adjusted D-dimer cutoff levels to rule out deep vein thrombosis</a>. JAMA 2026;335(5):416-424 (studio ADJUST-DVT). Probabilità per classe di Wells: UpToDate, 2026.</p>
-    <p>Gilberto Lacchia, 2026 v.1.1</p>
+    <p>Gilberto Lacchia, 2026 v.1.2</p>
   </footer>
 </div>
 
 <script>
 (function () {
   var CRIT = [
-    ['Tumore attivo (in trattamento, trattato negli ultimi 6 mesi o in cure palliative)', 1],
-    ['Paralisi, paresi o recente immobilizzazione in gesso di un arto inferiore', 1],
-    ['Allettamento per più di 3 giorni o chirurgia maggiore nelle ultime 12 settimane', 1],
-    ['Dolorabilità localizzata lungo il decorso delle vene profonde', 1],
-    ['Gonfiore di tutta la gamba', 1],
-    ['Circonferenza del polpaccio superiore di oltre 3 cm al controlaterale (10 cm sotto la tuberosità tibiale)', 1],
-    ['Edema improntabile limitato alla gamba sintomatica', 1],
+    ['Tumore maligno in fase attiva (trattamento in corso o effettuato nei sei mesi precedenti o in cure palliative)', 1],
+    ['Paralisi, paresi o recente immobilizzazione con gesso degli arti inferiori', 1],
+    ['Recente allettamento per più di tre giorni o chirurgia maggiore, nelle ultime 4 settimane', 1],
+    ['Dolorabilità localizzata lungo il decorso del sistema venoso profondo', 1],
+    ['Edema di tutta la gamba', 1],
+    ['Circonferenza del polpaccio ≥3 cm rispetto alla gamba asintomatica (10 cm sotto la tuberosità tibiale)', 1],
+    ['Edema con fovea (più marcato nella gamba sintomatica)', 1],
     ['Vene superficiali collaterali (non varicose)', 1],
-    ['TVP documentata in passato', 1, 'prior'],
-    ['Diagnosi alternativa probabile almeno quanto la TVP', -2, 'alt']
+    ['Pregressa TVP documentata', 1, 'prior'],
+    ['Diagnosi alternativa probabile o più probabile rispetto a quella di TVP', -2, 'alt']
   ];
   var mode = 3;
   var box = document.getElementById('crits');

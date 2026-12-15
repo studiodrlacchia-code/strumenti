@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" id="metaThemeColor" content="#f4f3ee">
+<title>Palestra di arabo – Alfabeto e lettura</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316856e'/%3E%3Cstop offset='100%25' stop-color='%230b4d40'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.5'/%3E%3Cpath d='M16 27c0 9 5.5 14 16 14s16-5 16-14' fill='none' stroke='%23f7f6f1' stroke-width='5.5' stroke-linecap='round'/%3E%3Crect x='29.5' y='46.5' width='5.2' height='5.2' rx='1' transform='rotate(45 32.1 49.1)' fill='%23f7f6f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f4f3ee;
+  --card:#ffffff;
+  --ink:#172024;
+  --soft:#4c5a60;
+  --line:#ced5d0;
+  --accent:#106b58;
+  --accent-ink:#ffffff;
+  --err:#b32d26;
+  --okbg:#e2f3ec;
+  --kobg:#fbe7e5;
+  --hl:#b32d26;
+  --hlbg:rgba(179,45,38,.13);
+  --pat:rgba(23,32,36,.07);
+  --glow:rgba(16,107,88,.11);
+  --shadow-sm:0 1px 2px rgba(15,23,28,.05),0 4px 12px rgba(15,23,28,.04);
+  --shadow-md:0 2px 6px rgba(15,23,28,.06),0 10px 26px rgba(15,23,28,.07);
+  --r-btn:12px;
+  --r-card:14px;
+  --r-box:16px;
+  --ar:"Noto Naskh Arabic","Geeza Pro","Arabic Typesetting","Traditional Arabic",serif;
+  --ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101619;
+    --card:#192226;
+    --ink:#edf2f3;
+    --soft:#a0b2b8;
+    --line:#314248;
+    --accent:#56c7a9;
+    --accent-ink:#0b1815;
+    --err:#ff887c;
+    --okbg:#163a31;
+    --kobg:#45221f;
+    --hl:#ff9c73;
+    --hlbg:rgba(255,156,115,.18);
+    --pat:rgba(237,242,243,.07);
+    --glow:rgba(86,199,169,.14);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.28),0 4px 14px rgba(0,0,0,.22);
+    --shadow-md:0 4px 10px rgba(0,0,0,.32),0 14px 30px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101619;
+  --card:#192226;
+  --ink:#edf2f3;
+  --soft:#a0b2b8;
+  --line:#314248;
+  --accent:#56c7a9;
+  --accent-ink:#0b1815;
+  --err:#ff887c;
+  --okbg:#163a31;
+  --kobg:#45221f;
+  --hl:#ff9c73;
+  --hlbg:rgba(255,156,115,.18);
+  --pat:rgba(237,242,243,.07);
+  --glow:rgba(86,199,169,.14);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.28),0 4px 14px rgba(0,0,0,.22);
+  --shadow-md:0 4px 10px rgba(0,0,0,.32),0 14px 30px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+/* 3 forme di pulsanti e schede */
+:root[data-shape="soft"]{--r-btn:12px;--r-card:14px;--r-box:16px}
+:root[data-shape="pill"]{--r-btn:22px;--r-card:20px;--r-box:24px}
+:root[data-shape="sharp"]{--r-btn:5px;--r-card:6px;--r-box:8px}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;overflow-x:hidden;background-color:var(--bg);color:var(--ink);font:17px/1.45 var(--ui);-webkit-font-smoothing:antialiased}
+body{position:relative}
+/* Sfondo atmosferico a strati compatibile con i 5 motivi CSS */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse 90% 42% at 50% -12%, var(--glow), transparent 70%),
+    radial-gradient(circle 340px at 92% 96%, var(--glow), transparent 72%);
+}
+/* 5 motivi di sfondo in CSS puro */
+:root[data-bg="liscio"] body{background-image:none}
+:root[data-bg="puntini"] body{background-image:radial-gradient(var(--pat) 1.25px,transparent 1.25px);background-size:20px 20px}
+:root[data-bg="righe"] body{background-image:repeating-linear-gradient(0deg,transparent 0 27px,var(--pat) 27px 28px)}
+:root[data-bg="diagonali"] body{background-image:repeating-linear-gradient(135deg,transparent 0 18px,var(--pat) 18px 19px)}
+:root[data-bg="griglia"] body{background-image:linear-gradient(var(--pat) 1px,transparent 1px),linear-gradient(90deg,var(--pat) 1px,transparent 1px);background-size:26px 26px}
+
+main{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:14px 14px 44px}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:var(--r-card);
+  padding:10px 12px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:var(--accent);
+  color:var(--accent-ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.brand-mark svg{width:24px;height:24px;display:block}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.brand-sub{font-size:12px;color:var(--soft);font-weight:500;letter-spacing:.01em;line-height:1.2;margin-top:2px}
+h2{font-size:18px;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.head-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.meta{
+  color:var(--soft);
+  font-size:12.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:5px 10px;
+  white-space:nowrap;
+}
+.icon-btn{
+  background:var(--bg);
+  border:1.5px solid var(--line);
+  border-radius:var(--r-btn);
+  padding:0 11px;
+  min-width:48px;
+  min-height:48px;
+  font-size:16px;
+  line-height:1;
+  cursor:pointer;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.icon-btn:hover{border-color:var(--accent)}
+.bar{display:flex;gap:4px;margin:10px 0 18px}
+.bar[hidden]{display:none}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bar i.ok{background:var(--accent)}
+.bar i.ko{background:var(--err)}
+.bar i.now{background:var(--ink)}
+/* 3 stili della barra di avanzamento */
+:root[data-bar="tratti"] .bar{gap:4px}
+:root[data-bar="tratti"] .bar i{height:6px;border-radius:3px}
+:root[data-bar="pillole"] .bar{gap:6px}
+:root[data-bar="pillole"] .bar i{height:10px;border-radius:99px}
+:root[data-bar="tacche"] .bar{gap:2px}
+:root[data-bar="tacche"] .bar i{height:8px;border-radius:1px}
+
+.kind{color:var(--soft);font-size:15px;margin:0 0 10px}
+.ask{text-align:center;font-size:21px;margin:8px 0 16px;text-wrap:balance}
+.how{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-card);padding:10px 14px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.how summary{font-weight:700;cursor:pointer;min-height:28px}
+.how ul{margin:8px 0 2px;padding-left:20px;font-size:15px}
+.how li{margin:5px 0}
+.timer{margin:-6px 0 14px;text-align:center;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.timer .tk{height:5px;border-radius:3px;background:var(--line);margin:6px auto 0;max-width:260px;overflow:hidden}
+.timer .tk i{display:block;height:100%;background:var(--accent);width:100%;margin-left:auto}
+.timer.scaduto{color:var(--err)}
+.timer.scaduto .tk i{background:var(--err)}
+.chip{display:table;margin:0 auto 14px;padding:4px 14px;border-radius:99px;border:1.5px solid var(--accent);color:var(--accent);font-size:14px;font-weight:600}
+
+.ar{font-family:var(--ar);line-height:1.7}
+.ar-box{width:128px;height:128px;margin:6px auto 14px;border:2px solid var(--accent);border-radius:var(--r-box);background:var(--card);display:flex;align-items:center;justify-content:center;font:500 76px/1.3 var(--ar);box-shadow:var(--shadow-sm)}
+/* 3 stili del riquadro .ar-box (inclusa riga di base araba) */
+:root[data-box="cornice"] .ar-box{border:2px solid var(--accent);box-shadow:none;background:var(--card)}
+:root[data-box="riga"] .ar-box{border:2px solid var(--line);border-bottom:3px solid var(--accent);box-shadow:none;background:linear-gradient(to bottom,transparent 0 67%,var(--line) 67% 68.5%,transparent 68.5% 100%),var(--card)}
+:root[data-box="doppia"] .ar-box{border:2px solid var(--accent);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5.5px var(--line);background:var(--card)}
+.ar-word{font:500 48px/1.85 var(--ar);text-align:center;margin:8px 0 14px}
+/* Evidenziazione senza spezzare i legamenti: solo colore e sfondo, niente padding/margini/inline-block/peso */
+.hl{color:var(--hl);background:var(--hlbg)}
+.gap-slot{color:var(--accent);background:var(--okbg);border-bottom:2.5px dashed var(--accent);padding:0 6px;margin:0 2px;border-radius:6px;font-family:var(--ui);font-size:28px;vertical-align:middle}
+
+/* Traslitterazione a richiesta senza menu di selezione e senza spezzare legamenti */
+.ar-tr-wrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.ar-tr-wrap .ar-word{margin:4px 0 2px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tr-pop{display:inline-block;min-height:24px;padding:2px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .15s}
+.ar-tr-wrap.show-tr .tr-pop{opacity:1;visibility:visible}
+.tr-btn{min-height:48px;margin-top:2px;font-size:14px;padding:8px 14px}
+
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-btn);padding:13px 14px;min-height:48px;cursor:pointer;transition:border-color .15s,background-color .15s}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.ar{font-family:var(--ar);font-size:32px;line-height:1.45;padding:10px 12px}
+button.ok{background:var(--okbg);border-color:var(--accent)}
+button.ko{background:var(--kobg);border-color:var(--err)}
+button.sel{border-color:var(--ink);border-width:2.5px}
+button:disabled{cursor:default;opacity:.92}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;width:100%}
+button.sm{min-height:40px;padding:8px 12px;font-size:15px}
+.listen{display:block;margin:0 auto 14px;min-width:190px}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;display:block;margin:10px auto 0;font-size:15px;min-height:40px}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts-ar{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;direction:rtl}
+.opts-ar button{min-height:76px;font-size:38px;display:flex;align-items:center;justify-content:center;gap:8px}
+.opts-ar.words button{font-size:32px}
+.word-opt{display:flex;flex-direction:column;gap:4px;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.word-opt button.ar{width:100%;min-height:74px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.word-opt .tr-toggle{width:100%;min-height:48px;padding:6px 8px;font-family:var(--ui);font-size:13px;line-height:1.25;color:var(--soft);direction:ltr;display:flex;align-items:center;justify-content:center}
+.word-opt .tr-toggle .tr-hint{display:none;color:var(--ink);font-weight:600;font-size:14px}
+.word-opt.show-tr .tr-toggle .tr-lbl{display:none}
+.word-opt.show-tr .tr-toggle .tr-hint{display:inline}
+.mark{font-family:var(--ui);font-size:18px;font-weight:700}
+.mark.ok{color:var(--accent)}
+.mark.ko{color:var(--err)}
+
+.due{display:flex;gap:10px;margin-top:10px}
+.due button{flex:1}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs button{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.pos-tag{font-family:var(--ui);font-size:12px;color:var(--soft)}
+
+.tiles-ar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;margin-top:12px}
+.tiles-ar button{min-width:64px;min-height:64px;font-size:34px;padding:6px 14px}
+.answer-box{min-height:84px;border-bottom:2px solid var(--line);margin:8px 0 14px;padding:8px 12px;display:flex;align-items:center;justify-content:center;font:500 46px/1.7 var(--ar);background:var(--card);border-radius:var(--r-btn) var(--r-btn) 0 0}
+
+.mem{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mem.cols3{grid-template-columns:repeat(3,1fr)}
+.mem button{min-height:76px;padding:8px;font-size:16px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.mem button.ar{font-size:34px;line-height:1.35}
+.mem-tr{display:none;font-family:var(--ui);font-size:13px;line-height:1.2;color:var(--soft);direction:ltr}
+.mem.show-tr button.ar.open .mem-tr{display:block}
+
+@media (hover:hover){
+  .ar-tr-wrap:hover .tr-pop,.ar-tr-wrap:focus-within .tr-pop{opacity:1;visibility:visible}
+  .word-opt .tr-toggle:hover .tr-lbl{display:none}
+  .word-opt .tr-toggle:hover .tr-hint{display:inline}
+}
+
+.tela{display:block;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto 10px;border:2px solid var(--accent);border-radius:var(--r-card);background:var(--card);touch-action:none;cursor:crosshair}
+
+.fb{margin-top:16px;padding:14px 16px;border-radius:var(--r-btn);background:var(--card);border-left:5px solid var(--accent);box-shadow:var(--shadow-sm)}
+.fb.ko{border-left-color:var(--err)}
+.fb p{margin:0 0 6px}
+.fb .fb-title{font-weight:700;font-size:18px}
+.fb .ar-line{font:500 32px/1.6 var(--ar)}
+.fb .row{display:flex;gap:8px;margin-top:12px}
+.fb .row .main{flex:1}
+.fb .row .ico{min-width:56px;font-size:20px;line-height:1}
+
+/* Card presentazione lettera */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-card);padding:16px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.intro-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.intro-glyph{font:500 84px/1.25 var(--ar);min-width:96px;text-align:center;color:var(--accent)}
+.intro-info{flex:1;min-width:0}
+.intro-name{font-size:24px;font-weight:700;margin:0 0 4px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--soft);margin-top:6px}
+.pill.nojoin{border-color:var(--err);color:var(--err)}
+.pill.join{border-color:var(--accent);color:var(--accent)}
+
+.forms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl;margin:10px 0 8px}
+.form-cell{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-btn);padding:8px 4px;text-align:center}
+.form-cell .g{font:500 38px/1.55 var(--ar);display:block}
+.form-cell .lbl{font-size:12px;color:var(--soft);display:block;direction:ltr}
+
+.tip-box{background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;margin:12px 0;font-size:15px}
+.word-list{list-style:none;padding:0;margin:8px 0 0}
+.word-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.word-list li:last-child{border-bottom:0}
+.word-ar{font:500 30px/1.6 var(--ar)}
+.word-meta{flex:1;font-size:15px;color:var(--soft)}
+.word-meta strong{color:var(--ink)}
+
+/* Mappa dei gruppi */
+.hero{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-card);padding:18px 16px;margin-bottom:16px;box-shadow:var(--shadow-md)}
+.hero p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.map-list{display:flex;flex-direction:column;gap:10px}
+.grp{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-card);padding:14px;box-shadow:var(--shadow-sm)}
+.grp.locked{background:var(--bg);border-style:dashed}
+.grp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.grp-title{font-weight:700;font-size:16px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.badge.ok{background:var(--okbg);border-color:var(--accent);color:var(--accent)}
+.badge.now{border-color:var(--accent);color:var(--accent)}
+.grp-letters{font:500 32px/1.5 var(--ar);direction:rtl;text-align:right;letter-spacing:8px;margin:4px 0 8px}
+.grp-prog{font-size:13px;color:var(--soft);margin:0 0 8px}
+.prog-track{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.prog-fill{height:100%;background:var(--accent);border-radius:4px}
+.grp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.grp-actions button{flex:1;min-width:120px}
+
+.util-row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.util-row button{flex:1;min-width:140px}
+.note{color:var(--soft);font-size:14px;text-align:center;margin:14px 0 6px}
+.credit{color:var(--soft);font-size:12px;text-align:center;margin-top:18px;line-height:1.4}
+
+ul.rev{padding:0;list-style:none;margin:10px 0 16px}
+ul.rev li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.rev .rev-ar{font:500 32px/1.4 var(--ar);min-width:44px;text-align:center}
+ul.rev .rev-txt{flex:1;font-size:15px}
+
+/* Schermata Livello e riepilogo variazione */
+.liv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.liv-kpi{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-btn);padding:10px 8px;text-align:center}
+.liv-kpi .val{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.liv-kpi .lbl{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.spark-svg{display:block;width:100%;height:auto;max-height:110px}
+.days21{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;align-items:end;height:76px;padding:8px 0 4px}
+.days21 .dcol{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.days21 .dbar{width:100%;min-height:4px;border-radius:2px;background:var(--line)}
+.days21 .dbar.part{background:var(--soft);opacity:.6}
+.days21 .dbar.full{background:var(--accent)}
+.days21-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:2px}
+.ab-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ab-row{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ab-row:last-child{padding-bottom:0;border-bottom:0}
+.ab-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.ab-name{font-weight:700;font-size:15px}
+.ab-score{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.ab-meta{font-size:13px;color:var(--soft);margin:4px 0 0}
+.delta-box{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-card);padding:12px 14px;margin:0 0 14px}
+.delta-main{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:700}
+.delta-up{color:var(--accent)}
+.delta-dn{color:var(--err)}
+.delta-eq{color:var(--soft)}
+.delta-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.delta-pill{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-variant-numeric:tabular-nums}
+.rinf-tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:var(--accent)}
+
+/* Figura, indizi mistero e cartolina Parola del giorno */
+.fig-box{width:128px;height:128px;margin:6px auto 14px;border:2px solid var(--accent);border-radius:var(--r-box);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:66px;line-height:1;box-shadow:var(--shadow-sm)}
+.clues{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.clue-item{background:var(--card);border:1.5px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r-btn);padding:10px 12px;font-size:16px}
+.clue-num{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;display:block;margin-bottom:2px}
+.pod-card{border-left:5px solid var(--accent)}
+.pod-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.pod-title{font-size:14px;font-weight:700;color:var(--accent)}
+.pod-word{font:500 44px/1.7 var(--ar);text-align:center;margin:4px 0}
+.pod-meta{text-align:center;font-size:16px;margin:0 0 12px;color:var(--soft)}
+.pod-meta strong{color:var(--ink)}
+.pod-letters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:rtl}
+.pod-chip{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-btn);padding:6px 10px;display:inline-flex;flex-direction:column;align-items:center;min-width:52px}
+.pod-chip .g{font:500 28px/1.35 var(--ar)}
+.pod-chip .n{font-size:12px;color:var(--soft);direction:ltr}
+
+#stage>*{animation:entra .24s ease-out}
+.scossa{animation:scossa .3s}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+@keyframes scossa{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){#stage>*,.scossa{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <button type="button" class="icon-btn" id="btnMap" hidden aria-label="Torna alla mappa">← Mappa</button>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 24c0 10.5 6.8 16.5 20 16.5S52 34.5 52 24" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+          <rect x="28.6" y="47" width="6.8" height="6.8" rx="1.4" transform="rotate(45 32 50.4)" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>Palestra di arabo</h1>
+        <span class="brand-sub">Alfabeto e lettura</span>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="meta" id="days"></span>
+      <button type="button" class="icon-btn" id="btnLivello" aria-label="Apri quadro Livello" title="Livello">📊</button>
+      <button type="button" class="icon-btn" id="btnTheme" aria-label="Cambia tema chiaro o scuro">🌓</button>
+    </div>
+  </header>
+  <div class="bar" id="bar" aria-hidden="true" hidden></div>
+  <div id="stage"></div>
+  <p class="note" id="sync" role="status" aria-live="polite"></p>
+  <p class="credit">Gilberto Lacchia, 2026 v.1.3 · Ordine e nomi delle lettere secondo il workbook di New Beginnings (beginnings.org.uk) e le schede di OpenArabic.org.</p>
+</main>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<script>
+"use strict";
+
+/* ---- dati di riferimento ---- */
+const DATI = {
+ "lettere": [
+  {
+   "ar": "ا",
+   "nome": "alif",
+   "traslitt": "alif",
+   "suono": "vocale lunga «a», come nella «a» di «casa» ma più lunga; serve anche da sostegno alla hamza",
+   "lega": false,
+   "gruppo": 1,
+   "parole": [
+    {"ar": "أَنَا", "tr": "anā", "it": "io"},
+    {"ar": "بَاب", "tr": "bāb", "it": "porta"},
+    {"ar": "نَار", "tr": "nār", "it": "fuoco"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": null
+  },
+  {
+   "ar": "ب",
+   "nome": "bāʾ",
+   "traslitt": "bāʾ",
+   "suono": "«b» di «bene»",
+   "lega": true,
+   "gruppo": 1,
+   "parole": [
+    {"ar": "بَيْت", "tr": "bayt", "it": "casa"},
+    {"ar": "كِتَاب", "tr": "kitāb", "it": "libro"},
+    {"ar": "بَاب", "tr": "bāb", "it": "porta"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sotto"},
+   "famiglia_scheletro": "a"
+  },
+  {
+   "ar": "ت",
+   "nome": "tāʾ",
+   "traslitt": "tāʾ",
+   "suono": "«t» di «tavolo»",
+   "lega": true,
+   "gruppo": 1,
+   "parole": [
+    {"ar": "تَمْر", "tr": "tamr", "it": "datteri"},
+    {"ar": "كِتَاب", "tr": "kitāb", "it": "libro"},
+    {"ar": "بِنْت", "tr": "bint", "it": "ragazza"}
+   ],
+   "puntini": {"numero": 2, "posizione": "sopra"},
+   "famiglia_scheletro": "a"
+  },
+  {
+   "ar": "ث",
+   "nome": "thāʾ",
+   "traslitt": "thāʾ",
+   "suono": "«th» inglese di «think»: lingua fra i denti, senza voce; non esiste in italiano",
+   "lega": true,
+   "gruppo": 1,
+   "parole": [
+    {"ar": "ثَلْج", "tr": "thalj", "it": "neve"},
+    {"ar": "مِثْل", "tr": "mithl", "it": "come, simile a"},
+    {"ar": "ثَوْب", "tr": "thawb", "it": "veste, tunica"}
+   ],
+   "puntini": {"numero": 3, "posizione": "sopra"},
+   "famiglia_scheletro": "a"
+  },
+  {
+   "ar": "ج",
+   "nome": "jīm",
+   "traslitt": "jīm",
+   "suono": "«g» di «gita»",
+   "lega": true,
+   "gruppo": 2,
+   "parole": [
+    {"ar": "جَمَل", "tr": "jamal", "it": "cammello"},
+    {"ar": "رَجُل", "tr": "rajul", "it": "uomo"},
+    {"ar": "ثَلْج", "tr": "thalj", "it": "neve"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sotto"},
+   "famiglia_scheletro": "b"
+  },
+  {
+   "ar": "ح",
+   "nome": "ḥāʾ",
+   "traslitt": "ḥāʾ",
+   "suono": "«h» soffiata dal fondo della gola, senza voce; non esiste in italiano",
+   "lega": true,
+   "gruppo": 2,
+   "parole": [
+    {"ar": "حُبّ", "tr": "ḥubb", "it": "amore"},
+    {"ar": "بَحْر", "tr": "baḥr", "it": "mare"},
+    {"ar": "صَبَاح", "tr": "ṣabāḥ", "it": "mattino"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": "b"
+  },
+  {
+   "ar": "خ",
+   "nome": "khāʾ",
+   "traslitt": "khāʾ",
+   "suono": "come la «ch» tedesca di «Bach» o la «j» spagnola di «jamón»; non esiste in italiano",
+   "lega": true,
+   "gruppo": 2,
+   "parole": [
+    {"ar": "خُبْز", "tr": "khubz", "it": "pane"},
+    {"ar": "نَخْلَة", "tr": "nakhla", "it": "palma"},
+    {"ar": "أَخ", "tr": "akh", "it": "fratello"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "b"
+  },
+  {
+   "ar": "د",
+   "nome": "dāl",
+   "traslitt": "dāl",
+   "suono": "«d» di «dado»",
+   "lega": false,
+   "gruppo": 3,
+   "parole": [
+    {"ar": "دَار", "tr": "dār", "it": "casa"},
+    {"ar": "وَلَد", "tr": "walad", "it": "bambino, ragazzo"},
+    {"ar": "يَد", "tr": "yad", "it": "mano"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": "c"
+  },
+  {
+   "ar": "ذ",
+   "nome": "dhāl",
+   "traslitt": "dhāl",
+   "suono": "«th» inglese di «this»: lingua fra i denti, con voce; non esiste in italiano",
+   "lega": false,
+   "gruppo": 3,
+   "parole": [
+    {"ar": "ذَهَب", "tr": "dhahab", "it": "oro"},
+    {"ar": "هَذَا", "tr": "hādhā", "it": "questo"},
+    {"ar": "لَذِيذ", "tr": "ladhīdh", "it": "delizioso"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "c"
+  },
+  {
+   "ar": "ر",
+   "nome": "rāʾ",
+   "traslitt": "rāʾ",
+   "suono": "«r» italiana, vibrata con la punta della lingua",
+   "lega": false,
+   "gruppo": 3,
+   "parole": [
+    {"ar": "رَأْس", "tr": "raʾs", "it": "testa"},
+    {"ar": "قَمَر", "tr": "qamar", "it": "luna"},
+    {"ar": "نَار", "tr": "nār", "it": "fuoco"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": "d"
+  },
+  {
+   "ar": "ز",
+   "nome": "zāy",
+   "traslitt": "zāy",
+   "suono": "«s» sonora di «rosa»",
+   "lega": false,
+   "gruppo": 3,
+   "parole": [
+    {"ar": "زَيْت", "tr": "zayt", "it": "olio"},
+    {"ar": "مَوْز", "tr": "mawz", "it": "banane"},
+    {"ar": "خُبْز", "tr": "khubz", "it": "pane"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "d"
+  },
+  {
+   "ar": "س",
+   "nome": "sīn",
+   "traslitt": "sīn",
+   "suono": "«s» sorda di «sole», sempre",
+   "lega": true,
+   "gruppo": 4,
+   "parole": [
+    {"ar": "سَمَك", "tr": "samak", "it": "pesce"},
+    {"ar": "دَرْس", "tr": "dars", "it": "lezione"},
+    {"ar": "شَمْس", "tr": "shams", "it": "sole"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": "e"
+  },
+  {
+   "ar": "ش",
+   "nome": "shīn",
+   "traslitt": "shīn",
+   "suono": "«sc» di «scena»",
+   "lega": true,
+   "gruppo": 4,
+   "parole": [
+    {"ar": "شَمْس", "tr": "shams", "it": "sole"},
+    {"ar": "مِشْمِش", "tr": "mishmish", "it": "albicocche"},
+    {"ar": "شَاي", "tr": "shāy", "it": "tè"}
+   ],
+   "puntini": {"numero": 3, "posizione": "sopra"},
+   "famiglia_scheletro": "e"
+  },
+  {
+   "ar": "ص",
+   "nome": "ṣād",
+   "traslitt": "ṣād",
+   "suono": "«s» enfatica: come «s» ma più cupa e profonda, con la lingua tirata indietro; non esiste in italiano",
+   "lega": true,
+   "gruppo": 4,
+   "parole": [
+    {"ar": "صَدِيق", "tr": "ṣadīq", "it": "amico"},
+    {"ar": "قَصْر", "tr": "qaṣr", "it": "palazzo"},
+    {"ar": "قَمِيص", "tr": "qamīṣ", "it": "camicia"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": "f"
+  },
+  {
+   "ar": "ض",
+   "nome": "ḍād",
+   "traslitt": "ḍād",
+   "suono": "«d» enfatica: come «d» ma più cupa e profonda; non esiste in italiano",
+   "lega": true,
+   "gruppo": 4,
+   "parole": [
+    {"ar": "ضَوْء", "tr": "ḍawʾ", "it": "luce"},
+    {"ar": "أَخْضَر", "tr": "akhḍar", "it": "verde"},
+    {"ar": "أَرْض", "tr": "arḍ", "it": "terra"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "f"
+  },
+  {
+   "ar": "ط",
+   "nome": "ṭāʾ",
+   "traslitt": "ṭāʾ",
+   "suono": "«t» enfatica: come «t» ma più cupa e profonda; non esiste in italiano",
+   "lega": true,
+   "gruppo": 5,
+   "parole": [
+    {"ar": "طَيْر", "tr": "ṭayr", "it": "uccello"},
+    {"ar": "بَطَّة", "tr": "baṭṭa", "it": "anatra"},
+    {"ar": "قِطّ", "tr": "qiṭṭ", "it": "gatto"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": "g"
+  },
+  {
+   "ar": "ظ",
+   "nome": "ẓāʾ",
+   "traslitt": "ẓāʾ",
+   "suono": "«th» di «this» enfatica, più cupa e profonda; non esiste in italiano",
+   "lega": true,
+   "gruppo": 5,
+   "parole": [
+    {"ar": "ظُهْر", "tr": "ẓuhr", "it": "mezzogiorno"},
+    {"ar": "نَظِيف", "tr": "naẓīf", "it": "pulito"},
+    {"ar": "حَظّ", "tr": "ḥaẓẓ", "it": "fortuna"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "g"
+  },
+  {
+   "ar": "ع",
+   "nome": "ʿayn",
+   "traslitt": "ʿayn",
+   "suono": "suono di gola, una stretta della gola con voce; non esiste in italiano",
+   "lega": true,
+   "gruppo": 5,
+   "parole": [
+    {"ar": "عَيْن", "tr": "ʿayn", "it": "occhio"},
+    {"ar": "شَعْر", "tr": "shaʿr", "it": "capelli"},
+    {"ar": "شَارِع", "tr": "shāriʿ", "it": "strada"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": "h"
+  },
+  {
+   "ar": "غ",
+   "nome": "ghayn",
+   "traslitt": "ghayn",
+   "suono": "come la «r» francese, raschiata in fondo alla gola; non esiste in italiano",
+   "lega": true,
+   "gruppo": 5,
+   "parole": [
+    {"ar": "غُرْفَة", "tr": "ghurfa", "it": "stanza"},
+    {"ar": "مَغْرِب", "tr": "maghrib", "it": "tramonto, ovest"},
+    {"ar": "فَارِغ", "tr": "fārigh", "it": "vuoto"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "h"
+  },
+  {
+   "ar": "ف",
+   "nome": "fāʾ",
+   "traslitt": "fāʾ",
+   "suono": "«f» di «fiore»",
+   "lega": true,
+   "gruppo": 6,
+   "parole": [
+    {"ar": "فِيل", "tr": "fīl", "it": "elefante"},
+    {"ar": "سَفَر", "tr": "safar", "it": "viaggio"},
+    {"ar": "صَيْف", "tr": "ṣayf", "it": "estate"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "i"
+  },
+  {
+   "ar": "ق",
+   "nome": "qāf",
+   "traslitt": "qāf",
+   "suono": "«k» pronunciata più indietro, in fondo alla gola; non esiste in italiano",
+   "lega": true,
+   "gruppo": 6,
+   "parole": [
+    {"ar": "قَلَم", "tr": "qalam", "it": "penna"},
+    {"ar": "بَقَرَة", "tr": "baqara", "it": "mucca"},
+    {"ar": "صَدِيق", "tr": "ṣadīq", "it": "amico"}
+   ],
+   "puntini": {"numero": 2, "posizione": "sopra"},
+   "famiglia_scheletro": "i"
+  },
+  {
+   "ar": "ك",
+   "nome": "kāf",
+   "traslitt": "kāf",
+   "suono": "«c» dura di «casa»",
+   "lega": true,
+   "gruppo": 6,
+   "parole": [
+    {"ar": "كِتَاب", "tr": "kitāb", "it": "libro"},
+    {"ar": "سُكَّر", "tr": "sukkar", "it": "zucchero"},
+    {"ar": "سَمَك", "tr": "samak", "it": "pesce"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": null
+  },
+  {
+   "ar": "ل",
+   "nome": "lām",
+   "traslitt": "lām",
+   "suono": "«l» di «luna»",
+   "lega": true,
+   "gruppo": 6,
+   "parole": [
+    {"ar": "لَيْل", "tr": "layl", "it": "notte"},
+    {"ar": "قَلَم", "tr": "qalam", "it": "penna"},
+    {"ar": "جَمَل", "tr": "jamal", "it": "cammello"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": null
+  },
+  {
+   "ar": "م",
+   "nome": "mīm",
+   "traslitt": "mīm",
+   "suono": "«m» di «mare»",
+   "lega": true,
+   "gruppo": 7,
+   "parole": [
+    {"ar": "مَوْز", "tr": "mawz", "it": "banane"},
+    {"ar": "قَمَر", "tr": "qamar", "it": "luna"},
+    {"ar": "قَلَم", "tr": "qalam", "it": "penna"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": null
+  },
+  {
+   "ar": "ن",
+   "nome": "nūn",
+   "traslitt": "nūn",
+   "suono": "«n» di «naso»",
+   "lega": true,
+   "gruppo": 7,
+   "parole": [
+    {"ar": "نُور", "tr": "nūr", "it": "luce"},
+    {"ar": "بِنْت", "tr": "bint", "it": "ragazza"},
+    {"ar": "عَيْن", "tr": "ʿayn", "it": "occhio"}
+   ],
+   "puntini": {"numero": 1, "posizione": "sopra"},
+   "famiglia_scheletro": "a"
+  },
+  {
+   "ar": "ه",
+   "nome": "hāʾ",
+   "traslitt": "hāʾ",
+   "suono": "«h» aspirata, come «hat» inglese",
+   "lega": true,
+   "gruppo": 7,
+   "parole": [
+    {"ar": "هِلَال", "tr": "hilāl", "it": "mezzaluna"},
+    {"ar": "نَهْر", "tr": "nahr", "it": "fiume"},
+    {"ar": "وَجْه", "tr": "wajh", "it": "viso"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": null
+  },
+  {
+   "ar": "و",
+   "nome": "wāw",
+   "traslitt": "wāw",
+   "suono": "«u» di «uovo» (semiconsonante «w») oppure «u» lunga",
+   "lega": false,
+   "gruppo": 7,
+   "parole": [
+    {"ar": "وَرْد", "tr": "ward", "it": "rose"},
+    {"ar": "يَوْم", "tr": "yawm", "it": "giorno"},
+    {"ar": "دَلْو", "tr": "dalw", "it": "secchio"}
+   ],
+   "puntini": {"numero": 0, "posizione": null},
+   "famiglia_scheletro": null
+  },
+  {
+   "ar": "ي",
+   "nome": "yāʾ",
+   "traslitt": "yāʾ",
+   "suono": "«i» di «ieri» (semiconsonante «y») oppure «i» lunga",
+   "lega": true,
+   "gruppo": 7,
+   "parole": [
+    {"ar": "يَد", "tr": "yad", "it": "mano"},
+    {"ar": "بَيْت", "tr": "bayt", "it": "casa"},
+    {"ar": "كُرْسِيّ", "tr": "kursī", "it": "sedia"}
+   ],
+   "puntini": {"numero": 2, "posizione": "sotto"},
+   "famiglia_scheletro": "a"
+  }
+ ]
+};
+
+/* ---- configurazione (7 gruppi, 28 lettere) ---- */
+const GRUPPI_ATTIVI = new Set([1, 2, 3, 4, 5, 6, 7]);
+const SOGLIA_RISP = 20;
+const SOGLIA_PCT = 80;
+const GAP = [0, 1, 3, 7, 16];
+const ZWJ = "\u200D";
+const LETTER_BY_CHAR = Object.fromEntries(DATI.lettere.map(l => [l.ar, l]));
+const ENFATICHE = new Set(["ص", "ض", "ط", "ظ"]);
+/* ط e ظ cambiano pochissimo fra le quattro forme: non si chiedono in "quale forma manca" */
+const FORMA_UGUALE = new Set(["ط", "ظ"]);
+const isLamAlifPair = (bases, i) => bases[i] === "ل" && (bases[i + 1] === "ا" || bases[i + 1] === "أ" || bases[i + 1] === "إ" || bases[i + 1] === "آ");
+const posizioniForma = p => {
+  const clusters = splitClusters(p.ar);
+  const bases = clusters.map(stripHarakat);
+  return clusters.map((_, i) => i).filter(i => {
+    if(FORMA_UGUALE.has(bases[i])) return false;
+    if(isLamAlifPair(bases, i)) return false;
+    if(i > 0 && isLamAlifPair(bases, i - 1)) return false;
+    return true;
+  });
+};
+const COPPIE_SIMILI = [
+  ["ت", "ط"],
+  ["د", "ض"],
+  ["س", "ص"],
+  ["ذ", "ظ"],
+  ["ح", "ه"],
+  ["ك", "ق"]
+];
+const SIMILI_MAP = (() => {
+  const m = {};
+  COPPIE_SIMILI.forEach(([a, b]) => {
+    (m[a] = m[a] || new Set()).add(b);
+    (m[b] = m[b] || new Set()).add(a);
+  });
+  return m;
+})();
+const SINONIMI_PAROLE = [
+  ["بَيْت", "دَار"],
+  ["نُور", "ضَوْء"],
+  ["قَمَر", "هِلَال"]
+];
+/* 24 parole concrete dal JSON con emoji univoca e senza doppioni di significato */
+const FIGURA_EMOJI = {
+  "بَاب": "🚪",
+  "بَحْر": "🌊",
+  "خُبْز": "🍞",
+  "بَيْت": "🏠",
+  "كِتَاب": "📖",
+  "قَصْر": "🏰",
+  "قِطّ": "🐱",
+  "ثَلْج": "❄️",
+  "عَيْن": "👁️",
+  "فِيل": "🐘",
+  "جَمَل": "🐪",
+  "كُرْسِيّ": "🪑",
+  "مَوْز": "🍌",
+  "نَار": "🔥",
+  "قَلَم": "🖊️",
+  "قَمَر": "🌕",
+  "قَمِيص": "👔",
+  "سَمَك": "🐟",
+  "شَمْس": "☀️",
+  "شَاي": "🍵",
+  "طَيْر": "🐦",
+  "وَرْد": "🌹",
+  "يَد": "✋",
+  "دَلْو": "🪣"
+};
+
+const NOMI_GRUPPI = {
+  1: "Alif e la famiglia della barchetta",
+  2: "La famiglia di jīm",
+  3: "Dāl, dhāl, rāʾ e zāy",
+  4: "Sibilanti e prime enfatiche",
+  5: "Enfatiche e suoni di gola",
+  6: "Fāʾ, qāf, kāf e lām",
+  7: "Le ultime cinque lettere"
+};
+
+/* nomi vocalizzati in arabo per la sintesi vocale ar-SA (tutte e 28 le lettere) */
+const TTS_NOME = {
+  "ا": "أَلِف",
+  "ب": "بَاء",
+  "ت": "تَاء",
+  "ث": "ثَاء",
+  "ج": "جِيم",
+  "ح": "حَاء",
+  "خ": "خَاء",
+  "د": "دَال",
+  "ذ": "ذَال",
+  "ر": "رَاء",
+  "ز": "زَاي",
+  "س": "سِين",
+  "ش": "شِين",
+  "ص": "صَاد",
+  "ض": "ضَاد",
+  "ط": "طَاء",
+  "ظ": "ظَاء",
+  "ع": "عَيْن",
+  "غ": "غَيْن",
+  "ف": "فَاء",
+  "ق": "قَاف",
+  "ك": "كَاف",
+  "ل": "لَام",
+  "م": "مِيم",
+  "ن": "نُون",
+  "ه": "هَاء",
+  "و": "وَاو",
+  "ي": "يَاء"
+};
+
+/* trucchi mnemonici originali per tutte e 28 le lettere */
+const TRUCCHI = {
+  "ا": "Un tratto verticale dritto, senza puntini. Non si lega mai alla lettera che segue a sinistra: spezza la parola.",
+  "ب": "Una barchetta con un solo puntino sotto. Pensala come la «b» di «barca» con l'ancora sotto.",
+  "ت": "Stessa barchetta della bāʾ, ma con due puntini sopra. Pensala come un «tetto» con due finestre in alto.",
+  "ث": "Stessa barchetta di bāʾ e tāʾ, con tre puntini sopra a triangolo. Tre puntini segnalano il suono nuovo «th» di «think».",
+  "ج": "Una curva con un puntino sotto: nella forma isolata e finale sta dentro la pancia, in quella iniziale e mediana sotto il tratto. Il puntino in basso la distingue da ḥāʾ (nessun puntino) e khāʾ (uno sopra).",
+  "ح": "Stessa forma di jīm, ma senza alcun puntino: vuota come il soffio d'aria che sale dalla gola.",
+  "خ": "Stessa forma di jīm e ḥāʾ, con un puntino sopra la testa. Il puntino in alto la separa da jīm (sotto) e ḥāʾ (nessuno).",
+  "د": "Un angolo piegato che sta seduto sulla riga, senza puntini. Non si lega mai a sinistra.",
+  "ذ": "Identica alla dāl, con un puntino sopra. Il puntino sposta la lingua fra i denti e non cambia il taglio a sinistra.",
+  "ر": "Un arco sottile che scende sotto la riga, senza puntini. Più aperta e slanciata della dāl; non si lega a sinistra.",
+  "ز": "Identica alla rāʾ, con un puntino sopra. Scende sotto la riga e non si lega a sinistra.",
+  "س": "Tre denti piccoli seguiti da una scodella profonda, senza puntini. I tre denti ricordano il sibilo della «s».",
+  "ش": "Identica alla sīn, con tre puntini sopra a triangolo. I tre puntini trasformano la «s» in «sc».",
+  "ص": "Un occhiello allungato con una scodella profonda, senza puntini. Più chiusa della sīn: suono enfatico e cupo.",
+  "ض": "Identica alla ṣād, con un puntino sopra l'occhiello. Il puntino la separa subito dalla ṣād.",
+  "ط": "Un occhiello con un'asta verticale alta, senza puntini. Mantiene quasi la stessa forma in tutte le quattro posizioni.",
+  "ظ": "Identica alla ṭāʾ, con un puntino sopra accanto all'asta. Anche lei tiene la stessa forma in tutte le posizioni.",
+  "ع": "Un «3» rovesciato con la curva grande sotto la riga, senza puntini. In forma mediana si chiude in un piccolo triangolo.",
+  "غ": "Identica alla ʿayn, con un puntino sopra. Il puntino cambia la stretta di gola nel suono raschiato simile alla «r» francese.",
+  "ف": "Una testa rotonda con un puntino sopra e una coda piatta sulla riga. Nelle forme iniziale e mediana si distingue dalla qāf per il solo puntino.",
+  "ق": "Testa rotonda con due puntini sopra e scodella profonda sotto la riga. Due puntini (contro uno della fāʾ) per una «k» in fondo alla gola.",
+  "ك": "Isolata e finale racchiude un piccolo segno a «S»; iniziale e mediana diventa un tratto obliquo con un'asta sopra. Nessun puntino.",
+  "ل": "Un'asta alta con un gancio in basso, come un ombrello rovesciato. A differenza dell'alif, si lega sempre a sinistra.",
+  "م": "Un piccolo cerchio chiuso con la gambetta che scende a sinistra (isolata e finale). Nessun puntino.",
+  "ن": "Una scodella profonda con un puntino al centro. Iniziale e mediana somiglia a bāʾ, ma il puntino resta sopra.",
+  "ه": "Cambia molto forma: cerchio da isolata, nodo a fiocco al centro, piccola goccia alla fine. Nessun puntino.",
+  "و": "Una testa rotonda con una coda curva sotto la riga, come un «9», senza puntini. È l'ultima delle sei lettere che non si legano a sinistra.",
+  "ي": "Isolata e finale disegna una curva sinuosa con due puntini sotto; iniziale e mediana diventa una barchetta con due puntini sotto (inversa alla tāʾ)."
+};
+
+/* ---- motore di aspetto variabile a strati (8 palette × 3 forme × 5 sfondi × 3 barre × 3 riquadri) ---- */
+const PALETTE = [
+  {
+    id: "bosco",
+    l: { bg: "#f4f3ee", card: "#ffffff", ink: "#172024", soft: "#4c5a60", line: "#ced5d0", accent: "#106b58", accentInk: "#ffffff", err: "#b32d26", okbg: "#e2f3ec", kobg: "#fbe7e5", hl: "#b32d26", hlbg: "rgba(179,45,38,.13)", pat: "rgba(23,32,36,.07)" },
+    d: { bg: "#101619", card: "#192226", ink: "#edf2f3", soft: "#a0b2b8", line: "#314248", accent: "#56c7a9", accentInk: "#0b1815", err: "#ff887c", okbg: "#163a31", kobg: "#45221f", hl: "#ff9c73", hlbg: "rgba(255,156,115,.18)", pat: "rgba(237,242,243,.07)" }
+  },
+  {
+    id: "oceano",
+    l: { bg: "#f1f4f8", card: "#ffffff", ink: "#151e29", soft: "#4a5869", line: "#cdd6e0", accent: "#1b5a96", accentInk: "#ffffff", err: "#b32d26", okbg: "#e3eef9", kobg: "#fbe7e5", hl: "#b32d26", hlbg: "rgba(179,45,38,.13)", pat: "rgba(21,30,41,.07)" },
+    d: { bg: "#0f151d", card: "#18212d", ink: "#edf2f8", soft: "#9fb0c4", line: "#2f3f52", accent: "#79bbf6", accentInk: "#0b1724", err: "#ff887c", okbg: "#17334d", kobg: "#45221f", hl: "#ff9e78", hlbg: "rgba(255,158,120,.18)", pat: "rgba(237,242,248,.07)" }
+  },
+  {
+    id: "prugna",
+    l: { bg: "#f6f2f5", card: "#ffffff", ink: "#221720", soft: "#5c4b59", line: "#dad0d8", accent: "#7e3772", accentInk: "#ffffff", err: "#b02a2a", okbg: "#f4e6f1", kobg: "#fbe7e5", hl: "#b02a2a", hlbg: "rgba(176,42,42,.13)", pat: "rgba(34,23,32,.07)" },
+    d: { bg: "#171117", card: "#221922", ink: "#f4edf3", soft: "#b8a3b5", line: "#433242", accent: "#e09ad4", accentInk: "#210e1e", err: "#ff8a82", okbg: "#3b2037", kobg: "#45221f", hl: "#ff9f7a", hlbg: "rgba(255,159,122,.18)", pat: "rgba(244,237,243,.07)" }
+  },
+  {
+    id: "ocra",
+    l: { bg: "#f7f3eb", card: "#ffffff", ink: "#231b12", soft: "#5e5042", line: "#dcd3c4", accent: "#8f4b0c", accentInk: "#ffffff", err: "#b32b24", okbg: "#f7ebdc", kobg: "#fbe7e5", hl: "#b32b24", hlbg: "rgba(179,43,36,.13)", pat: "rgba(35,27,18,.07)" },
+    d: { bg: "#17130e", card: "#231d16", ink: "#f5efe7", soft: "#bba996", line: "#45392c", accent: "#efb265", accentInk: "#231607", err: "#ff897d", okbg: "#3d2c15", kobg: "#45221f", hl: "#ff9d73", hlbg: "rgba(255,157,115,.18)", pat: "rgba(245,239,231,.07)" }
+  },
+  {
+    id: "indaco",
+    l: { bg: "#f2f3f9", card: "#ffffff", ink: "#171929", soft: "#4d516b", line: "#cfd2e3", accent: "#424d9c", accentInk: "#ffffff", err: "#b32d26", okbg: "#e7e9f8", kobg: "#fbe7e5", hl: "#b32d26", hlbg: "rgba(179,45,38,.13)", pat: "rgba(23,25,41,.07)" },
+    d: { bg: "#11131e", card: "#1a1d2d", ink: "#eef0fa", soft: "#a3a8c7", line: "#343954", accent: "#aab4ff", accentInk: "#111530", err: "#ff887c", okbg: "#22274a", kobg: "#45221f", hl: "#ff9e78", hlbg: "rgba(255,158,120,.18)", pat: "rgba(238,240,250,.07)" }
+  },
+  {
+    id: "oliva",
+    l: { bg: "#f4f5ed", card: "#ffffff", ink: "#1c2015", soft: "#525943", line: "#d3d7c5", accent: "#4f6316", accentInk: "#ffffff", err: "#b02d24", okbg: "#ebf1db", kobg: "#fbe7e5", hl: "#b02d24", hlbg: "rgba(176,45,36,.13)", pat: "rgba(28,32,21,.07)" },
+    d: { bg: "#13160f", card: "#1d2117", ink: "#f0f2e9", soft: "#a9b296", line: "#3a422d", accent: "#b7d268", accentInk: "#182008", err: "#ff897d", okbg: "#293616", kobg: "#45221f", hl: "#ff9e75", hlbg: "rgba(255,158,117,.18)", pat: "rgba(240,242,233,.07)" }
+  },
+  {
+    id: "terracotta",
+    l: { bg: "#f8f2ef", card: "#ffffff", ink: "#251815", soft: "#614d48", line: "#dfd1cc", accent: "#9c3d28", accentInk: "#ffffff", err: "#a82424", okbg: "#f7e6e1", kobg: "#fbe7e5", hl: "#126b5c", hlbg: "rgba(18,107,92,.14)", pat: "rgba(37,24,21,.07)" },
+    d: { bg: "#191210", card: "#251b18", ink: "#f6eeec", soft: "#bfa6a0", line: "#493630", accent: "#f29a82", accentInk: "#291009", err: "#ff8a82", okbg: "#40221a", kobg: "#47201e", hl: "#66d4bc", hlbg: "rgba(102,212,188,.18)", pat: "rgba(246,238,236,.07)" }
+  },
+  {
+    id: "petrolio",
+    l: { bg: "#eff5f6", card: "#ffffff", ink: "#132024", soft: "#485d63", line: "#cad8dc", accent: "#0f687a", accentInk: "#ffffff", err: "#b32d26", okbg: "#e0f1f5", kobg: "#fbe7e5", hl: "#b32d26", hlbg: "rgba(179,45,38,.13)", pat: "rgba(19,32,36,.07)" },
+    d: { bg: "#0e1619", card: "#162226", ink: "#ebf3f5", soft: "#9bb4bc", line: "#2d434a", accent: "#5cc5db", accentInk: "#081b20", err: "#ff887c", okbg: "#14363e", kobg: "#45221f", hl: "#ff9d73", hlbg: "rgba(255,157,115,.18)", pat: "rgba(235,243,245,.07)" }
+  }
+];
+const PALETTE_BY_ID = Object.fromEntries(PALETTE.map(p => [p.id, p]));
+const FORME_ASPETTO = ["soft", "pill", "sharp"];
+const SFONDI_ASPETTO = ["liscio", "puntini", "righe", "diagonali", "griglia"];
+const BARRE_ASPETTO = ["tratti", "pillole", "tacche"];
+const BOX_ASPETTO = ["cornice", "riga", "doppia"];
+const ASPETTO_DEFAULT = { palette: "bosco", shape: "soft", bg: "liscio", bar: "tratti", box: "cornice" };
+
+/* ---- utilità ---- */
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random() * n);
+const caso = a => a[rnd(a.length)];
+const shuffle = a => {
+  const b = a.slice();
+  for(let i = b.length - 1; i > 0; i--){
+    const j = rnd(i + 1);
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+};
+const dayNum = s => Math.floor(Date.parse(s + "T12:00:00Z") / 86400000);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text !== undefined) e.textContent = text;
+  return e;
+};
+const btn = (text, cls, fn) => {
+  const b = el("button", cls, text);
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+};
+
+/* ---- forme posizionali con ZWJ (mai presentation forms) ---- */
+function forma(lettera, pos){
+  const c = lettera.ar;
+  if(pos === "isolata") return c;
+  if(pos === "iniziale") return lettera.lega ? c + ZWJ : c;
+  if(pos === "mediana") return lettera.lega ? ZWJ + c + ZWJ : ZWJ + c;
+  if(pos === "finale") return ZWJ + c;
+  return c;
+}
+const POS_LABEL = {
+  isolata: "isolata",
+  iniziale: "iniziale",
+  mediana: "mediana",
+  finale: "finale"
+};
+
+/* ---- grafemi arabi e parole sbloccate ---- */
+const HARAKAT_RE = /[\u064B-\u065F\u0670]/g;
+const IS_MARK = ch => /[\u064B-\u065F\u0670]/.test(ch);
+
+function stripHarakat(str){
+  return str.replace(HARAKAT_RE, "");
+}
+
+function splitClusters(arWord){
+  const out = [];
+  for(const ch of arWord){
+    if(IS_MARK(ch) && out.length) out[out.length - 1] += ch;
+    else out.push(ch);
+  }
+  return out;
+}
+
+/* evidenzia una lettera senza spezzare legamenti (inclusa la legatura obbligatoria لا) */
+function buildHighlightedWord(arWord, matchFn){
+  const spanWrap = el("span", "ar");
+  spanWrap.lang = "ar";
+  spanWrap.dir = "rtl";
+  const clusters = splitClusters(arWord);
+  const bases = clusters.map(stripHarakat);
+  for(let idx = 0; idx < clusters.length; idx++){
+    if(isLamAlifPair(bases, idx)){
+      const pairText = clusters[idx] + clusters[idx + 1];
+      if(matchFn(bases[idx], idx) || matchFn(bases[idx + 1], idx + 1)){
+        const s = document.createElement("span");
+        s.className = "hl";
+        s.textContent = pairText;
+        spanWrap.append(s);
+      } else {
+        spanWrap.append(document.createTextNode(pairText));
+      }
+      idx++;
+      continue;
+    }
+    if(matchFn(bases[idx], idx)){
+      const s = document.createElement("span");
+      s.className = "hl";
+      s.textContent = clusters[idx];
+      spanWrap.append(s);
+    } else {
+      spanWrap.append(document.createTextNode(clusters[idx]));
+    }
+  }
+  return spanWrap;
+}
+
+const TUTTE_PAROLE = (() => {
+  const map = new Map();
+  DATI.lettere.forEach(l => l.parole.forEach(p => {
+    if(!map.has(p.ar)) map.set(p.ar, p);
+  }));
+  return [...map.values()];
+})();
+
+function paroleSbloccate(letterPool){
+  const chars = new Set(letterPool.map(l => l.ar));
+  return TUTTE_PAROLE.filter(p => {
+    const base = [...stripHarakat(p.ar)];
+    return base.length > 0 && base.every(ch => chars.has(ch));
+  });
+}
+
+function breakingLetters(p){
+  const chars = [...stripHarakat(p.ar)];
+  const out = [];
+  for(let i = 0; i < chars.length - 1; i++){
+    const l = LETTER_BY_CHAR[chars[i]];
+    if(l && !l.lega) out.push(l);
+  }
+  return out;
+}
+
+function descPuntini(l){
+  const n = l.puntini.numero;
+  if(!n) return "nessun puntino";
+  return n + (n === 1 ? " puntino " : " puntini ") + l.puntini.posizione;
+}
+
+/* ---- tabella abilità (ABDI) e calcolo livello ---- */
+const ABILITA = [
+  { id: "riconoscimento", nome: "Riconoscimento" },
+  { id: "forme", nome: "Forme" },
+  { id: "parole", nome: "Parole" },
+  { id: "ascolto", nome: "Ascolto" },
+  { id: "scrittura", nome: "Scrittura" }
+];
+const AB_IDS = ABILITA.map(a => a.id);
+const AB_LABEL = Object.fromEntries(ABILITA.map(a => [a.id, a.nome]));
+const AB_MAX = 40;
+const AB_MIN = 5;
+const AB_DECAY = 0.95;
+
+const ABDI = {
+  dalNome:          { ab: "riconoscimento", w: 1 },
+  scegliNome:       { ab: "riconoscimento", w: 1 },
+  scegliSuono:      { ab: "riconoscimento", w: 1 },
+  ascoltaScegli:    { ab: "ascolto",        w: 1 },
+  abbinaForme:      { ab: "forme",          w: 1 },
+  formaPosizione:   { ab: "forme",          w: 1 },
+  formaManca:       { ab: "forme",          w: 1 },
+  trovaDiversa:     { ab: "riconoscimento", w: 1 },
+  contaPuntini:     { ab: "riconoscimento", w: 1 },
+  siLega:           { ab: "forme",          w: 1 },
+  parolaSpezzata:   { ab: "parole",         w: 1 },
+  riconosciInParola:{ ab: "parole",         w: 1 },
+  componiParola:    { ab: "scrittura",      w: 1 },
+  leggiParola:      { ab: "parole",         w: 1 },
+  significatoParola:{ ab: "parole",         w: 1 },
+  suoniSimili:      { ab: "riconoscimento", w: 1 },
+  intrusoFamiglia:  { ab: "riconoscimento", w: 1 },
+  trovaCoppia:      { ab: "riconoscimento", w: 1 },
+  veroFalso:        { ab: "riconoscimento", w: 1 },
+  traccia:          { ab: "scrittura",      w: 0.25 },
+  mistero:          { ab: "riconoscimento", w: 1 },
+  figura:           { ab: "parole",         w: 1 },
+  traslittParola:   { ab: "parole",         w: 1 },
+  ascoltaParola:    { ab: "ascolto",        w: 1 }
+};
+
+function emptyAb(){
+  return { riconoscimento: [], forme: [], parole: [], ascolto: [], scrittura: [] };
+}
+
+/* ---- stato e salvataggio (solo chiavi arabo-*) ---- */
+const KEY_STATO = "arabo-stato";
+const KEY_MAZZI = "arabo-mazzi";
+const KEY_TEMA = "arabo-tema";
+const KEY_ASPETTO = "arabo-aspetto";
+
+let st = { lettere: {}, gruppi: {}, days: {}, ab: emptyAb(), storiaLivello: [], tempo: 0 };
+let memo = { mazzi: {}, tipi: {}, giro: 0, giri: [] };
+let aspettoMemo = { recenti: [], last: { shape: null, bg: null, bar: null, box: null } };
+let activeAspetto = ASPETTO_DEFAULT;
+
+const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+
+function sanitizeStato(raw){
+  const out = { lettere: {}, gruppi: {}, days: {}, ab: emptyAb(), storiaLivello: [], tempo: 0 };
+  if(!isObj(raw)) return out;
+  if(isObj(raw.lettere)){
+    for(const [k, v] of Object.entries(raw.lettere)){
+      if(isObj(v)){
+        out.lettere[k] = {
+          box: typeof v.box === "number" && v.box >= 0 && v.box <= 4 ? Math.floor(v.box) : 0,
+          t: typeof v.t === "number" ? v.t : 0,
+          d: typeof v.d === "string" ? v.d : today(),
+          ok: typeof v.ok === "number" && v.ok >= 0 ? v.ok : 0,
+          tot: typeof v.tot === "number" && v.tot >= 0 ? v.tot : 0
+        };
+      }
+    }
+  }
+  if(isObj(raw.gruppi)){
+    for(const [k, v] of Object.entries(raw.gruppi)){
+      if(isObj(v)){
+        out.gruppi[k] = {
+          visto: !!v.visto,
+          apertoForzato: !!v.apertoForzato,
+          acquisito: !!v.acquisito,
+          tot: typeof v.tot === "number" && v.tot >= 0 ? v.tot : 0,
+          storia: Array.isArray(v.storia) ? v.storia.filter(x => x === 0 || x === 1).slice(-SOGLIA_RISP) : []
+        };
+      }
+    }
+  }
+  if(isObj(raw.days)){
+    for(const [k, v] of Object.entries(raw.days)){
+      if(typeof v === "number" && v >= 0) out.days[k] = v;
+    }
+  }
+  if(isObj(raw.ab)){
+    for(const id of AB_IDS){
+      if(Array.isArray(raw.ab[id])){
+        out.ab[id] = raw.ab[id]
+          .filter(x => Array.isArray(x) && (x[0] === 0 || x[0] === 1) && typeof x[1] === "number" && x[1] > 0 && x[1] <= 1)
+          .map(x => [x[0], x[1]])
+          .slice(-AB_MAX);
+      }
+    }
+  }
+  if(Array.isArray(raw.storiaLivello)){
+    out.storiaLivello = raw.storiaLivello
+      .filter(x => isObj(x) && typeof x.d === "string" && typeof x.v === "number" && x.v >= 0 && x.v <= 100)
+      .map(x => ({ d: x.d, v: Math.round(x.v) }))
+      .slice(-30);
+  }
+  if(typeof raw.tempo === "number" && raw.tempo >= 0 && isFinite(raw.tempo)){
+    out.tempo = Math.floor(raw.tempo);
+  }
+  return out;
+}
+
+function sanitizeMazzi(raw){
+  const out = { mazzi: {}, tipi: {}, giro: 0, giri: [] };
+  if(!isObj(raw)) return out;
+  if(isObj(raw.mazzi)){
+    for(const [k, v] of Object.entries(raw.mazzi)){
+      if(Array.isArray(v)) out.mazzi[k] = v.filter(x => typeof x === "number");
+    }
+  }
+  if(isObj(raw.tipi)){
+    for(const [k, v] of Object.entries(raw.tipi)){
+      if(typeof v === "number") out.tipi[k] = v;
+    }
+  }
+  if(typeof raw.giro === "number" && raw.giro >= 0) out.giro = raw.giro;
+  if(Array.isArray(raw.giri)) out.giri = raw.giri.filter(x => typeof x === "string").slice(-4);
+  return out;
+}
+
+function sanitizeAspetto(raw){
+  const out = { recenti: [], last: { shape: null, bg: null, bar: null, box: null } };
+  if(!isObj(raw)) return out;
+  if(Array.isArray(raw.recenti)){
+    out.recenti = raw.recenti.filter(id => typeof id === "string" && !!PALETTE_BY_ID[id]).slice(-4);
+  }
+  if(isObj(raw.last)){
+    if(FORME_ASPETTO.includes(raw.last.shape)) out.last.shape = raw.last.shape;
+    if(SFONDI_ASPETTO.includes(raw.last.bg)) out.last.bg = raw.last.bg;
+    if(BARRE_ASPETTO.includes(raw.last.bar)) out.last.bar = raw.last.bar;
+    if(BOX_ASPETTO.includes(raw.last.box)) out.last.box = raw.last.box;
+  }
+  return out;
+}
+
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY_STATO) || "null");
+    if(isObj(s)) st = sanitizeStato(s);
+  }catch(e){}
+  try{
+    const m = JSON.parse(localStorage.getItem(KEY_MAZZI) || "null");
+    if(isObj(m)) memo = sanitizeMazzi(m);
+  }catch(e){}
+  try{
+    const a = JSON.parse(localStorage.getItem(KEY_ASPETTO) || "null");
+    if(isObj(a)) aspettoMemo = sanitizeAspetto(a);
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(KEY_STATO, JSON.stringify(st)); }catch(e){}
+}
+function keep(){
+  try{ localStorage.setItem(KEY_MAZZI, JSON.stringify(memo)); }catch(e){}
+}
+function saveAspetto(){
+  try{ localStorage.setItem(KEY_ASPETTO, JSON.stringify(aspettoMemo)); }catch(e){}
+}
+
+function groupState(g){
+  if(!st.gruppi[g]) st.gruppi[g] = { visto: false, apertoForzato: false, acquisito: false, tot: 0, storia: [] };
+  return st.gruppi[g];
+}
+function groupLetters(g){
+  return DATI.lettere.filter(l => l.gruppo === g);
+}
+function groupStats(g){
+  const gs = groupState(g);
+  const hist = gs.storia || [];
+  const giuste = hist.reduce((a, b) => a + b, 0);
+  const pct = hist.length ? Math.round(giuste * 100 / hist.length) : 0;
+  return { tot: gs.tot || 0, camp: hist.length, giuste, pct, acquisito: !!gs.acquisito };
+}
+function isGroupUnlocked(g){
+  if(!GRUPPI_ATTIVI.has(g)) return false;
+  if(g === 1) return true;
+  const gs = groupState(g);
+  if(gs.apertoForzato) return true;
+  return !!groupState(g - 1).acquisito;
+}
+function seenLetters(){
+  return DATI.lettere.filter(l => isGroupUnlocked(l.gruppo) && groupState(l.gruppo).visto);
+}
+
+/* ---- tema chiaro/scuro e aspetto variabile ---- */
+let temaPref = "auto";
+let activeCanvasRedraw = null;
+function applyTheme(pref){
+  temaPref = pref;
+  if(pref === "light" || pref === "dark") document.documentElement.setAttribute("data-theme", pref);
+  else document.documentElement.removeAttribute("data-theme");
+  const isDark = isDarkNow();
+  $("btnTheme").textContent = isDark ? "☀️" : "🌙";
+  $("btnTheme").title = isDark ? "Passa al tema chiaro" : "Passa al tema scuro";
+  try{ localStorage.setItem(KEY_TEMA, pref); }catch(e){}
+  applyAspetto(activeAspetto);
+}
+function isDarkNow(){
+  if(temaPref === "dark") return true;
+  if(temaPref === "light") return false;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function pickExcluding(arr, prev){
+  const free = arr.filter(x => x !== prev);
+  return caso(free.length ? free : arr);
+}
+function pickNextAspetto(){
+  const recenti = aspettoMemo.recenti || [];
+  const freePal = PALETTE.filter(p => !recenti.includes(p.id));
+  const pal = caso(freePal.length ? freePal : PALETTE);
+  const last = aspettoMemo.last || {};
+  const asp = {
+    palette: pal.id,
+    shape: pickExcluding(FORME_ASPETTO, last.shape),
+    bg: pickExcluding(SFONDI_ASPETTO, last.bg),
+    bar: pickExcluding(BARRE_ASPETTO, last.bar),
+    box: pickExcluding(BOX_ASPETTO, last.box)
+  };
+  aspettoMemo.recenti = [...recenti, pal.id].slice(-4);
+  aspettoMemo.last = { shape: asp.shape, bg: asp.bg, bar: asp.bar, box: asp.box };
+  saveAspetto();
+  return asp;
+}
+function hexToRgba(hex, alpha){
+  const n = parseInt(hex.slice(1), 16);
+  return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
+}
+function applyAspetto(asp){
+  activeAspetto = asp || ASPETTO_DEFAULT;
+  const pal = PALETTE_BY_ID[activeAspetto.palette] || PALETTE[0];
+  const dark = isDarkNow();
+  const t = dark ? pal.d : pal.l;
+  const root = document.documentElement;
+  root.style.setProperty("--bg", t.bg);
+  root.style.setProperty("--card", t.card);
+  root.style.setProperty("--ink", t.ink);
+  root.style.setProperty("--soft", t.soft);
+  root.style.setProperty("--line", t.line);
+  root.style.setProperty("--accent", t.accent);
+  root.style.setProperty("--accent-ink", t.accentInk);
+  root.style.setProperty("--err", t.err);
+  root.style.setProperty("--okbg", t.okbg);
+  root.style.setProperty("--kobg", t.kobg);
+  root.style.setProperty("--hl", t.hl);
+  root.style.setProperty("--hlbg", t.hlbg);
+  root.style.setProperty("--pat", t.pat);
+  root.style.setProperty("--glow", hexToRgba(t.accent, dark ? 0.14 : 0.11));
+  const metaTc = $("metaThemeColor");
+  if(metaTc) metaTc.setAttribute("content", t.bg);
+  root.setAttribute("data-shape", activeAspetto.shape || "soft");
+  root.setAttribute("data-bg", activeAspetto.bg || "liscio");
+  root.setAttribute("data-bar", activeAspetto.bar || "tratti");
+  root.setAttribute("data-box", activeAspetto.box || "cornice");
+  if(typeof activeCanvasRedraw === "function") activeCanvasRedraw();
+}
+
+/* ---- voce ar-SA (speechSynthesis) ---- */
+const canSpeak = "speechSynthesis" in window;
+let voiceMissing = !canSpeak;
+function checkVoiceMissing(){
+  if(!canSpeak){ voiceMissing = true; return; }
+  const v = speechSynthesis.getVoices();
+  if(v.length) voiceMissing = !v.some(x => /^ar/i.test(x.lang));
+}
+if(canSpeak){
+  checkVoiceMissing();
+  if("onvoiceschanged" in speechSynthesis){
+    speechSynthesis.onvoiceschanged = () => { checkVoiceMissing(); };
+  }
+}
+function voiceOk(){
+  if(!canSpeak) return false;
+  const v = speechSynthesis.getVoices();
+  if(v.length){
+    const hasAr = v.some(x => /^ar/i.test(x.lang));
+    voiceMissing = !hasAr;
+    return hasAr;
+  }
+  return !voiceMissing;
+}
+function hasConfirmedArabicVoice(){
+  if(!canSpeak || voiceMissing) return false;
+  const v = speechSynthesis.getVoices();
+  return v.some(x => /^ar/i.test(x.lang));
+}
+function speak(text){
+  const all = canSpeak ? speechSynthesis.getVoices() : [];
+  const hasAr = all.some(v => /^ar/i.test(v.lang));
+  if(all.length && !hasAr){
+    voiceMissing = true;
+    $("sync").textContent = "In questo browser manca la voce araba (ar-SA): puoi continuare senza audio oppure provare con Chrome, Edge o Safari.";
+    return;
+  }
+  if(hasAr) voiceMissing = false;
+  if(!canSpeak){
+    voiceMissing = true;
+    $("sync").textContent = "Sintesi vocale non disponibile su questo dispositivo: puoi continuare senza audio.";
+    return;
+  }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ar-SA";
+    u.rate = 0.82;
+    const v = all.find(x => /^ar[-_]SA/i.test(x.lang)) || all.find(x => /^ar/i.test(x.lang));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakLetter(l){
+  speak(TTS_NOME[l.ar] || l.ar);
+}
+
+/* ---- ripetizione a intervalli ---- */
+function header(){
+  const t = dayNum(today());
+  const n = Object.keys(st.days).filter(d => t - dayNum(d) < 21 && st.days[d] >= 5).length;
+  $("days").textContent = n + (n === 1 ? " giorno" : " giorni") + " su 21";
+}
+function gradeLetter(l, good){
+  if(!l) return;
+  const r = Object.assign({ box: 0, t: 0, d: today(), ok: 0, tot: 0 }, st.lettere[l.ar]);
+  r.box = good ? Math.min(4, r.box + 1) : 0;
+  r.d = today();
+  r.t = Date.now();
+  r.tot += 1;
+  if(good) r.ok += 1;
+  st.lettere[l.ar] = r;
+
+  const gs = groupState(l.gruppo);
+  gs.tot = (gs.tot || 0) + 1;
+  gs.storia = [...(gs.storia || []), good ? 1 : 0].slice(-SOGLIA_RISP);
+  const wasAcq = gs.acquisito;
+  if(!gs.acquisito && gs.tot >= SOGLIA_RISP){
+    const giuste = gs.storia.reduce((a, b) => a + b, 0);
+    if(Math.round(giuste * 100 / gs.storia.length) >= SOGLIA_PCT){
+      gs.acquisito = true;
+    }
+  }
+  if(!wasAcq && gs.acquisito) newlyUnlockedGroup = l.gruppo + 1;
+}
+function scoreLetter(l){
+  const r = st.lettere[l.ar];
+  if(!r) return 1.2 + Math.random();
+  const due = dayNum(today()) - dayNum(r.d) >= GAP[r.box];
+  return (due ? 2.2 - r.box * 0.2 : 0) + Math.random() * (r.box === 0 ? 1.5 : 1);
+}
+
+/* mazzi senza ripetizione finché non passano tutti */
+function deck(name, arr){
+  let seen = memo.mazzi[name] || [];
+  let free = arr.map((_, i) => i).filter(i => !seen.includes(i));
+  if(!free.length){ seen = []; free = arr.map((_, i) => i); }
+  const i = free[rnd(free.length)];
+  memo.mazzi[name] = [...seen, i];
+  keep();
+  return arr[i];
+}
+
+/* ---- stato di sessione ---- */
+let currentPool = [];
+let currentFallbackPool = [];
+let used = new Set();
+let round = [];
+let plan = [];
+let idx = 0;
+let N = 8;
+let missed = [];
+let giro = null;
+let inizio = 0;
+let fulmini = 0;
+let newlyUnlockedGroup = null;
+let timerId = null;
+const LAMPO_MS = 8000;
+
+/* conto alla rovescia del giro lampo: dopo 8 secondi niente ⚡, ma si può rispondere lo stesso */
+function stopTimer(){
+  if(timerId){ clearInterval(timerId); timerId = null; }
+}
+function startTimer(s){
+  stopTimer();
+  const box = el("div", "timer");
+  box.setAttribute("aria-hidden", "true");
+  const txt = el("span", "", "");
+  const tk = el("div", "tk");
+  const fill = document.createElement("i");
+  tk.append(fill);
+  box.append(txt, tk);
+  s.append(box);
+  const aggiorna = () => {
+    const resto = LAMPO_MS - (Date.now() - inizio);
+    if(resto <= 0){
+      txt.textContent = "⏱ Tempo scaduto: rispondi con calma, niente ⚡";
+      fill.style.width = "0%";
+      box.classList.add("scaduto");
+      stopTimer();
+      return;
+    }
+    txt.textContent = "⏱ " + Math.ceil(resto / 1000) + " s";
+    fill.style.width = (resto * 100 / LAMPO_MS) + "%";
+  };
+  aggiorna();
+  timerId = setInterval(aggiorna, 100);
+}
+let helpUsedInTurn = false;
+let turnAnswered = false;
+function markHelpUsed(){ if(!turnAnswered) helpUsedInTurn = true; }
+const markTrUsed = markHelpUsed;
+
+function calcAbScore(abId){
+  const arr = (st.ab && st.ab[abId]) || [];
+  if(arr.length < AB_MIN) return null;
+  let num = 0, den = 0;
+  for(let i = 0; i < arr.length; i++){
+    const age = arr.length - 1 - i;
+    const effW = arr[i][1] * Math.pow(AB_DECAY, age);
+    num += arr[i][0] * effW;
+    den += effW;
+  }
+  return den > 0 ? Math.round((num / den) * 100) : 0;
+}
+
+function calcOverallLevel(){
+  const scores = AB_IDS.map(calcAbScore).filter(v => v !== null);
+  if(!scores.length) return null;
+  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+}
+
+function snapshotLevels(){
+  const ab = {};
+  AB_IDS.forEach(id => { ab[id] = calcAbScore(id); });
+  return { overall: calcOverallLevel(), ab };
+}
+
+function recordAbility(exType, good, helpUsed){
+  const spec = ABDI[exType];
+  if(!spec) return;
+  if(!st.ab) st.ab = emptyAb();
+  const arr = st.ab[spec.ab] || [];
+  const w = spec.w * (helpUsed ? 0.5 : 1);
+  st.ab[spec.ab] = [...arr, [good ? 1 : 0, w]].slice(-AB_MAX);
+}
+
+function findWeakestAbility(checkRunnable = true){
+  const scored = AB_IDS
+    .map(id => ({ id, score: calcAbScore(id) }))
+    .filter(x => x.score !== null);
+  if(scored.length < 2) return null;
+  const maxS = Math.max(...scored.map(x => x.score));
+  const pool = checkRunnable
+    ? scored.filter(x => Object.entries(ABDI).some(([ex, spec]) => spec.ab === x.id && canRunExercise(ex)))
+    : scored;
+  if(!pool.length) return null;
+  pool.sort((a, b) => a.score - b.score);
+  const weak = pool[0];
+  return (maxS - weak.score) >= 10 ? weak.id : null;
+}
+
+function applyRinforza(planList, allowedTypes){
+  const weakAb = findWeakestAbility(true);
+  if(!weakAb || !planList.length) return planList;
+  const cands = Object.entries(ABDI)
+    .filter(([ex, spec]) => spec.ab === weakAb && canRunExercise(ex) && (!allowedTypes || allowedTypes.includes(ex)))
+    .map(([ex]) => ex);
+  if(!cands.length) return planList;
+  cands.sort((a, b) => (memo.tipi[a] || 0) - (memo.tipi[b] || 0));
+  const chosenEx = cands[0];
+  const existingIdx = planList.findIndex(item => ABDI[item.t] && ABDI[item.t].ab === weakAb);
+  if(existingIdx >= 0){
+    planList[existingIdx].rinforza = weakAb;
+    return planList;
+  }
+  const slotIdx = planList.length > 2 ? Math.floor(planList.length / 2) : planList.length - 1;
+  planList[slotIdx] = { t: chosenEx, rinforza: weakAb };
+  return planList;
+}
+
+function fmtTempo(sec){
+  const s = Math.max(0, Math.floor(sec || 0));
+  if(s < 60) return s + " s";
+  const m = Math.floor(s / 60);
+  if(m < 60) return m + " min";
+  const h = Math.floor(m / 60);
+  const rm = m % 60;
+  return h + " h " + (rm ? rm + " min" : "");
+}
+
+let roundStartSnap = null;
+
+function makeTrWord(p, customNode){
+  const wrap = el("div", "ar-tr-wrap");
+  const wordEl = el("p", "ar-word");
+  wordEl.lang = "ar";
+  wordEl.dir = "rtl";
+  if(customNode) wordEl.append(customNode);
+  else wordEl.textContent = p.ar;
+
+  const pop = el("span", "tr-pop", p.tr);
+  pop.setAttribute("aria-live", "polite");
+
+  const toggleTr = () => {
+    const open = wrap.classList.toggle("show-tr");
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    toggleBtn.textContent = open ? "Nascondi traslitterazione" : "Mostra traslitterazione";
+    if(open) markTrUsed();
+  };
+  const toggleBtn = btn("Mostra traslitterazione", "link tr-btn", toggleTr);
+  toggleBtn.setAttribute("aria-expanded", "false");
+
+  wordEl.addEventListener("click", toggleTr);
+  wordEl.addEventListener("contextmenu", e => e.preventDefault());
+  wrap.addEventListener("pointerenter", e => {
+    if(e.pointerType === "mouse") markTrUsed();
+  });
+
+  wrap.append(wordEl, pop, toggleBtn);
+  return wrap;
+}
+let roundContext = { mode: "surprise", group: null };
+
+function pickLetter(filter){
+  let activeFilter = filter;
+  if(!activeFilter && giro && giro.tema && Math.random() < 0.85){
+    const themed = currentPool.filter(l => !used.has(l.ar) && giro.tema(l));
+    if(themed.length) activeFilter = giro.tema;
+  }
+  let pool = currentPool.filter(l => !used.has(l.ar) && (!activeFilter || activeFilter(l)));
+  if(!pool.length) pool = currentPool.filter(activeFilter || (() => true));
+  if(!pool.length) pool = currentFallbackPool.filter(activeFilter || (() => true));
+  if(!pool.length) pool = currentFallbackPool;
+  const l = pool.map(x => [scoreLetter(x), x]).sort((a, b) => b[0] - a[0])[0][1];
+  used.add(l.ar);
+  return l;
+}
+
+function isRelatedLetter(target, cand){
+  if(target.famiglia_scheletro && cand.famiglia_scheletro === target.famiglia_scheletro) return true;
+  const sim = SIMILI_MAP[target.ar];
+  return !!(sim && sim.has(cand.ar));
+}
+
+function distractors(target, count, filter){
+  const out = [];
+  const have = new Set([target.ar]);
+  const addFrom = list => {
+    for(const x of shuffle(list)){
+      if(out.length >= count) break;
+      if(!have.has(x.ar) && (!filter || filter(x))){
+        have.add(x.ar);
+        out.push(x);
+      }
+    }
+  };
+  /* priorità: stessa famiglia_scheletro o coppia in COPPIE_SIMILI, poi resto del pool */
+  addFrom(currentPool.filter(x => isRelatedLetter(target, x)));
+  addFrom(currentFallbackPool.filter(x => isRelatedLetter(target, x)));
+  addFrom(currentPool);
+  addFrom(currentFallbackPool);
+  return out;
+}
+
+function meaningsOverlap(a, b){
+  if(!a || !b) return false;
+  if(a.ar === b.ar || a.it === b.it) return true;
+  const norm = s => s.split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
+  const ta = norm(a.it), tb = norm(b.it);
+  if(ta.some(x => tb.includes(x))) return true;
+  return SINONIMI_PAROLE.some(grp => grp.includes(a.ar) && grp.includes(b.ar));
+}
+
+function uniqueMeaningWords(words){
+  const out = [];
+  for(const w of words){
+    if(!out.some(x => meaningsOverlap(x, w))) out.push(w);
+  }
+  return out;
+}
+
+function wordDistractors(target, words, count, extraFilter){
+  const out = [];
+  for(const w of shuffle(words)){
+    if(w.ar === target.ar || w.tr === target.tr) continue;
+    if(meaningsOverlap(target, w)) continue;
+    if(extraFilter && !extraFilter(w)) continue;
+    if(out.some(x => x.ar === w.ar || x.tr === w.tr || meaningsOverlap(x, w))) continue;
+    out.push(w);
+    if(out.length === count) break;
+  }
+  return out;
+}
+
+function bar(){
+  const b = $("bar");
+  b.hidden = false;
+  b.replaceChildren(...Array.from({ length: N }, (_, i) =>
+    el("i", round[i] === true ? "ok" : round[i] === false ? "ko" : i === idx ? "now" : "")
+  ));
+}
+
+function choices(list, right, onPick, opts = {}){
+  const cls = opts.ar ? ("opts-ar" + (opts.words ? " words" : "")) : "opts";
+  const box = el("div", cls);
+  shuffle(list).forEach(item => {
+    const val = typeof item === "string" ? item : item.val;
+    const label = typeof item === "string" ? item : item.label;
+    const tr = typeof item === "object" && item ? item.tr : null;
+    const b = btn("", opts.ar ? "ar" : "", () => {
+      const good = val === right;
+      box.querySelectorAll("button[data-val]").forEach(x => {
+        x.disabled = true;
+        if(x.dataset.val === right){
+          x.classList.add("ok");
+          x.append(el("span", "mark ok", " ✓"));
+        }
+      });
+      if(!good){
+        b.classList.add("ko", "scossa");
+        b.append(el("span", "mark ko", " ✗"));
+      }
+      onPick(good);
+    });
+    b.dataset.val = val;
+    if(opts.ar){
+      b.lang = "ar";
+      b.dir = "rtl";
+    }
+    b.textContent = label;
+    if(tr){
+      b.addEventListener("contextmenu", e => e.preventDefault());
+      const cell = el("div", "word-opt");
+      const trBtn = btn("", "tr-toggle", () => {
+        const open = cell.classList.toggle("show-tr");
+        trBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if(open) markTrUsed();
+      });
+      trBtn.setAttribute("aria-expanded", "false");
+      trBtn.setAttribute("aria-label", "Mostra traslitterazione");
+      trBtn.append(el("span", "tr-lbl", "Traslitterazione"), el("span", "tr-hint", tr));
+      trBtn.addEventListener("pointerenter", e => {
+        if(e.pointerType === "mouse") markTrUsed();
+      });
+      cell.append(b, trBtn);
+      box.append(cell);
+    } else {
+      box.append(b);
+    }
+  });
+  return box;
+}
+
+const LODI = ["Giusto.", "Bene così.", "Esatto.", "Centro."];
+const RITO = ["Non ancora.", "Ci sei quasi.", "Riproviamola al prossimo giro."];
+
+function done(good, gradedLetters, detail){
+  stopTimer();
+  turnAnswered = true;
+  round[idx] = good;
+  bar();
+  const curEx = plan[idx] && plan[idx].t;
+  if(curEx) recordAbility(curEx, good, helpUsedInTurn);
+  gradedLetters.forEach(x => gradeLetter(x.l, x.good));
+  gradedLetters.filter(x => x.l && !x.good).forEach(x => missed.push(x.l));
+  st.days[today()] = (st.days[today()] || 0) + 1;
+  save();
+  header();
+
+  const f = el("div", "fb" + (good ? "" : " ko"));
+  f.setAttribute("role", "status");
+  let headline = good ? "✓ " + caso(LODI) : "✗ " + caso(RITO);
+  if(good && giro && giro.cronometro && Date.now() - inizio < LAMPO_MS){
+    fulmini++;
+    headline = "⚡ " + headline;
+  }
+  f.append(el("p", "fb-title", headline));
+  if(detail.arNode){
+    const p = el("p", "ar-line");
+    p.lang = "ar"; p.dir = "rtl";
+    p.append(detail.arNode);
+    f.append(p);
+  } else if(detail.ar){
+    const p = el("p", "ar-line", detail.ar);
+    p.lang = "ar"; p.dir = "rtl";
+    f.append(p);
+  }
+  if(detail.title) f.append(el("p", "", detail.title));
+  if(detail.info) f.append(el("p", "kind", detail.info));
+
+  const row = el("div", "row");
+  if(detail.speakText && voiceOk()){
+    const a = btn("🔊", "ico", () => speak(detail.speakText));
+    a.title = "Ascolta";
+    a.setAttribute("aria-label", "Ascolta");
+    row.append(a);
+  }
+  const finishedByLives = giro && giro.vite && round.filter(x => x === false).length >= giro.vite;
+  const isLast = idx >= N - 1 || finishedByLives;
+  const nx = btn(isLast ? "Vedi il risultato" : "Avanti", "main", () => {
+    idx++;
+    next();
+  });
+  row.append(nx);
+  f.append(row);
+  $("stage").append(f);
+  nx.scrollIntoView({ block: "nearest" });
+}
+
+function letterFeedback(l, extra){
+  return {
+    ar: l.ar,
+    title: l.nome + " – " + l.suono,
+    info: extra || (descPuntini(l) + (l.lega ? " · si lega a sinistra" : " · non si lega a sinistra")),
+    speakText: TTS_NOME[l.ar] || l.ar
+  };
+}
+
+/* ---- esercizi (20 tipi) ---- */
+const EX = {
+  /* 1. Riconosci la lettera dal nome */
+  dalNome(s){
+    const l = pickLetter();
+    const alt = distractors(l, 3);
+    s.append(el("p", "kind", "Riconosci la lettera dal nome."));
+    s.append(el("p", "ask", l.nome));
+    if(voiceOk()) s.append(btn("▶ Ascolta il nome", "listen", () => speakLetter(l)));
+    s.append(choices([l, ...alt].map(x => ({ val: x.ar, label: x.ar })), l.ar,
+      g => done(g, [{ l, good: g }], letterFeedback(l)), { ar: true }));
+  },
+
+  /* 2. Scegli il nome */
+  scegliNome(s){
+    const l = pickLetter();
+    const alt = distractors(l, 3);
+    s.append(el("p", "kind", "Come si chiama questa lettera?"));
+    const box = el("div", "ar-box", l.ar);
+    box.lang = "ar"; box.dir = "rtl";
+    s.append(box);
+    s.append(choices([l, ...alt].map(x => ({ val: x.nome, label: x.nome })), l.nome,
+      g => done(g, [{ l, good: g }], letterFeedback(l))));
+  },
+
+  /* 3. Scegli il suono */
+  scegliSuono(s){
+    const l = pickLetter();
+    const alt = distractors(l, 3);
+    s.append(el("p", "kind", "Che suono ha questa lettera?"));
+    const box = el("div", "ar-box", l.ar);
+    box.lang = "ar"; box.dir = "rtl";
+    s.append(box);
+    s.append(choices([l, ...alt].map(x => ({ val: x.suono, label: x.suono })), l.suono,
+      g => done(g, [{ l, good: g }], letterFeedback(l))));
+  },
+
+  /* 4. Ascolta e scegli */
+  ascoltaScegli(s){
+    const l = pickLetter();
+    const alt = distractors(l, 3);
+    s.append(el("p", "kind", "Ascolta il nome e scegli la lettera."));
+    s.append(btn("▶ Ascolta", "listen", () => speakLetter(l)));
+    const rev = btn("Non sento: mostra il nome", "link", () => {
+      if(hasConfirmedArabicVoice()) markHelpUsed();
+      rev.replaceWith(el("p", "ask", l.nome));
+    });
+    s.append(choices([l, ...alt].map(x => ({ val: x.ar, label: x.ar })), l.ar, g => {
+      rev.remove();
+      done(g, [{ l, good: g }], letterFeedback(l));
+    }, { ar: true }), rev);
+  },
+
+  /* 5. Abbina forma isolata e forma posizionale */
+  abbinaForme(s){
+    const count = Math.min(4, currentFallbackPool.length);
+    const chosen = [];
+    const seen = new Set();
+    while(chosen.length < count){
+      const l = pickLetter(x => !seen.has(x.ar));
+      if(!l || seen.has(l.ar)) break;
+      seen.add(l.ar);
+      const pos = l.lega ? caso(["iniziale", "mediana", "finale"]) : "finale";
+      chosen.push({ l, pos, shape: forma(l, pos) });
+    }
+    s.append(el("p", "kind", "Tocca una forma posizionale a sinistra, poi la sua lettera isolata a destra."));
+    const g = el("div", "pairs");
+    const leftItems = shuffle(chosen);
+    const rightItems = shuffle(chosen);
+    let sel = null, left = chosen.length;
+    const bad = new Set();
+
+    for(let i = 0; i < chosen.length; i++){
+      const itemL = leftItems[i];
+      const itemR = rightItems[i];
+      const bL = btn("", "", () => {
+        if(sel) sel.b.classList.remove("sel");
+        sel = { b: bL, item: itemL };
+        bL.classList.add("sel");
+      });
+      const spShape = el("span", "ar", itemL.shape);
+      spShape.lang = "ar"; spShape.dir = "rtl"; spShape.style.fontSize = "34px";
+      bL.append(spShape, el("span", "pos-tag", POS_LABEL[itemL.pos]));
+
+      const bR = btn("", "ar", () => {
+        if(!sel) return;
+        if(sel.item.l.ar === itemR.l.ar){
+          [sel.b, bR].forEach(x => {
+            x.classList.remove("sel", "ko");
+            x.classList.add("ok");
+            x.disabled = true;
+          });
+          bR.append(el("span", "mark ok", " ✓"));
+          sel = null;
+          if(--left === 0){
+            done(bad.size === 0,
+              chosen.map(c => ({ l: c.l, good: !bad.has(c.l.ar) })),
+              {
+                title: chosen.map(c => c.l.ar + " (" + c.l.nome + ")").join(" · "),
+                info: bad.size === 0 ? "Tutte le coppie al primo colpo." : "Rivedi le forme che hai confuso."
+              });
+          }
+        } else {
+          bad.add(sel.item.l.ar);
+          bR.classList.add("ko");
+          setTimeout(() => bR.classList.remove("ko"), 550);
+        }
+      });
+      bR.lang = "ar"; bR.dir = "rtl";
+      bR.textContent = itemR.l.ar;
+      g.append(bL, bR);
+    }
+    s.append(g);
+  },
+
+  /* 6. Riconosci la forma posizionale (iniziale/mediana/finale) */
+  formaPosizione(s){
+    const l = pickLetter();
+    const pos = l.lega ? caso(["iniziale", "mediana", "finale"]) : "finale";
+    const alt = distractors(l, 3);
+    const reverse = Math.random() < 0.45 && l.lega;
+
+    if(!reverse){
+      s.append(el("p", "kind", "Quale lettera è questa in forma " + POS_LABEL[pos] + "?"));
+      const box = el("div", "ar-box", forma(l, pos));
+      box.lang = "ar"; box.dir = "rtl";
+      s.append(box);
+      s.append(choices([l, ...alt].map(x => ({ val: x.ar, label: x.ar })), l.ar,
+        g => done(g, [{ l, good: g }], letterFeedback(l, "Forma " + POS_LABEL[pos] + ": " + forma(l, pos))),
+        { ar: true }));
+    } else {
+      s.append(el("p", "kind", "Scegli la forma " + POS_LABEL[pos] + " di " + l.nome + "."));
+      const box = el("div", "ar-box", l.ar);
+      box.lang = "ar"; box.dir = "rtl";
+      s.append(box);
+      const opts = [l, ...alt].map(x => ({
+        val: x.ar,
+        label: forma(x, x.lega ? pos : "finale")
+      }));
+      s.append(choices(opts, l.ar,
+        g => done(g, [{ l, good: g }], letterFeedback(l, "Forma " + POS_LABEL[pos] + ": " + forma(l, pos))),
+        { ar: true }));
+    }
+  },
+
+  /* 7. "Quale forma manca" in una parola sbloccata */
+  formaManca(s){
+    const words = paroleSbloccate(currentFallbackPool).filter(p => splitClusters(p.ar).length >= 2 && posizioniForma(p).length);
+    const p = deck("P_FORMA", words);
+    const clusters = splitClusters(p.ar);
+    const bases = clusters.map(stripHarakat);
+    const k = caso(posizioniForma(p));
+    const l = LETTER_BY_CHAR[bases[k]];
+    const prevL = k > 0 ? LETTER_BY_CHAR[bases[k - 1]] : null;
+    const joinRight = !!(prevL && prevL.lega);
+    const joinLeft = k < clusters.length - 1 && l.lega;
+    const targetPos = joinRight && joinLeft ? "mediana"
+      : !joinRight && joinLeft ? "iniziale"
+      : joinRight && !joinLeft ? "finale"
+      : "isolata";
+
+    s.append(el("p", "kind", "Quale forma di " + l.nome + " (" + l.ar + ") manca in questa parola?"));
+
+    const wordEl = el("p", "ar-word");
+    wordEl.lang = "ar"; wordEl.dir = "rtl";
+    const beforeTxt = clusters.slice(0, k).join("") + (joinRight ? ZWJ : "");
+    const afterTxt = (joinLeft ? ZWJ : "") + clusters.slice(k + 1).join("");
+    if(beforeTxt) wordEl.append(document.createTextNode(beforeTxt));
+    wordEl.append(el("span", "gap-slot", "?"));
+    if(afterTxt) wordEl.append(document.createTextNode(afterTxt));
+    s.append(wordEl, el("p", "kind", p.tr + " – " + p.it));
+
+    const posList = l.lega ? ["isolata", "iniziale", "mediana", "finale"] : ["isolata", "finale"];
+    const opts = posList.map(pos => ({ val: pos, label: forma(l, pos) }));
+    const why = !l.lega
+      ? (joinRight ? "Si lega a destra ma non a sinistra: forma finale." : "Non si lega né prima né dopo: forma isolata.")
+      : (targetPos === "isolata" ? "La lettera precedente non si lega a sinistra: resta isolata." : "Qui serve la forma " + POS_LABEL[targetPos] + ".");
+
+    s.append(choices(opts, targetPos, g => done(g, [{ l, good: g }], {
+      arNode: buildHighlightedWord(p.ar, (_, i) => i === k),
+      title: l.nome + " in forma " + POS_LABEL[targetPos] + " · " + p.tr + " (" + p.it + ")",
+      info: why,
+      speakText: p.ar
+    }), { ar: true }));
+  },
+
+  /* 8. Trova la lettera diversa (puntini nella stessa famiglia di scheletro) */
+  trovaDiversa(s){
+    const famMap = {};
+    currentFallbackPool.forEach(l => {
+      if(l.famiglia_scheletro){
+        (famMap[l.famiglia_scheletro] = famMap[l.famiglia_scheletro] || []).push(l);
+      }
+    });
+    const validFams = Object.keys(famMap).filter(f => famMap[f].length >= 2);
+    const preferred = validFams.filter(f => famMap[f].some(l => currentPool.includes(l)));
+    const fam = caso(preferred.length ? preferred : validFams);
+    const members = shuffle(famMap[fam]);
+    const odd = members[0];
+    const base = members[1];
+
+    /* regola JSON: per ن e ي nella famiglia "a" e per ف/ق (famiglia "i") lo scheletro è uguale solo nelle forme iniziale e mediana */
+    let posPool;
+    if(!odd.lega || !base.lega) posPool = ["isolata", "finale"];
+    else if(fam === "i" || (fam === "a" && (odd.ar === "ن" || odd.ar === "ي" || base.ar === "ن" || base.ar === "ي"))) posPool = ["iniziale", "mediana"];
+    else posPool = ["isolata", "iniziale", "mediana"];
+    const pos = caso(posPool);
+
+    const baseShape = forma(base, pos);
+    const oddShape = forma(odd, pos);
+
+    s.append(el("p", "kind", "Trova la lettera diversa (guarda i puntini · forma " + POS_LABEL[pos] + ")."));
+    const cards = shuffle([
+      { id: "odd", label: oddShape },
+      { id: "b1", label: baseShape },
+      { id: "b2", label: baseShape },
+      { id: "b3", label: baseShape }
+    ]);
+    const box = el("div", "opts-ar");
+    let chiuso = false;
+    cards.forEach(c => {
+      const b = btn(c.label, "ar", () => {
+        if(chiuso) return;
+        chiuso = true;
+        const good = c.id === "odd";
+        box.querySelectorAll("button").forEach(x => {
+          x.disabled = true;
+          if(x.dataset.id === "odd"){
+            x.classList.add("ok");
+            x.append(el("span", "mark ok", " ✓"));
+          }
+        });
+        if(!good){
+          b.classList.add("ko", "scossa");
+          b.append(el("span", "mark ko", " ✗"));
+        }
+        done(good, [{ l: odd, good }], {
+          ar: odd.ar + " ≠ " + base.ar,
+          title: odd.nome + " (" + descPuntini(odd) + ") contro " + base.nome + " (" + descPuntini(base) + ")",
+          info: "Stesso scheletro, cambiano i puntini.",
+          speakText: TTS_NOME[odd.ar] || odd.ar
+        });
+      });
+      b.dataset.id = c.id;
+      b.lang = "ar"; b.dir = "rtl";
+      box.append(b);
+    });
+    s.append(box);
+  },
+
+  /* 9. Conta e posiziona i puntini */
+  contaPuntini(s){
+    const l = pickLetter();
+    const right = descPuntini(l);
+    const allOpts = [
+      "nessun puntino",
+      "1 puntino sotto",
+      "1 puntino sopra",
+      "2 puntini sopra",
+      "3 puntini sopra",
+      "2 puntini sotto"
+    ];
+    const wrong = shuffle(allOpts.filter(x => x !== right)).slice(0, 3);
+    const pos = l.lega && Math.random() < 0.45 ? caso(["iniziale", "mediana"]) : "isolata";
+    s.append(el("p", "kind", "Quanti puntini ha questa lettera e dove sono?"));
+    const box = el("div", "ar-box", forma(l, pos));
+    box.lang = "ar"; box.dir = "rtl";
+    s.append(box);
+    s.append(choices([right, ...wrong], right,
+      g => done(g, [{ l, good: g }], letterFeedback(l))));
+  },
+
+  /* 10. Lettere che non si legano a sinistra */
+  siLega(s){
+    const noJoin = currentFallbackPool.filter(l => !l.lega);
+    const join = currentFallbackPool.filter(l => l.lega);
+    const pickMode = noJoin.length >= 1 && join.length >= 3 && Math.random() < 0.6;
+
+    if(pickMode){
+      const target = caso(noJoin);
+      const others = shuffle(join).slice(0, 3);
+      s.append(el("p", "kind", "Quale di queste lettere NON si lega alla lettera che segue (a sinistra)?"));
+      s.append(choices([target, ...others].map(x => ({ val: x.ar, label: x.ar })), target.ar,
+        g => done(g, [{ l: target, good: g }], letterFeedback(target, "Fa parte delle sei lettere che spezzano la parola: ا د ذ ر ز و.")),
+        { ar: true }));
+    } else {
+      const l = Math.random() < 0.5 && noJoin.length ? caso(noJoin) : pickLetter();
+      const right = l.lega ? "Sì, si lega a sinistra" : "No, spezza la parola";
+      s.append(el("p", "kind", "Questa lettera si lega alla lettera che viene dopo (a sinistra)?"));
+      const box = el("div", "ar-box", l.ar);
+      box.lang = "ar"; box.dir = "rtl";
+      s.append(box);
+      s.append(choices(["Sì, si lega a sinistra", "No, spezza la parola"], right,
+        g => done(g, [{ l, good: g }], letterFeedback(l))));
+    }
+  },
+
+  /* 11. Le sei lettere che non si legano: quale parola è spezzata? */
+  parolaSpezzata(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const broken = words.filter(p => breakingLetters(p).length > 0);
+    const unbroken = words.filter(p => breakingLetters(p).length === 0);
+    const target = deck("P_SPEZ", broken);
+    const alts = shuffle(unbroken).slice(0, Math.min(3, unbroken.length));
+    const breakers = breakingLetters(target);
+    const breakerChars = new Set(breakers.map(l => l.ar));
+    const lastIdx = splitClusters(target.ar).length - 1;
+
+    s.append(el("p", "kind", "Quale parola è spezzata al suo interno da una lettera che non si lega a sinistra?"));
+    s.append(choices([target, ...alts].map(w => ({ val: w.ar, label: w.ar, tr: w.tr })), target.ar,
+      g => done(g, [...new Set(breakers)].map(l => ({ l, good: g })), {
+        arNode: buildHighlightedWord(target.ar, (base, i) => i < lastIdx && breakerChars.has(base)),
+        title: target.tr + " – " + target.it,
+        info: "Spezzata da: " + [...new Map(breakers.map(l => [l.ar, l])).values()].map(l => l.ar + " (" + l.nome + ")").join(", ") + ".",
+        speakText: target.ar
+      }), { ar: true, words: true }));
+  },
+
+  /* 12. Riconosci la lettera evidenziata dentro una parola sbloccata */
+  riconosciInParola(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const p = deck("P_RIC", words);
+    const clusters = splitClusters(p.ar);
+    const targetIdx = rnd(clusters.length);
+    const targetChar = stripHarakat(clusters[targetIdx]);
+    const l = LETTER_BY_CHAR[targetChar];
+    const alt = distractors(l, 3);
+
+    s.append(el("p", "kind", "Quale lettera è evidenziata in questa parola?"));
+    const wordEl = el("p", "ar-word");
+    wordEl.lang = "ar"; wordEl.dir = "rtl";
+    wordEl.append(buildHighlightedWord(p.ar, (_, i) => i === targetIdx));
+    s.append(wordEl, el("p", "kind", p.tr + " – " + p.it));
+    s.append(choices([l, ...alt].map(x => ({ val: x.ar, label: x.ar })), l.ar,
+      g => done(g, [{ l, good: g }], {
+        arNode: buildHighlightedWord(p.ar, (_, i) => i === targetIdx),
+        title: l.ar + " (" + l.nome + ") – " + l.suono,
+        info: "Parola: " + p.tr + " (" + p.it + ")",
+        speakText: p.ar
+      }), { ar: true }));
+  },
+
+  /* 13. Componi la parola con le tessere */
+  componiParola(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const p = deck("P_COMP", words);
+    const targetChars = [...stripHarakat(p.ar)];
+    const distract = shuffle(currentFallbackPool.filter(l => !targetChars.includes(l.ar)))
+      .slice(0, Math.min(3, Math.max(2, 6 - targetChars.length)))
+      .map(l => l.ar);
+    const tileChars = shuffle([...targetChars, ...distract]);
+
+    s.append(el("p", "kind", "Componi la parola toccando le lettere da destra a sinistra."));
+    s.append(el("p", "ask", p.it + " · " + p.tr));
+    if(voiceOk()) s.append(btn("▶ Ascolta la parola", "listen", () => speak(p.ar)));
+
+    const ans = el("div", "answer-box");
+    ans.lang = "ar"; ans.dir = "rtl";
+    ans.textContent = "···";
+    const poolBox = el("div", "tiles-ar");
+    const picked = [];
+    let chiuso = false;
+
+    const renderAns = () => {
+      ans.textContent = picked.length ? picked.map(x => x.ch).join("") : "···";
+    };
+
+    tileChars.forEach(ch => {
+      const b = btn(ch, "ar", () => {
+        if(chiuso || b.disabled) return;
+        b.disabled = true;
+        picked.push({ ch, b });
+        renderAns();
+        if(picked.length === targetChars.length){
+          chiuso = true;
+          poolBox.querySelectorAll("button").forEach(x => x.disabled = true);
+          undoBtn.disabled = true;
+          const built = picked.map(x => x.ch).join("");
+          const good = built === targetChars.join("");
+          ans.style.color = good ? "var(--accent)" : "var(--err)";
+          const involved = [...new Set(targetChars)]
+            .map(c => LETTER_BY_CHAR[c])
+            .filter(Boolean)
+            .map(l => ({ l, good }));
+          done(good, involved, {
+            ar: p.ar,
+            title: p.tr + " – " + p.it,
+            info: "Lettere (da destra a sinistra): " + targetChars.join(" · "),
+            speakText: p.ar
+          });
+        }
+      });
+      b.lang = "ar"; b.dir = "rtl";
+      poolBox.append(b);
+    });
+
+    const undoBtn = btn("← Cancella ultima lettera", "link", () => {
+      if(chiuso || !picked.length) return;
+      const last = picked.pop();
+      last.b.disabled = false;
+      renderAns();
+    });
+    s.append(ans, poolBox, undoBtn);
+  },
+
+  /* 14. Leggi la parola e scegli la traslitterazione */
+  leggiParola(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const p = deck("P_LEGGI", words);
+    const altTrs = wordDistractors(p, words, 3).map(w => w.tr);
+    s.append(el("p", "kind", "Leggi la parola e scegli la traslitterazione."));
+    const wordEl = el("p", "ar-word", p.ar);
+    wordEl.lang = "ar"; wordEl.dir = "rtl";
+    s.append(wordEl);
+    s.append(choices([p.tr, ...altTrs], p.tr, g => {
+      const involved = [...new Set([...stripHarakat(p.ar)])].map(c => LETTER_BY_CHAR[c]).filter(Boolean).map(l => ({ l, good: g }));
+      done(g, involved, {
+        ar: p.ar,
+        title: p.tr + " – " + p.it,
+        info: "Lettere: " + [...stripHarakat(p.ar)].join(" · "),
+        speakText: p.ar
+      });
+    }));
+  },
+
+  /* 15. Scegli il significato della parola */
+  significatoParola(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const p = deck("P_SIGN", words);
+    const altIts = wordDistractors(p, words, 3).map(w => w.it);
+    s.append(el("p", "kind", "Che cosa significa questa parola?"));
+    s.append(makeTrWord(p));
+    s.append(choices([p.it, ...altIts], p.it, g => {
+      const involved = [...new Set([...stripHarakat(p.ar)])].map(c => LETTER_BY_CHAR[c]).filter(Boolean).map(l => ({ l, good: g }));
+      done(g, involved, {
+        ar: p.ar,
+        title: p.tr + " – " + p.it,
+        info: "Lettere: " + [...stripHarakat(p.ar)].join(" · "),
+        speakText: p.ar
+      });
+    }));
+  },
+
+  /* 16. Suoni simili (settimana 2 del workbook: ت/ط, د/ض, س/ص, ذ/ظ, ح/ه, ك/ق) */
+  suoniSimili(s){
+    const avail = COPPIE_SIMILI.filter(([a, b]) =>
+      currentFallbackPool.some(l => l.ar === a) && currentFallbackPool.some(l => l.ar === b)
+    );
+    const [aChar, bChar] = deck("SIMILI", avail);
+    const flip = rnd(2);
+    const target = LETTER_BY_CHAR[flip ? aChar : bChar];
+    const twin = LETTER_BY_CHAR[flip ? bChar : aChar];
+    const extra = distractors(target, 2, x => x.ar !== twin.ar);
+    s.append(el("p", "kind", "Suoni simili: quale lettera ha questo suono?"));
+    s.append(el("p", "ask", target.suono));
+    s.append(choices([target, twin, ...extra].map(x => ({ val: x.ar, label: x.ar })), target.ar,
+      g => done(g, [{ l: target, good: g }], {
+        ar: target.ar + " ≠ " + twin.ar,
+        title: target.nome + " – " + target.suono,
+        info: "Confronta con " + twin.ar + " (" + twin.nome + "): " + twin.suono,
+        speakText: TTS_NOME[target.ar] || target.ar
+      }), { ar: true }));
+  },
+
+  /* 17. Trova l'intruso (sala giochi) */
+  intrusoFamiglia(s){
+    const cands = [];
+    /* a) famiglia di scheletro con almeno 3 lettere */
+    const fams = {};
+    currentFallbackPool.forEach(l => {
+      if(l.famiglia_scheletro) (fams[l.famiglia_scheletro] = fams[l.famiglia_scheletro] || []).push(l);
+    });
+    Object.entries(fams).forEach(([f, list]) => {
+      const outside = currentFallbackPool.filter(l => l.famiglia_scheletro !== f);
+      if(list.length >= 3 && outside.length >= 1){
+        const three = shuffle(list).slice(0, 3);
+        const odd = caso(outside);
+        const needJoined = f === "a" && three.some(l => l.ar === "ن" || l.ar === "ي");
+        const pos = needJoined ? "iniziale" : "isolata";
+        cands.push({
+          prompt: "Trova l'intruso: tre lettere hanno lo stesso scheletro" + (needJoined ? " (forma iniziale)" : "") + ", una no.",
+          three, odd, pos,
+          why: three.map(x => x.ar).join(" ") + " condividono lo stesso scheletro; " + odd.ar + " (" + odd.nome + ") no."
+        });
+      }
+    });
+    /* b) non si legano a sinistra */
+    const noJoin = currentFallbackPool.filter(l => !l.lega);
+    const join = currentFallbackPool.filter(l => l.lega);
+    if(noJoin.length >= 3 && join.length >= 1){
+      const three = shuffle(noJoin).slice(0, 3);
+      const odd = caso(join);
+      cands.push({
+        prompt: "Trova l'intruso: tre lettere non si legano a sinistra, una sì.",
+        three, odd, pos: "isolata",
+        why: three.map(x => x.ar).join(" ") + " spezzano la parola; " + odd.ar + " (" + odd.nome + ") si lega a sinistra."
+      });
+    }
+    /* c) enfatiche */
+    const enf = currentFallbackPool.filter(l => ENFATICHE.has(l.ar));
+    const nonEnf = currentFallbackPool.filter(l => !ENFATICHE.has(l.ar));
+    if(enf.length >= 3 && nonEnf.length >= 1){
+      const three = shuffle(enf).slice(0, 3);
+      const odd = caso(nonEnf);
+      cands.push({
+        prompt: "Trova l'intruso: tre sono consonanti enfatiche, una no.",
+        three, odd, pos: "isolata",
+        why: three.map(x => x.ar + " (" + x.nome + ")").join(" · ") + " sono enfatiche; " + odd.ar + " (" + odd.nome + ") no."
+      });
+    }
+    /* d) puntini vs senza puntini */
+    const dotted = currentFallbackPool.filter(l => l.puntini.numero > 0);
+    const dotless = currentFallbackPool.filter(l => l.puntini.numero === 0);
+    if(dotted.length >= 3 && dotless.length >= 1){
+      const three = shuffle(dotted).slice(0, 3);
+      const odd = caso(dotless);
+      cands.push({
+        prompt: "Trova l'intruso: tre lettere hanno puntini, una no.",
+        three, odd, pos: "isolata",
+        why: odd.ar + " (" + odd.nome + ") non ha puntini; le altre tre sì."
+      });
+    }
+
+    const q = caso(cands);
+    s.append(el("p", "kind", q.prompt));
+    const opts = [q.odd, ...q.three].map(l => ({
+      val: l.ar,
+      label: q.pos === "iniziale" ? forma(l, l.lega ? "iniziale" : "isolata") : l.ar
+    }));
+    s.append(choices(opts, q.odd.ar, g => done(g, [{ l: q.odd, good: g }], {
+      ar: q.odd.ar,
+      title: q.odd.nome + " – " + q.odd.suono,
+      info: q.why,
+      speakText: TTS_NOME[q.odd.ar] || q.odd.ar
+    }), { ar: true }));
+  },
+
+  /* 18. Trova la coppia (Memory: lettere/nomi, forme, oppure parole/significati) */
+  trovaCoppia(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const uniqWords = uniqueMeaningWords(shuffle(words));
+    const useWords = uniqWords.length >= 4 && Math.random() < 0.35;
+
+    if(useWords){
+      const pairCount = uniqWords.length >= 6 ? 6 : 4;
+      const ws = uniqWords.slice(0, pairCount);
+      s.append(el("p", "kind", "Memory: trova le " + pairCount + " coppie (parola araba e significato)."));
+      const g = el("div", "mem" + (pairCount === 6 ? " cols3" : ""));
+      let aperte = [], resta = pairCount, errori = 0;
+      const copri = () => {
+        aperte.forEach(c => { c.b.textContent = "❓"; c.b.className = ""; c.b.removeAttribute("lang"); c.b.removeAttribute("dir"); });
+        aperte = [];
+      };
+      const cards = ws.flatMap(w => [
+        { key: w.ar, text: w.ar, tr: w.tr, ar: true },
+        { key: w.ar, text: w.it, tr: null, ar: false }
+      ]);
+      shuffle(cards).forEach(c => {
+        c.b = btn("❓", "", () => {
+          if(aperte.length === 2) copri();
+          if(aperte.includes(c) || c.b.disabled) return;
+          c.b.replaceChildren();
+          if(c.ar){
+            const sp = el("span", "ar", c.text);
+            sp.lang = "ar"; sp.dir = "rtl";
+            c.b.append(sp, el("span", "mem-tr", c.tr));
+            c.b.className = "sel ar open";
+            c.b.lang = "ar"; c.b.dir = "rtl";
+          } else {
+            c.b.textContent = c.text;
+            c.b.className = "sel";
+          }
+          aperte.push(c);
+          if(aperte.length < 2) return;
+          const [a, b] = aperte;
+          if(a.key === b.key){
+            aperte.forEach(x => { x.b.className = "ok" + (x.ar ? " ar open" : ""); x.b.disabled = true; });
+            aperte = [];
+            if(--resta === 0){
+              done(errori <= pairCount + 2, [], {
+                title: "Tutte le " + pairCount + " coppie trovate (" + errori + (errori === 1 ? " errore" : " errori") + ").",
+                info: ws.map(w => w.ar + " " + w.tr + " (" + w.it + ")").join(" · ")
+              });
+            }
+          } else {
+            errori++;
+            const snap = aperte;
+            setTimeout(() => { if(aperte === snap) copri(); }, 950);
+          }
+        });
+        c.b.addEventListener("contextmenu", e => e.preventDefault());
+        g.append(c.b);
+      });
+      const trMemBtn = btn("Mostra traslitterazione", "link tr-btn", () => {
+        const open = g.classList.toggle("show-tr");
+        trMemBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        trMemBtn.textContent = open ? "Nascondi traslitterazione" : "Mostra traslitterazione";
+        if(open) markTrUsed();
+      });
+      trMemBtn.setAttribute("aria-expanded", "false");
+      s.append(g, trMemBtn);
+      return;
+    }
+
+    const pairCount = currentFallbackPool.length >= 6 ? 6 : Math.min(4, currentFallbackPool.length);
+    const ls = shuffle(currentFallbackPool).slice(0, pairCount);
+    const modeForms = Math.random() < 0.45;
+    s.append(el("p", "kind", modeForms
+      ? "Memory: abbina ogni lettera isolata alla sua forma posizionale."
+      : "Memory: trova le " + pairCount + " coppie (lettera e nome)."));
+    const g = el("div", "mem" + (pairCount === 6 ? " cols3" : ""));
+    let aperte = [], resta = pairCount, errori = 0;
+    const copri = () => {
+      aperte.forEach(c => { c.b.textContent = "❓"; c.b.className = ""; c.b.removeAttribute("lang"); c.b.removeAttribute("dir"); });
+      aperte = [];
+    };
+    const cards = ls.flatMap(l => {
+      if(modeForms){
+        const pos = l.lega ? caso(["iniziale", "mediana"]) : "finale";
+        return [
+          { l, text: l.ar, ar: true, tag: "isolata" },
+          { l, text: forma(l, pos), ar: true, tag: POS_LABEL[pos] }
+        ];
+      }
+      return [
+        { l, text: l.ar, ar: true },
+        { l, text: l.nome, ar: false }
+      ];
+    });
+    shuffle(cards).forEach(c => {
+      c.b = btn("❓", "", () => {
+        if(aperte.length === 2) copri();
+        if(aperte.includes(c) || c.b.disabled) return;
+        c.b.replaceChildren();
+        const sp = el("span", c.ar ? "ar" : "", c.text);
+        if(c.ar){ sp.lang = "ar"; sp.dir = "rtl"; }
+        c.b.append(sp);
+        if(c.tag) c.b.append(el("span", "pos-tag", c.tag));
+        c.b.className = "sel" + (c.ar ? " ar" : "");
+        if(c.ar){ c.b.lang = "ar"; c.b.dir = "rtl"; }
+        aperte.push(c);
+        if(aperte.length < 2) return;
+        const [a, b] = aperte;
+        if(a.l.ar === b.l.ar){
+          aperte.forEach(x => { x.b.className = "ok" + (x.ar ? " ar" : ""); x.b.disabled = true; });
+          aperte = [];
+          if(--resta === 0){
+            done(errori <= pairCount + 2, [], {
+              title: "Tutte le " + pairCount + " coppie trovate (" + errori + (errori === 1 ? " errore" : " errori") + ").",
+              info: ls.map(x => x.ar + " " + x.nome).join(" · ")
+            });
+          }
+        } else {
+          errori++;
+          const snap = aperte;
+          setTimeout(() => { if(aperte === snap) copri(); }, 950);
+        }
+      });
+      g.append(c.b);
+    });
+    s.append(g);
+  },
+
+  /* 19. Vero o falso rapido (5 carte di fila) */
+  veroFalso(s){
+    const tot = 5;
+    const righe = [];
+    let lastAr = null;
+    for(let i = 0; i < tot; i++){
+      const cand = currentFallbackPool.filter(x => x.ar !== lastAr);
+      const l = caso(cand.length ? cand : currentFallbackPool);
+      lastAr = l.ar;
+      const vero = Math.random() < 0.5;
+      const shown = vero ? l.nome : caso(currentFallbackPool.filter(x => x.ar !== l.ar)).nome;
+      righe.push({ l, vero, shown });
+    }
+    s.append(el("p", "kind", "Vero o falso? Cinque carte di fila."));
+    const carta = el("div");
+    const conto = el("p", "kind", "");
+    let k = 0, giuste = 0;
+    const voti = [];
+
+    const mostra = () => {
+      carta.replaceChildren();
+      const box = el("div", "ar-box", righe[k].l.ar);
+      box.lang = "ar"; box.dir = "rtl";
+      carta.append(box, el("p", "ask", righe[k].shown));
+      conto.textContent = (k + 1) + " di " + tot + " · " + giuste + " giuste";
+    };
+    const riga = el("div", "due");
+    const scegli = v => {
+      if(k >= tot) return;
+      const good = v === righe[k].vero;
+      if(good) giuste++;
+      voti.push({ l: righe[k].l, good });
+      carta.classList.remove("scossa");
+      if(!good){ void carta.offsetWidth; carta.classList.add("scossa"); }
+      if(++k < tot) mostra();
+      else {
+        riga.querySelectorAll("button").forEach(b => b.disabled = true);
+        done(giuste >= 4, voti, {
+          title: giuste + " su " + tot + " giuste.",
+          info: righe.map(r => r.l.ar + " " + r.l.nome).join(" · ")
+        });
+      }
+    };
+    riga.append(btn("✓ Vero", "", () => scegli(true)), btn("✗ Falso", "", () => scegli(false)));
+    s.append(carta, riga, conto);
+    mostra();
+  },
+
+  /* 20. Scrivi la lettera col dito o col mouse (anche forme posizionali) */
+  traccia(s){
+    const l = pickLetter();
+    const posList = l.lega ? ["isolata", "iniziale", "mediana", "finale"] : ["isolata", "finale"];
+    const pos = Math.random() < 0.55 ? caso(posList) : "isolata";
+    const glyph = forma(l, pos);
+    s.append(el("p", "kind", "Traccia la lettera in forma " + POS_LABEL[pos] + " col dito o col mouse (prima il corpo da destra a sinistra, poi eventuali puntini)."));
+    s.append(el("p", "ask", l.nome + " (" + POS_LABEL[pos] + ") – " + descPuntini(l)));
+    if(voiceOk()) s.append(btn("▶ Ascolta il nome", "listen", () => speakLetter(l)));
+
+    const tela = el("canvas", "tela");
+    tela.width = 560; tela.height = 560;
+    const ctx = tela.getContext("2d");
+    const TRACCIA_FONT = "500 250px 'Noto Naskh Arabic', serif";
+    let modello = true, usedModel = false, giu = false;
+    const tratti = [];
+
+    const disegna = () => {
+      ctx.clearRect(0, 0, 560, 560);
+      const col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+      ctx.font = TRACCIA_FONT;
+      const baseY = 360;
+      let topGuideY = 185;
+      try{
+        const m = ctx.measureText("ا");
+        if(m && m.actualBoundingBoxAscent > 40 && m.actualBoundingBoxAscent < 280){
+          topGuideY = Math.round(baseY - m.actualBoundingBoxAscent);
+        }
+      }catch(e){}
+      /* linea di base e guida superiore allineate alle metriche del glifo */
+      ctx.strokeStyle = col("--line");
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(24, baseY); ctx.lineTo(536, baseY); ctx.stroke();
+      ctx.setLineDash([10, 10]);
+      ctx.beginPath(); ctx.moveTo(24, topGuideY); ctx.lineTo(536, topGuideY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      if(modello){
+        ctx.fillStyle = col("--line");
+        ctx.font = TRACCIA_FONT;
+        ctx.direction = "rtl";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(glyph, 280, baseY);
+      }
+      ctx.strokeStyle = col("--ink");
+      ctx.lineWidth = 18;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      tratti.forEach(t => {
+        ctx.beginPath();
+        t.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+        if(t.length === 1) ctx.lineTo(t[0][0] + 0.1, t[0][1]);
+        ctx.stroke();
+      });
+    };
+
+    activeCanvasRedraw = () => {
+      if(tela.isConnected) disegna();
+      else activeCanvasRedraw = null;
+    };
+
+    const punto = e => {
+      const r = tela.getBoundingClientRect();
+      return [(e.clientX - r.left) * 560 / r.width, (e.clientY - r.top) * 560 / r.height];
+    };
+    tela.onpointerdown = e => {
+      giu = true;
+      if(modello) usedModel = true;
+      tela.setPointerCapture(e.pointerId);
+      tratti.push([punto(e)]);
+      disegna();
+    };
+    tela.onpointermove = e => { if(giu){ tratti[tratti.length - 1].push(punto(e)); disegna(); } };
+    tela.onpointerup = tela.onpointercancel = () => { giu = false; };
+
+    const barra = el("div", "due");
+    barra.append(
+      btn("Cancella", "sm", () => { tratti.length = 0; usedModel = false; disegna(); }),
+      btn("Modello sì/no", "sm", () => { modello = !modello; disegna(); })
+    );
+    const voto = el("div", "due");
+    const chiudi = good => {
+      if(voto.dataset.fatto) return;
+      voto.dataset.fatto = "1";
+      if(usedModel) markHelpUsed();
+      modello = true;
+      disegna();
+      voto.querySelectorAll("button").forEach(b => b.disabled = true);
+      done(good, [{ l, good }], letterFeedback(l, "Forma " + POS_LABEL[pos] + ": " + glyph + " · " + descPuntini(l)));
+    };
+    voto.append(btn("✓ Mi è venuta", "", () => chiudi(true)), btn("↺ Da rifare", "", () => chiudi(false)));
+    s.append(tela, barra, voto);
+    disegna();
+    if(document.fonts) document.fonts.load("500 250px 'Noto Naskh Arabic'", glyph).then(disegna).catch(() => {});
+  },
+
+  /* 21. Mistero: lettera o parola a indizi progressivi (punteggio pieno con 1 solo indizio) */
+  mistero(s){
+    const words = uniqueMeaningWords(paroleSbloccate(currentFallbackPool));
+    const useWord = words.length >= 4 && Math.random() < 0.5;
+    let k = 1;
+
+    const addClue = (box, idxNum, text) => {
+      const item = el("div", "clue-item");
+      item.append(el("span", "clue-num", "Indizio " + idxNum + " di 3"), document.createTextNode(text));
+      box.append(item);
+    };
+
+    if(useWord){
+      const p = deck("P_MIST", words);
+      const chars = [...stripHarakat(p.ar)];
+      const firstL = LETTER_BY_CHAR[chars[0]];
+      const lastL = LETTER_BY_CHAR[chars[chars.length - 1]];
+      const sharesClue1 = w => {
+        const wc = [...stripHarakat(w.ar)];
+        return wc.length === chars.length && wc[0] === chars[0];
+      };
+      const sameLen = wordDistractors(p, words, 3, w => {
+        const wc = [...stripHarakat(w.ar)];
+        return wc.length === chars.length && wc[0] !== chars[0];
+      });
+      let alt = sameLen.length >= 3
+        ? sameLen
+        : [...sameLen, ...wordDistractors(p, words, 3 - sameLen.length, w => !sameLen.some(x => x.ar === w.ar) && !sharesClue1(w))];
+      if(alt.length < 3){
+        alt = [...alt, ...wordDistractors(p, words, 3 - alt.length, w => !alt.some(x => x.ar === w.ar))];
+      }
+      const hasWordCollision = alt.some(sharesClue1);
+      const indizi = hasWordCollision
+        ? [
+            "Ha " + chars.length + " lettere, comincia con " + (firstL ? firstL.nome : chars[0]) + " e finisce con " + (lastL ? lastL.nome : chars[chars.length - 1]) + ".",
+            "Si legge «" + p.tr + "».",
+            "Significa: «" + p.it + "»."
+          ]
+        : [
+            "Ha " + chars.length + " lettere e comincia con " + (firstL ? firstL.nome : chars[0]) + ".",
+            "Finisce con " + (lastL ? lastL.nome : chars[chars.length - 1]) + " · si legge «" + p.tr + "».",
+            "Significa: «" + p.it + "»."
+          ];
+
+      s.append(el("p", "kind", "Parola misteriosa: meno indizi usi, più vale la risposta."));
+      const clueBox = el("div", "clues");
+      addClue(clueBox, 1, indizi[0]);
+      s.append(clueBox);
+
+      const moreBtn = btn("Un altro indizio (metà peso)", "link", () => {
+        if(k >= indizi.length) return;
+        markHelpUsed();
+        addClue(clueBox, k + 1, indizi[k]);
+        k++;
+        if(k >= indizi.length) moreBtn.remove();
+      });
+
+      s.append(choices([p, ...alt].map(w => ({ val: w.ar, label: w.ar })), p.ar, g => {
+        moreBtn.remove();
+        const involved = [...new Set(chars)].map(c => LETTER_BY_CHAR[c]).filter(Boolean).map(l => ({ l, good: g }));
+        done(g, involved, {
+          ar: p.ar,
+          title: p.tr + " – " + p.it,
+          info: k + (k === 1 ? " indizio (punteggio pieno)" : " indizi") + " · lettere: " + chars.join(" · "),
+          speakText: p.ar
+        });
+      }, { ar: true, words: true }), moreBtn);
+      return;
+    }
+
+    const l = pickLetter();
+    const clue1Key = x => descPuntini(x) + "|" + (x.lega ? "1" : "0");
+    const targetKey = clue1Key(l);
+    let alt = distractors(l, 3, x => clue1Key(x) !== targetKey);
+    if(alt.length < 3){
+      alt = [...alt, ...distractors(l, 3 - alt.length, x => !alt.some(y => y.ar === x.ar))];
+    }
+    const colliding = alt.filter(x => clue1Key(x) === targetKey);
+    let extraClue1 = "";
+    let clue2 = "Suono: " + l.suono + ".";
+    if(colliding.length){
+      if(colliding.every(x => x.gruppo !== l.gruppo)){
+        extraClue1 = " Fa parte del gruppo " + l.gruppo + " (" + NOMI_GRUPPI[l.gruppo] + ").";
+      } else {
+        extraClue1 = " Suono: " + l.suono + ".";
+        clue2 = "Fa parte del gruppo " + l.gruppo + " (" + NOMI_GRUPPI[l.gruppo] + ").";
+      }
+    }
+    const indizi = [
+      "Puntini: " + descPuntini(l) + "; " + (l.lega ? "si lega a sinistra." : "non si lega a sinistra.") + extraClue1,
+      clue2,
+      "Si chiama " + l.nome + "."
+    ];
+
+    s.append(el("p", "kind", "Lettera misteriosa: meno indizi usi, più vale la risposta."));
+    const clueBox = el("div", "clues");
+    addClue(clueBox, 1, indizi[0]);
+    s.append(clueBox);
+
+    const moreBtn = btn("Un altro indizio (metà peso)", "link", () => {
+      if(k >= indizi.length) return;
+      markHelpUsed();
+      addClue(clueBox, k + 1, indizi[k]);
+      k++;
+      if(k >= indizi.length) moreBtn.remove();
+    });
+
+    s.append(choices([l, ...alt].map(x => ({ val: x.ar, label: x.ar })), l.ar, g => {
+      moreBtn.remove();
+      done(g, [{ l, good: g }], letterFeedback(l, k + (k === 1 ? " indizio (punteggio pieno)" : " indizi") + " · " + descPuntini(l)));
+    }, { ar: true }), moreBtn);
+  },
+
+  /* 22. Figura: emoji univoca -> parola araba */
+  figura(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const avail = words.filter(p => !!FIGURA_EMOJI[p.ar]);
+    const p = deck("P_FIG", avail);
+    const alt = wordDistractors(p, words, 3);
+    const emo = FIGURA_EMOJI[p.ar];
+
+    s.append(el("p", "kind", "Quale parola araba corrisponde a questa immagine?"));
+    const box = el("div", "fig-box", emo);
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", "Immagine da associare alla parola araba");
+    s.append(box);
+    s.append(choices([p, ...alt].map(w => ({ val: w.ar, label: w.ar, tr: w.tr })), p.ar, g => {
+      const involved = [...new Set([...stripHarakat(p.ar)])].map(c => LETTER_BY_CHAR[c]).filter(Boolean).map(l => ({ l, good: g }));
+      done(g, involved, {
+        ar: p.ar,
+        title: emo + " " + p.tr + " – " + p.it,
+        info: "Lettere: " + [...stripHarakat(p.ar)].join(" · "),
+        speakText: p.ar
+      });
+    }, { ar: true, words: true }));
+  },
+
+  /* 23. Traslitterazione -> parola araba (inverso di leggiParola) */
+  traslittParola(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const p = deck("P_TRASL", words);
+    const alt = wordDistractors(p, words, 3);
+
+    s.append(el("p", "kind", "Quale parola araba si legge così?"));
+    s.append(el("p", "ask", p.tr));
+    s.append(choices([p, ...alt].map(w => ({ val: w.ar, label: w.ar })), p.ar, g => {
+      const involved = [...new Set([...stripHarakat(p.ar)])].map(c => LETTER_BY_CHAR[c]).filter(Boolean).map(l => ({ l, good: g }));
+      done(g, involved, {
+        ar: p.ar,
+        title: p.tr + " – " + p.it,
+        info: "Lettere: " + [...stripHarakat(p.ar)].join(" · "),
+        speakText: p.ar
+      });
+    }, { ar: true, words: true }));
+  },
+
+  /* 24. Ascolta la parola -> parola araba (con aiuto traslitterazione a metà peso) */
+  ascoltaParola(s){
+    const words = paroleSbloccate(currentFallbackPool);
+    const p = deck("P_ASC", words);
+    const alt = wordDistractors(p, words, 3);
+
+    s.append(el("p", "kind", "Ascolta la parola e scegli quella giusta."));
+    s.append(btn("▶ Ascolta la parola", "listen", () => speak(p.ar)));
+    const rev = btn("Non sento: mostra traslitterazione", "link", () => {
+      if(hasConfirmedArabicVoice()) markHelpUsed();
+      rev.replaceWith(el("p", "ask", p.tr));
+    });
+    s.append(choices([p, ...alt].map(w => ({ val: w.ar, label: w.ar })), p.ar, g => {
+      rev.remove();
+      const involved = [...new Set([...stripHarakat(p.ar)])].map(c => LETTER_BY_CHAR[c]).filter(Boolean).map(l => ({ l, good: g }));
+      done(g, involved, {
+        ar: p.ar,
+        title: p.tr + " – " + p.it,
+        info: "Lettere: " + [...stripHarakat(p.ar)].join(" · "),
+        speakText: p.ar
+      });
+    }, { ar: true, words: true }), rev);
+  }
+};
+
+/* ---- disponibilità esercizi in base al pool ---- */
+function canRunExercise(name){
+  if(name === "ascoltaScegli") return voiceOk();
+  if(name === "ascoltaParola"){
+    return voiceOk() && uniqueMeaningWords(paroleSbloccate(currentFallbackPool)).length >= 3;
+  }
+  if(name === "mistero"){
+    return currentFallbackPool.length >= 4;
+  }
+  if(name === "figura"){
+    const ws = paroleSbloccate(currentFallbackPool);
+    return ws.some(p => !!FIGURA_EMOJI[p.ar]) && uniqueMeaningWords(ws).length >= 3;
+  }
+  if(name === "traslittParola"){
+    return uniqueMeaningWords(paroleSbloccate(currentFallbackPool)).length >= 3;
+  }
+  if(name === "trovaDiversa"){
+    const counts = {};
+    currentFallbackPool.forEach(l => {
+      if(l.famiglia_scheletro) counts[l.famiglia_scheletro] = (counts[l.famiglia_scheletro] || 0) + 1;
+    });
+    return Object.values(counts).some(c => c >= 2);
+  }
+  if(name === "siLega"){
+    return currentFallbackPool.some(l => !l.lega) && currentFallbackPool.some(l => l.lega);
+  }
+  if(name === "componiParola" || name === "riconosciInParola"){
+    return paroleSbloccate(currentFallbackPool).length > 0;
+  }
+  if(name === "formaManca"){
+    return paroleSbloccate(currentFallbackPool).some(p => splitClusters(p.ar).length >= 2 && posizioniForma(p).length);
+  }
+  if(name === "parolaSpezzata"){
+    const ws = paroleSbloccate(currentFallbackPool);
+    return ws.some(p => breakingLetters(p).length > 0) && ws.filter(p => breakingLetters(p).length === 0).length >= 2;
+  }
+  if(name === "leggiParola"){
+    return uniqueMeaningWords(paroleSbloccate(currentFallbackPool)).length >= 3;
+  }
+  if(name === "significatoParola"){
+    return uniqueMeaningWords(paroleSbloccate(currentFallbackPool)).length >= 3;
+  }
+  if(name === "suoniSimili"){
+    return COPPIE_SIMILI.some(([a, b]) =>
+      currentFallbackPool.some(l => l.ar === a) && currentFallbackPool.some(l => l.ar === b)
+    );
+  }
+  if(name === "intrusoFamiglia"){
+    const fams = {};
+    currentFallbackPool.forEach(l => {
+      if(l.famiglia_scheletro) fams[l.famiglia_scheletro] = (fams[l.famiglia_scheletro] || 0) + 1;
+    });
+    const hasFam = Object.entries(fams).some(([f, c]) => c >= 3 && currentFallbackPool.some(l => l.famiglia_scheletro !== f));
+    const hasNoJoin = currentFallbackPool.filter(l => !l.lega).length >= 3 && currentFallbackPool.some(l => l.lega);
+    const hasEnf = currentFallbackPool.filter(l => ENFATICHE.has(l.ar)).length >= 3 && currentFallbackPool.some(l => !ENFATICHE.has(l.ar));
+    const hasDots = currentFallbackPool.filter(l => l.puntini.numero > 0).length >= 3 && currentFallbackPool.some(l => l.puntini.numero === 0);
+    return hasFam || hasNoJoin || hasEnf || hasDots;
+  }
+  return !!EX[name];
+}
+
+/* ---- tipi di giro (variabilità: mai uguale agli ultimi 4) ---- */
+const RAPIDI = ["dalNome", "scegliNome", "scegliSuono", "formaPosizione", "formaManca", "trovaDiversa", "contaPuntini", "siLega", "parolaSpezzata", "riconosciInParola", "leggiParola", "significatoParola", "figura", "traslittParola", "suoniSimili", "intrusoFamiglia"];
+
+const GIRI = {
+  misto: () => ({
+    nome: "Di tutto un po'",
+    ic: "🎲",
+    n: 8,
+    tipi: Object.keys(EX)
+  }),
+  fulmine: () => ({
+    nome: "Lampo: rispondi in 8 secondi",
+    ic: "⚡",
+    n: 8,
+    cronometro: true,
+    tipi: RAPIDI
+  }),
+  vite: () => ({
+    nome: "Tre vite: fin dove arrivi?",
+    ic: "❤️",
+    n: 12,
+    vite: 3,
+    tipi: Object.keys(EX).filter(t => t !== "trovaCoppia" && t !== "traccia")
+  }),
+  mani: () => ({
+    nome: "Con le mani",
+    ic: "✋",
+    n: 6,
+    tipi: ["traccia", "componiParola", "abbinaForme"]
+  }),
+  puntini: () => currentFallbackPool.filter(l => l.puntini.numero > 0).length >= 4 ? ({
+    nome: "Tema: lettere con puntini",
+    ic: "🔎",
+    n: 8,
+    tema: l => l.puntini.numero > 0,
+    tipi: ["trovaDiversa", "contaPuntini", "dalNome", "scegliNome", "formaPosizione", "intrusoFamiglia", "veroFalso"]
+  }) : null,
+  nonLegano: () => currentFallbackPool.filter(l => !l.lega).length >= 3 ? ({
+    nome: "Tema: le sei che non si legano",
+    ic: "✂️",
+    n: 8,
+    tema: l => !l.lega,
+    tipi: ["siLega", "parolaSpezzata", "formaManca", "formaPosizione", "dalNome", "scegliNome", "intrusoFamiglia"]
+  }) : null,
+  enfatiche: () => currentFallbackPool.filter(l => ENFATICHE.has(l.ar)).length >= 2 ? ({
+    nome: "Tema: enfatiche e suoni simili",
+    ic: "🎯",
+    n: 8,
+    tema: l => "صضطظتسدذحقهك".includes(l.ar),
+    tipi: ["suoniSimili", "scegliSuono", "dalNome", "scegliNome", "ascoltaScegli", "contaPuntini", "intrusoFamiglia"]
+  }) : null,
+  forme: () => ({
+    nome: "Tema: le quattro forme",
+    ic: "✍️",
+    n: 8,
+    tipi: ["abbinaForme", "formaPosizione", "formaManca", "traccia", "siLega", "riconosciInParola", "trovaDiversa"]
+  }),
+  parole: () => paroleSbloccate(currentFallbackPool).length >= 3 ? ({
+    nome: "Tema: lettura di parole",
+    ic: "📖",
+    n: 8,
+    tipi: ["leggiParola", "significatoParola", "traslittParola", "figura", "ascoltaParola", "componiParola", "formaManca", "riconosciInParola", "parolaSpezzata"]
+  }) : null,
+  orecchio: () => voiceOk() ? ({
+    nome: "Tema: orecchio e scrittura",
+    ic: "👂",
+    n: 7,
+    tipi: ["ascoltaScegli", "ascoltaParola", "dalNome", "componiParola", "traccia", "suoniSimili", "scegliSuono"]
+  }) : null,
+  giochi: () => ({
+    nome: "Sala giochi",
+    ic: "🕹️",
+    n: 6,
+    tipi: ["trovaCoppia", "mistero", "figura", "intrusoFamiglia", "abbinaForme", "veroFalso", "trovaDiversa", "componiParola", "parolaSpezzata"]
+  })
+};
+
+function buildExerciseList(candidateTypes, count){
+  const validi = [...new Set(candidateTypes)].filter(canRunExercise);
+  const ordina = () => shuffle(validi).sort((a, b) => (memo.tipi[a] || 0) - (memo.tipi[b] || 0));
+  let lista = ordina().slice(0, count);
+  while(lista.length < count){
+    const x = caso(validi);
+    if(x !== lista[lista.length - 1] || validi.length < 2) lista.push(x);
+  }
+  lista = shuffle(lista);
+  for(let i = 1; i < lista.length; i++){
+    if(lista[i] === lista[i - 1]){
+      const j = lista.findIndex((t, n) => t !== lista[i] && lista[n - 1] !== lista[i] && lista[n + 1] !== lista[i]);
+      if(j >= 0) [lista[i], lista[j]] = [lista[j], lista[i]];
+    }
+  }
+  memo.giro++;
+  lista.forEach(t => memo.tipi[t] = memo.giro);
+  keep();
+  return lista;
+}
+
+/* ---- avvio giro ---- */
+function startRound(opts){
+  $("btnMap").hidden = false;
+  $("sync").textContent = "";
+  roundContext = opts;
+  newlyUnlockedGroup = null;
+
+  let allowedTypes = null;
+  const seen = seenLetters();
+  if(opts.mode === "intro"){
+    currentPool = groupLetters(opts.group);
+    currentFallbackPool = seen.length ? seen : currentPool;
+    giro = {
+      nome: "Primo giro · gruppo " + opts.group,
+      ic: "🌱",
+      n: 6
+    };
+    const lista = buildExerciseList(["dalNome", "scegliNome", "scegliSuono", "contaPuntini", "formaPosizione", "trovaDiversa", "ascoltaScegli"], 6);
+    plan = lista.map(t => ({ t }));
+  } else if(opts.mode === "group"){
+    currentPool = groupLetters(opts.group);
+    currentFallbackPool = seen.length ? seen : currentPool;
+    giro = {
+      nome: "Gruppo " + opts.group + " · " + NOMI_GRUPPI[opts.group],
+      ic: "📘",
+      n: 8
+    };
+    allowedTypes = Object.keys(EX);
+    const lista = buildExerciseList(allowedTypes, 8);
+    plan = lista.map(t => ({ t }));
+  } else {
+    currentPool = seen;
+    currentFallbackPool = seen;
+    const recenti = memo.giri || [];
+    const liberi = shuffle(Object.keys(GIRI).filter(k => !recenti.includes(k)));
+    let chosenKey = null, g = null;
+    for(const k of liberi){
+      const cand = GIRI[k]();
+      if(cand && cand.tipi.some(canRunExercise)){ chosenKey = k; g = cand; break; }
+    }
+    if(!g){ chosenKey = "misto"; g = GIRI.misto(); }
+    memo.giri = [...recenti, chosenKey].slice(-4);
+    keep();
+    giro = g;
+    allowedTypes = g.tipi;
+    const lista = buildExerciseList(allowedTypes, g.n);
+    plan = lista.map(t => ({ t }));
+  }
+
+  if(opts.mode !== "intro") plan = applyRinforza(plan, allowedTypes);
+  N = plan.length;
+  round = [];
+  idx = 0;
+  missed = [];
+  used = new Set();
+  fulmini = 0;
+  roundStartSnap = snapshotLevels();
+  applyAspetto(pickNextAspetto());
+  next();
+}
+
+function next(){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  if(giro && giro.vite){
+    const persi = round.filter(x => x === false).length;
+    if(persi >= giro.vite && idx < N) N = idx;
+  }
+  const s = $("stage");
+  s.replaceChildren();
+  bar();
+  window.scrollTo(0, 0);
+
+  if(idx >= N){
+    showSummary(s);
+    return;
+  }
+  const vite = giro.vite ? "  " + "❤️".repeat(Math.max(0, giro.vite - round.filter(x => x === false).length)) : "";
+  const chipEl = el("p", "chip", giro.ic + " " + giro.nome + vite);
+  if(plan[idx] && plan[idx].rinforza){
+    chipEl.append(el("span", "rinf-tag", "· 🎯 Rinforzo: " + AB_LABEL[plan[idx].rinforza]));
+  }
+  s.append(chipEl);
+  helpUsedInTurn = false;
+  turnAnswered = false;
+  inizio = Date.now();
+  if(giro.cronometro) startTimer(s);
+  EX[plan[idx].t](s);
+}
+
+function formatDeltaSpan(before, after){
+  if(after === null) return el("span", "delta-eq", "—");
+  if(before === null) return el("span", "delta-up", after + " (nuovo)");
+  const diff = after - before;
+  if(diff > 0) return el("span", "delta-up", "▲ +" + diff);
+  if(diff < 0) return el("span", "delta-dn", "▼ " + diff);
+  return el("span", "delta-eq", "= 0");
+}
+
+function showSummary(s){
+  const okCount = round.filter(x => x === true).length;
+  const endSnap = snapshotLevels();
+  if(endSnap.overall !== null){
+    st.storiaLivello = [...(st.storiaLivello || []), { d: today(), v: endSnap.overall }].slice(-30);
+    save();
+  }
+
+  s.append(el("p", "chip", giro.ic + " " + giro.nome));
+  if(giro.cronometro) s.append(el("p", "ask", "⚡ " + fulmini + (fulmini === 1 ? " risposta lampo" : " risposte lampo")));
+  if(giro.vite) s.append(el("p", "ask", "Domande raggiunte: " + N + "."));
+  s.append(el("p", "ask", okCount + " su " + N + " giuste."));
+
+  if(endSnap.overall !== null){
+    const dBox = el("div", "delta-box");
+    const dMain = el("div", "delta-main");
+    const leftTxt = el("span", "", "Livello attuale: " + endSnap.overall + " / 100");
+    dMain.append(leftTxt, formatDeltaSpan(roundStartSnap ? roundStartSnap.overall : null, endSnap.overall));
+    dBox.append(dMain);
+
+    const pills = el("div", "delta-list");
+    AB_IDS.forEach(id => {
+      const bef = roundStartSnap ? roundStartSnap.ab[id] : null;
+      const aft = endSnap.ab[id];
+      if(aft !== null && (bef === null || aft !== bef)){
+        const pill = el("span", "delta-pill");
+        pill.append(document.createTextNode(AB_LABEL[id] + ": " + aft + " "), formatDeltaSpan(bef, aft));
+        pills.append(pill);
+      }
+    });
+    if(pills.childNodes.length) dBox.append(pills);
+    s.append(dBox);
+  }
+
+  if(newlyUnlockedGroup && GRUPPI_ATTIVI.has(newlyUnlockedGroup)){
+    const gNext = newlyUnlockedGroup;
+    const box = el("div", "fb");
+    box.append(
+      el("p", "fb-title", "✓ Gruppo " + (gNext - 1) + " acquisito"),
+      el("p", "", "Si apre il gruppo " + gNext + " – " + NOMI_GRUPPI[gNext] + "."),
+      btn("Inizia il gruppo " + gNext, "main sm", () => showIntro(gNext, 0))
+    );
+    s.append(box);
+  }
+
+  const uniqMissed = [...new Map(missed.map(l => [l.ar, l])).values()];
+  if(uniqMissed.length){
+    s.append(el("p", "kind", "Da rivedere (torneranno più spesso nei prossimi giri):"));
+    const u = el("ul", "rev");
+    uniqMissed.forEach(l => {
+      const li = el("li");
+      const a = el("span", "rev-ar", l.ar);
+      a.lang = "ar"; a.dir = "rtl";
+      const tx = el("div", "rev-txt");
+      tx.append(el("strong", "", l.nome), document.createTextNode(" – " + l.suono));
+      li.append(a, tx);
+      if(voiceOk()){
+        const sp = btn("🔊", "sm", () => speakLetter(l));
+        sp.setAttribute("aria-label", "Ascolta " + l.nome);
+        li.append(sp);
+      }
+      u.append(li);
+    });
+    s.append(u);
+  }
+
+  /* Cartolina «Parola del giorno» estratta senza ripetizioni dalle parole sbloccate */
+  const podPool = paroleSbloccate(seenLetters().length ? seenLetters() : currentFallbackPool);
+  if(podPool.length){
+    const pod = deck("PAROLA_GIORNO", podPool);
+    const podCard = el("div", "card pod-card");
+    const podHead = el("div", "pod-head");
+    podHead.append(el("span", "pod-title", "✨ Parola del giorno"));
+    if(voiceOk()){
+      const sp = btn("🔊", "", () => speak(pod.ar));
+      sp.setAttribute("aria-label", "Ascolta " + pod.tr);
+      sp.title = "Ascolta";
+      podHead.append(sp);
+    }
+    podCard.append(podHead);
+
+    const wEl = el("p", "pod-word", pod.ar);
+    wEl.lang = "ar"; wEl.dir = "rtl";
+    podCard.append(wEl);
+
+    const metaEl = el("p", "pod-meta");
+    metaEl.append(el("strong", "", pod.tr), document.createTextNode(" – " + pod.it));
+    podCard.append(metaEl);
+
+    const lettersRow = el("div", "pod-letters");
+    lettersRow.setAttribute("aria-label", "Lettere della parola da destra a sinistra");
+    [...stripHarakat(pod.ar)].forEach(ch => {
+      const l = LETTER_BY_CHAR[ch];
+      const chip = el("span", "pod-chip");
+      const gEl = el("span", "g", ch);
+      gEl.lang = "ar"; gEl.dir = "rtl";
+      chip.append(gEl, el("span", "n", l ? l.nome : ch));
+      lettersRow.append(chip);
+    });
+    podCard.append(lettersRow);
+    s.append(podCard);
+  }
+
+  const nextOpts = roundContext.mode === "intro"
+    ? { mode: "group", group: roundContext.group }
+    : roundContext;
+  s.append(btn("Un altro giro", "main", () => startRound(nextOpts)));
+  const actions = el("div", "due");
+  actions.append(
+    btn("📊 Livello", "", showLivello),
+    btn("Mappa dei gruppi", "", showMap)
+  );
+  s.append(actions);
+}
+
+/* ---- schermata Livello ---- */
+function buildSparklineSvg(points){
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 320 100");
+  svg.setAttribute("class", "spark-svg");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Andamento del livello negli ultimi " + points.length + " giri");
+
+  const padX = 12, padY = 10, w = 320 - padX * 2, h = 100 - padY * 2;
+  [0, 50, 100].forEach(val => {
+    const y = padY + h - (val / 100) * h;
+    const line = document.createElementNS(NS, "line");
+    line.setAttribute("x1", String(padX));
+    line.setAttribute("x2", String(320 - padX));
+    line.setAttribute("y1", y.toFixed(1));
+    line.setAttribute("y2", y.toFixed(1));
+    line.setAttribute("stroke", "var(--line)");
+    line.setAttribute("stroke-width", "1");
+    if(val === 50) line.setAttribute("stroke-dasharray", "4 4");
+    svg.append(line);
+  });
+
+  const coords = points.map((pt, i) => {
+    const x = padX + (points.length === 1 ? w / 2 : (i / (points.length - 1)) * w);
+    const y = padY + h - (Math.max(0, Math.min(100, pt.v)) / 100) * h;
+    return [x, y];
+  });
+
+  const poly = document.createElementNS(NS, "polyline");
+  poly.setAttribute("fill", "none");
+  poly.setAttribute("stroke", "var(--accent)");
+  poly.setAttribute("stroke-width", "2.5");
+  poly.setAttribute("stroke-linecap", "round");
+  poly.setAttribute("stroke-linejoin", "round");
+  poly.setAttribute("points", coords.map(c => c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" "));
+  svg.append(poly);
+
+  coords.forEach(([x, y], i) => {
+    const dot = document.createElementNS(NS, "circle");
+    dot.setAttribute("cx", x.toFixed(1));
+    dot.setAttribute("cy", y.toFixed(1));
+    dot.setAttribute("r", i === coords.length - 1 ? "4" : "2.5");
+    dot.setAttribute("fill", "var(--accent)");
+    svg.append(dot);
+  });
+  return svg;
+}
+
+function showLivello(){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  $("btnMap").hidden = false;
+  $("bar").hidden = true;
+  $("sync").textContent = "";
+  applyAspetto(ASPETTO_DEFAULT);
+
+  const s = $("stage");
+  s.replaceChildren();
+  window.scrollTo(0, 0);
+
+  s.append(el("p", "chip", "📊 Quadro del livello"));
+
+  const overall = calcOverallLevel();
+  const tNum = dayNum(today());
+  const activeDays21 = Object.keys(st.days).filter(d => tNum - dayNum(d) < 21 && st.days[d] >= 5).length;
+
+  const kpiCard = el("div", "card");
+  const kpiGrid = el("div", "liv-grid");
+  const addKpi = (val, lbl) => {
+    const k = el("div", "liv-kpi");
+    k.append(el("span", "val", val), el("span", "lbl", lbl));
+    kpiGrid.append(k);
+  };
+  addKpi(overall !== null ? overall + "/100" : "—", "Livello");
+  addKpi(activeDays21 + "/21", "Giorni attivi");
+  addKpi(fmtTempo(st.tempo), "Tempo attivo");
+  kpiCard.append(kpiGrid);
+  kpiCard.append(el("p", "kind", "Il tempo attivo si conta solo a scheda visibile e si mette in pausa dopo 60 secondi senza gesti."));
+  s.append(kpiCard);
+
+  /* Sparkline SVG inline */
+  const sparkCard = el("div", "card");
+  sparkCard.append(el("h2", "", "Andamento del livello"));
+  const pts = st.storiaLivello || [];
+  if(pts.length >= 2){
+    sparkCard.append(buildSparklineSvg(pts));
+    sparkCard.append(el("p", "ab-meta", "Ultimi " + pts.length + " giri registrati (scala 0–100)."));
+  } else {
+    sparkCard.append(el("p", "kind", "Completa almeno due giri con punteggio visibile per vedere l'andamento."));
+  }
+  s.append(sparkCard);
+
+  /* Grafico dei 21 giorni */
+  const dCard = el("div", "card");
+  dCard.append(el("h2", "", "Ultimi 21 giorni"));
+  const nowDate = new Date();
+  const counts = [];
+  for(let off = 20; off >= 0; off--){
+    const dt = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - off);
+    const key = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+    counts.push({ key, n: st.days[key] || 0 });
+  }
+  const maxDay = Math.max(5, ...counts.map(c => c.n));
+  const chart = el("div", "days21");
+  chart.setAttribute("role", "img");
+  chart.setAttribute("aria-label", "Risposte giornaliere negli ultimi 21 giorni: " + activeDays21 + " giorni con almeno 5 risposte");
+  counts.forEach(c => {
+    const col = el("div", "dcol");
+    const b = el("div", "dbar" + (c.n >= 5 ? " full" : c.n > 0 ? " part" : ""));
+    const pct = c.n > 0 ? Math.max(12, Math.round((c.n / maxDay) * 100)) : 6;
+    b.style.height = pct + "%";
+    b.title = c.key + ": " + c.n + (c.n === 1 ? " risposta" : " risposte");
+    col.append(b);
+    chart.append(col);
+  });
+  const axis = el("div", "days21-axis");
+  axis.append(el("span", "", "21 giorni fa"), el("span", "", "Oggi"));
+  dCard.append(chart, axis, el("p", "ab-meta", "Le colonne piene indicano i giorni con almeno 5 risposte."));
+  s.append(dCard);
+
+  /* Tabella delle 5 abilità */
+  const abCard = el("div", "card");
+  abCard.append(el("h2", "", "Le cinque abilità"));
+  const prevFallback = currentFallbackPool;
+  if(!currentFallbackPool.length) currentFallbackPool = seenLetters();
+  const weakAb = findWeakestAbility(true);
+  currentFallbackPool = prevFallback;
+  const abList = el("div", "ab-list");
+  ABILITA.forEach(a => {
+    const arr = (st.ab && st.ab[a.id]) || [];
+    const sc = calcAbScore(a.id);
+    const row = el("div", "ab-row");
+    const head = el("div", "ab-head");
+    const nameEl = el("span", "ab-name", a.nome);
+    if(weakAb === a.id){
+      nameEl.append(el("span", "rinf-tag", "🎯 Rinforzo"));
+    }
+    const scoreEl = el("span", "ab-score", sc !== null ? sc + " / 100" : "—");
+    head.append(nameEl, scoreEl);
+    row.append(head);
+
+    const track = el("div", "prog-track");
+    const fill = el("div", "prog-fill");
+    fill.style.width = (sc !== null ? sc : 0) + "%";
+    track.append(fill);
+    row.append(track);
+
+    const metaTxt = sc !== null
+      ? "Ultime " + arr.length + " risposte (finestra di " + AB_MAX + ", peso ridotto se usi un aiuto)."
+      : "Servono " + (AB_MIN - arr.length) + (AB_MIN - arr.length === 1 ? " altra risposta" : " altre risposte") + " per mostrare il punteggio (" + arr.length + "/" + AB_MIN + ").";
+    row.append(el("p", "ab-meta", metaTxt));
+    abList.append(row);
+  });
+  abCard.append(abList);
+  s.append(abCard);
+
+  s.append(btn("← Torna alla mappa", "main", showMap));
+}
+
+/* ---- schermate di presentazione per lettera ---- */
+function showIntro(groupNum, letterIdx){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  $("btnMap").hidden = false;
+  $("sync").textContent = "";
+  const letters = groupLetters(groupNum);
+  const l = letters[letterIdx];
+
+  const b = $("bar");
+  b.hidden = false;
+  b.replaceChildren(...letters.map((_, i) =>
+    el("i", i < letterIdx ? "ok" : i === letterIdx ? "now" : "")
+  ));
+
+  const s = $("stage");
+  s.replaceChildren();
+  window.scrollTo(0, 0);
+
+  s.append(el("p", "chip", "Gruppo " + groupNum + " · lettera " + (letterIdx + 1) + " di " + letters.length));
+
+  const card = el("div", "card");
+  const top = el("div", "intro-top");
+  const glyph = el("div", "intro-glyph", l.ar);
+  glyph.lang = "ar"; glyph.dir = "rtl";
+
+  const info = el("div", "intro-info");
+  info.append(el("p", "intro-name", l.nome));
+  info.append(el("p", "", l.suono));
+  const pill = el("span", "pill " + (l.lega ? "join" : "nojoin"),
+    l.lega ? "Si lega a sinistra" : "Non si lega a sinistra");
+  info.append(pill);
+  top.append(glyph, info);
+  card.append(top);
+
+  if(voiceOk()){
+    card.append(btn("▶ Ascolta il nome", "listen", () => speakLetter(l)));
+  }
+
+  /* le quattro forme (da destra a sinistra: isolata, iniziale, mediana, finale) */
+  card.append(el("p", "kind", "Le quattro forme (da destra a sinistra):"));
+  const fg = el("div", "forms-grid");
+  ["isolata", "iniziale", "mediana", "finale"].forEach(pos => {
+    const cell = el("div", "form-cell");
+    const g = el("span", "g", forma(l, pos));
+    g.lang = "ar"; g.dir = "rtl";
+    cell.append(g, el("span", "lbl", POS_LABEL[pos]));
+    fg.append(cell);
+  });
+  card.append(fg);
+
+  if(!l.lega){
+    card.append(el("p", "kind", "Questa lettera non si lega a sinistra: iniziale = isolata, mediana = finale."));
+  }
+
+  if(TRUCCHI[l.ar]){
+    const tip = el("div", "tip-box");
+    tip.append(el("strong", "", "Come ricordarla: "), document.createTextNode(TRUCCHI[l.ar]));
+    card.append(tip);
+  }
+
+  /* tre parole d'esempio dal JSON */
+  card.append(el("p", "kind", "Tre parole d'esempio (la lettera è evidenziata):"));
+  const ul = el("ul", "word-list");
+  l.parole.forEach(p => {
+    const li = el("li");
+    const wSpan = el("span", "word-ar");
+    wSpan.lang = "ar"; wSpan.dir = "rtl";
+    wSpan.append(buildHighlightedWord(p.ar, base => base === l.ar));
+    const meta = el("div", "word-meta");
+    meta.append(el("strong", "", p.tr), document.createTextNode(" – " + p.it));
+    li.append(wSpan, meta);
+    if(voiceOk()){
+      const sp = btn("🔊", "sm", () => speak(p.ar));
+      sp.setAttribute("aria-label", "Ascolta " + p.tr);
+      li.append(sp);
+    }
+    ul.append(li);
+  });
+  card.append(ul);
+  s.append(card);
+
+  const nav = el("div", "due");
+  if(letterIdx > 0){
+    nav.append(btn("← Precedente", "", () => showIntro(groupNum, letterIdx - 1)));
+  }
+  if(letterIdx < letters.length - 1){
+    nav.append(btn("Prossima lettera →", "main", () => showIntro(groupNum, letterIdx + 1)));
+  } else {
+    const gs = groupState(groupNum);
+    const label = gs.visto ? "Allenati sul gruppo " + groupNum : "Inizia il primo giro breve";
+    nav.append(btn(label, "main", () => {
+      const firstTime = !gs.visto;
+      gs.visto = true;
+      save();
+      startRound({ mode: firstTime ? "intro" : "group", group: groupNum });
+    }));
+  }
+  s.append(nav);
+}
+
+/* ---- mappa dei 7 gruppi ---- */
+function showMap(){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  $("btnMap").hidden = true;
+  $("bar").hidden = true;
+  applyAspetto(ASPETTO_DEFAULT);
+
+  const s = $("stage");
+  s.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const seen = seenLetters();
+  const how = el("details", "how");
+  how.open = !seen.length;
+  how.append(el("summary", "", "Come funziona"));
+  const hl = el("ul");
+  [
+    "Le 28 lettere sono in 7 gruppi. Per ogni gruppo guardi una scheda per lettera, poi fai un primo giro breve.",
+    "Un giro ha 8 esercizi. Dopo ogni risposta vedi subito la spiegazione. Le lettere sbagliate tornano più spesso.",
+    "Un gruppo è acquisito con almeno l'80% di risposte giuste su 20: allora si apre il successivo. Se vuoi, puoi aprirlo prima con «Apri comunque».",
+    "«Allenamento a sorpresa» propone ogni volta un giro diverso: lampo con cronometro, tre vite, con le mani, a tema, sala giochi.",
+    "Con 5 risposte in un giorno il giorno conta come allenamento. In alto vedi quanti ne hai fatti negli ultimi 21.",
+    "I progressi restano in questo browser. Per passarli a un altro dispositivo usa «Esporta progressi» e «Importa progressi», in fondo alla pagina.",
+    "L'audio usa la voce araba del dispositivo. Se manca, tutto funziona lo stesso, senza suono."
+  ].forEach(t => hl.append(el("li", "", t)));
+  how.append(hl);
+  s.append(how);
+  const hero = el("div", "hero");
+  if(!seen.length){
+    hero.append(
+      el("h2", "", "Comincia dalle prime quattro lettere"),
+      el("p", "", "Guarda una scheda breve per lettera, poi fai subito un primo giro di esercizi."),
+      btn("Inizia dal gruppo 1", "main", () => showIntro(1, 0))
+    );
+  } else {
+    const unlockedWords = paroleSbloccate(seen).length;
+    hero.append(
+      el("h2", "", "Allenamento libero"),
+      el("p", "", "Ogni giro cambia tema e giochi sulle " + seen.length + " lettere viste" + (unlockedWords ? " (" + unlockedWords + (unlockedWords === 1 ? " parola" : " parole") + " sbloccate)" : "") + "."),
+      btn("🎲 Allenamento a sorpresa", "main", () => startRound({ mode: "surprise", group: null }))
+    );
+  }
+  s.append(hero);
+
+  s.append(el("h2", "", "Mappa dei 7 gruppi"));
+  const list = el("div", "map-list");
+
+  for(let g = 1; g <= 7; g++){
+    const letters = groupLetters(g);
+    const unlocked = isGroupUnlocked(g);
+    const gs = groupState(g);
+    const stats = groupStats(g);
+
+    const card = el("div", "grp" + (!unlocked ? " locked" : ""));
+    const head = el("div", "grp-head");
+    head.append(el("span", "grp-title", "Gruppo " + g + " · " + NOMI_GRUPPI[g]));
+
+    let badgeTxt = "Bloccato", badgeCls = "badge";
+    if(stats.acquisito){
+      badgeTxt = "✓ Acquisito";
+      badgeCls = "badge ok";
+    } else if(unlocked){
+      badgeTxt = gs.visto ? "In corso" : "Pronto";
+      badgeCls = "badge now";
+    }
+    head.append(el("span", badgeCls, badgeTxt));
+    card.append(head);
+
+    const lRow = el("div", "grp-letters", letters.map(x => x.ar).join(" "));
+    lRow.lang = "ar"; lRow.dir = "rtl";
+    card.append(lRow);
+
+    if(unlocked){
+      const progTxt = stats.acquisito
+        ? "Soglia superata (" + stats.pct + "% sulle ultime " + stats.camp + " risposte)."
+        : "Obiettivo per acquisire: " + SOGLIA_PCT + "% su almeno " + SOGLIA_RISP + " risposte · finora " + stats.tot + (stats.tot === 1 ? " risposta" : " risposte") + (stats.camp ? " (" + stats.pct + "%)" : "") + ".";
+      card.append(el("p", "grp-prog", progTxt));
+
+      const pctBar = stats.acquisito ? 100 : Math.min(100, Math.round(Math.min(stats.tot, SOGLIA_RISP) / SOGLIA_RISP * 100));
+      const track = el("div", "prog-track");
+      const fill = el("div", "prog-fill");
+      fill.style.width = pctBar + "%";
+      track.append(fill);
+      card.append(track);
+
+      const act = el("div", "grp-actions");
+      if(!gs.visto){
+        act.append(btn("Guarda le lettere", "main sm", () => showIntro(g, 0)));
+      } else {
+        act.append(
+          btn("Allenati", "main sm", () => startRound({ mode: "group", group: g })),
+          btn("Rivedi lettere", "sm", () => showIntro(g, 0))
+        );
+      }
+      card.append(act);
+    } else {
+      card.append(el("p", "grp-prog", "Si apre quando il gruppo " + (g - 1) + " raggiunge " + SOGLIA_PCT + "% su " + SOGLIA_RISP + " risposte."));
+      const act = el("div", "grp-actions");
+      act.append(btn("Apri comunque", "sm", () => {
+        gs.apertoForzato = true;
+        save();
+        showIntro(g, 0);
+      }));
+      card.append(act);
+    }
+
+    list.append(card);
+  }
+  s.append(list);
+
+  const utils = el("div", "util-row");
+  utils.append(
+    btn("📊 Livello", "sm", showLivello),
+    btn("Esporta progressi", "sm", exportProgress),
+    btn("Importa progressi", "sm", () => $("importFile").click())
+  );
+  s.append(utils);
+}
+
+/* ---- esporta / importa progressi ---- */
+function exportProgress(){
+  const payload = {
+    app: "palestra-arabo",
+    versione: 2,
+    esportatoIl: today(),
+    stato: st,
+    mazzi: memo,
+    tema: temaPref,
+    aspetto: aspettoMemo
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "palestra-arabo-progressi-" + today() + ".json";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $("sync").textContent = "✓ Progressi esportati su file.";
+}
+
+$("importFile").addEventListener("change", async ev => {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = "";
+  if(!file) return;
+  try{
+    const data = JSON.parse(await file.text());
+    if(!isObj(data) || data.app !== "palestra-arabo" || !isObj(data.stato)){
+      $("sync").textContent = "✗ File non valido per Palestra di arabo.";
+      return;
+    }
+    st = sanitizeStato(data.stato);
+    if(isObj(data.mazzi)){
+      memo = sanitizeMazzi(data.mazzi);
+    }
+    if(isObj(data.aspetto)){
+      aspettoMemo = sanitizeAspetto(data.aspetto);
+      saveAspetto();
+    }
+    save();
+    keep();
+    if(data.tema === "light" || data.tema === "dark" || data.tema === "auto") applyTheme(data.tema);
+    header();
+    showMap();
+    $("sync").textContent = "✓ Progressi importati.";
+  }catch(e){
+    $("sync").textContent = "✗ Impossibile leggere il file selezionato.";
+  }
+});
+
+/* ---- tempo attivo (solo tab visibile, pausa dopo 60 s senza gesti) ---- */
+let lastGestureAt = Date.now();
+let tempoTickCount = 0;
+const onUserGesture = () => { lastGestureAt = Date.now(); };
+["pointerdown", "keydown", "touchstart", "wheel"].forEach(ev => {
+  document.addEventListener(ev, onUserGesture, { passive: true });
+});
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "hidden") save();
+  else lastGestureAt = Date.now();
+});
+setInterval(() => {
+  if(document.visibilityState === "visible" && (Date.now() - lastGestureAt) < 60000){
+    st.tempo = (st.tempo || 0) + 1;
+    if(++tempoTickCount >= 15){
+      tempoTickCount = 0;
+      save();
+    }
+  }
+}, 1000);
+
+/* ---- avvio ---- */
+$("btnMap").onclick = showMap;
+$("btnLivello").onclick = showLivello;
+$("btnTheme").onclick = () => {
+  applyTheme(isDarkNow() ? "light" : "dark");
+};
+if(window.matchMedia){
+  const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSchemeChange = () => { if(temaPref === "auto") applyTheme("auto"); };
+  if(mqDark.addEventListener) mqDark.addEventListener("change", onSchemeChange);
+  else if(mqDark.addListener) mqDark.addListener(onSchemeChange);
+}
+
+loadState();
+try{
+  const savedTheme = localStorage.getItem(KEY_TEMA);
+  applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "auto");
+}catch(e){
+  applyTheme("auto");
+}
+header();
+showMap();
+</script>
+</body>
+</html>

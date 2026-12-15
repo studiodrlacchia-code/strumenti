@@ -130,7 +130,76 @@ header{
 h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .brand-sub{font-size:12px;color:var(--soft);font-weight:500;letter-spacing:.01em;line-height:1.2;margin-top:2px}
 h2{font-size:18px;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
-.head-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.head-right{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.lvl-switch{
+  display:inline-flex;
+  background:var(--bg);
+  border:1.5px solid var(--line);
+  border-radius:var(--r-btn);
+  padding:2px;
+  gap:2px;
+}
+.lvl-switch button{
+  min-height:48px;
+  min-width:54px;
+  padding:0 10px;
+  border:0;
+  border-radius:calc(var(--r-btn) - 3px);
+  background:transparent;
+  color:var(--soft);
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1;
+}
+.lvl-switch button[aria-pressed="true"]{
+  background:var(--accent);
+  color:var(--accent-ink);
+}
+.a1-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:var(--r-card);
+  padding:10px 10px 10px 14px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+  font-size:14.5px;
+}
+.a1-banner p{margin:0;flex:1}
+.a1-banner button{min-width:48px;min-height:48px;padding:0;flex-shrink:0;font-size:18px;line-height:1}
+.lane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.lane-head h2{margin:0}
+.ar-skel{font:500 44px/1.7 var(--ar);text-align:center;margin:4px 0 6px;color:var(--soft)}
+.bivio-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;direction:rtl;margin-top:10px}
+.bivio-opts button{min-height:84px;font-size:44px;display:flex;align-items:center;justify-content:center;gap:8px}
+.choice-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.choice-2 button{min-height:76px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px}
+.math-expr{font:700 44px/1.4 var(--ar);text-align:center;direction:ltr;unicode-bidi:isolate;margin:8px 0 14px;letter-spacing:4px}
+.m2-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--soft);background:var(--bg)}
+.audio-pair{display:flex;justify-content:center;gap:8px;margin:0 auto 14px;flex-wrap:wrap}
+.audio-pair button{min-height:48px;min-width:120px;padding:8px 14px;font-size:15px;font-weight:600}
+.phrase-box{flex-wrap:wrap;gap:8px;direction:rtl;min-height:76px;padding:10px;font-size:32px;line-height:1.5}
+.phrase-box .placed-tile{min-height:48px;padding:6px 12px;font-family:var(--ar);font-size:28px;line-height:1.35;border-color:var(--accent);background:var(--okbg)}
+.phrase-tiles button{min-width:56px;min-height:52px;font-size:28px;padding:6px 12px;line-height:1.35}
+button.dlg-opt{font-family:var(--ar);font-size:26px;line-height:1.6;text-align:right;direction:rtl;padding:12px 14px;min-height:56px;white-space:normal;overflow-wrap:anywhere}
+.dlg-lines{list-style:none;padding:0;margin:8px 0 0}
+.dlg-lines li{padding:8px 0;border-bottom:1px solid var(--line)}
+.dlg-lines li:last-child{border-bottom:0}
+.dlg-lines .dlg-ar{font:500 28px/1.6 var(--ar);text-align:right;direction:rtl;margin:0 0 2px}
+.dlg-lines .dlg-meta{font-size:14px;color:var(--soft);margin:0}
+.lvl-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.lvl-tabs button{min-height:48px;font-weight:700}
+.lvl-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.theme-giri{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.theme-giri button{min-height:48px;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.25}
+.vow-toggle{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;min-height:48px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--bg);font-size:14px;cursor:pointer}
+.vow-toggle input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+.tashkil-off{cursor:pointer;text-decoration:underline dotted var(--accent);text-underline-offset:6px}
+.tashkil-hint{font-size:12.5px;color:var(--soft);text-align:center;margin:-10px 0 10px}
 .meta{
   color:var(--soft);
   font-size:12.5px;
@@ -306,6 +375,14 @@ button.sm{min-height:40px;padding:8px 12px;font-size:15px}
 
 .util-row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .util-row button{flex:1;min-width:140px}
+.reset-box{margin-top:26px;text-align:center}
+.reset-box summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 12px;font-size:13px;color:var(--soft);text-decoration:underline;opacity:.75}
+.reset-box summary::-webkit-details-marker{display:none}
+.reset-box[open]{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:12px 14px;text-align:left}
+.reset-box[open] summary{opacity:1;margin-bottom:4px;padding:4px 0;min-height:36px}
+.reset-box p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.reset-box button{min-height:48px}
+button.danger{border-color:var(--err);color:var(--err);background:var(--kobg);font-weight:600}
 .note{color:var(--soft);font-size:14px;text-align:center;margin:14px 0 6px}
 .credit{color:var(--soft);font-size:12px;text-align:center;margin-top:18px;line-height:1.4}
 
@@ -378,10 +455,14 @@ ul.rev .rev-txt{flex:1;font-size:15px}
       </span>
       <div class="brand-text">
         <h1>Palestra di arabo</h1>
-        <span class="brand-sub">Alfabeto e lettura</span>
+        <span class="brand-sub" id="brandSub">Alfabeto e lettura</span>
       </div>
     </div>
     <div class="head-right">
+      <div class="lvl-switch" role="group" aria-label="Livello">
+        <button type="button" id="btnLvlPreA1" aria-pressed="true">Pre-A1</button>
+        <button type="button" id="btnLvlA1" aria-pressed="false">A1</button>
+      </div>
       <span class="meta" id="days"></span>
       <button type="button" class="icon-btn" id="btnLivello" aria-label="Apri quadro Livello" title="Livello">📊</button>
       <button type="button" class="icon-btn" id="btnTheme" aria-label="Cambia tema chiaro o scuro">🌓</button>
@@ -390,7 +471,7 @@ ul.rev .rev-txt{flex:1;font-size:15px}
   <div class="bar" id="bar" aria-hidden="true" hidden></div>
   <div id="stage"></div>
   <p class="note" id="sync" role="status" aria-live="polite"></p>
-  <p class="credit">Gilberto Lacchia, 2026 v.1.3 · Ordine e nomi delle lettere secondo il workbook di New Beginnings (beginnings.org.uk) e le schede di OpenArabic.org.</p>
+  <p class="credit">Gilberto Lacchia, 2026 v.1.7 · Ordine e nomi delle lettere: New Beginnings (beginnings.org.uk) e OpenArabic.org. Frasi A1 selezionate da Tatoeba (tatoeba.org, CC BY 2.0; vocalizzazione e traslitterazione aggiunte).</p>
 </main>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 <script>
@@ -822,6 +903,416 @@ const DATI = {
  ]
 };
 
+/* ---- dati Modulo 1 (vocali brevi, segni diacritici e caratteri speciali) ---- */
+const DATI_M1 = {
+  "meta": {
+    "modulo": "Modulo 1 – Completamento della scrittura e tashkīl",
+    "versione": "1.0",
+    "livello_ingresso": "Pre-A1",
+    "livello_uscita": "A1 iniziale",
+    "varieta_arabo": "MSA (Fuṣḥā)",
+    "traslitterazione": "scientifica (coerente con materiale arabo/dati-riferimento.json)",
+    "licenza": "CC BY 4.0 (contenuto didattico originale elaborato per Palestra di arabo)",
+    "note": "Prerequisito per il Modulo 2. Riattiva le 10 parole escluse in v.1.3 e introduce vocali brevi, segni diacritici e caratteri speciali."
+  },
+  "segni_diacritici": [
+    {
+      "id": "fatha",
+      "segno": "َ",
+      "unicode": "U+064E",
+      "nome": "fatḥa",
+      "ar_nome": "فَتْحَة",
+      "suono": "vocale breve «a», come in «casa» ma rapida",
+      "posizione": "sopra la consonante",
+      "regola_breve": "Si legge subito dopo la consonante su cui poggia. Seguita da ا (alif) senza segni diventa «ā» lunga.",
+      "esempi": [
+        { "ar": "قَلَم", "tr": "qalam", "it": "penna" },
+        { "ar": "وَلَد", "tr": "walad", "it": "ragazzo" },
+        { "ar": "جَبَل", "tr": "jabal", "it": "montagna" }
+      ]
+    },
+    {
+      "id": "kasra",
+      "segno": "ِ",
+      "unicode": "U+0650",
+      "nome": "kasra",
+      "ar_nome": "كَسْرَة",
+      "suono": "vocale breve «i», come in «filo» ma rapida",
+      "posizione": "sotto la consonante",
+      "regola_breve": "Si legge subito dopo la consonante. Seguita da ي (yāʾ) senza segni diventa «ī» lunga.",
+      "esempi": [
+        { "ar": "بِنْت", "tr": "bint", "it": "ragazza" },
+        { "ar": "كِتَاب", "tr": "kitāb", "it": "libro" },
+        { "ar": "مِلْح", "tr": "milḥ", "it": "sale" }
+      ]
+    },
+    {
+      "id": "damma",
+      "segno": "ُ",
+      "unicode": "U+064F",
+      "nome": "ḍamma",
+      "ar_nome": "ضَمَّة",
+      "suono": "vocale breve «u», come in «luna» ma rapida",
+      "posizione": "sopra la consonante",
+      "regola_breve": "Si legge subito dopo la consonante. Seguita da و (wāw) senza segni diventa «ū» lunga.",
+      "esempi": [
+        { "ar": "خُبْز", "tr": "khubz", "it": "pane" },
+        { "ar": "كُتُب", "tr": "kutub", "it": "libri" },
+        { "ar": "غُرْفَة", "tr": "ghurfa", "it": "stanza" }
+      ]
+    },
+    {
+      "id": "sukun",
+      "segno": "ْ",
+      "unicode": "U+0652",
+      "nome": "sukūn",
+      "ar_nome": "سُكُون",
+      "suono": "assenza di vocale: chiude la sillaba sulla consonante",
+      "posizione": "sopra la consonante",
+      "regola_breve": "Indica che la consonante non ha vocale dopo di sé. Non compare mai sulla prima lettera di una parola.",
+      "esempi": [
+        { "ar": "شَمْس", "tr": "shams", "it": "sole" },
+        { "ar": "بَيْت", "tr": "bayt", "it": "casa" },
+        { "ar": "مَكْتَب", "tr": "maktab", "it": "scrivania, ufficio" }
+      ]
+    },
+    {
+      "id": "shadda",
+      "segno": "ّ",
+      "unicode": "U+0651",
+      "nome": "shadda",
+      "ar_nome": "شَدَّة",
+      "suono": "raddoppia la consonante, come le doppie italiane («mamma», «tutto»)",
+      "posizione": "sopra la consonante, insieme alla sua vocale",
+      "regola_breve": "La fatḥa e la ḍamma stanno sopra la shadda; la kasra può stare sotto la shadda oppure sotto la lettera.",
+      "esempi": [
+        { "ar": "سُكَّر", "tr": "sukkar", "it": "zucchero" },
+        { "ar": "قِطّ", "tr": "qiṭṭ", "it": "gatto" },
+        { "ar": "مُعَلِّم", "tr": "muʿallim", "it": "insegnante" }
+      ]
+    },
+    {
+      "id": "tanwin_fath",
+      "segno": "ً",
+      "unicode": "U+064B",
+      "nome": "tanwīn fatḥ",
+      "ar_nome": "تَنْوِين فَتْح",
+      "suono": "suono finale «-an»",
+      "posizione": "sopra l'ultima consonante (di norma seguito da una alif muta «ـًا»)",
+      "regola_breve": "Segna l'indeterminato all'accusativo e compare in molti avverbi e formule d'uso quotidiano. Su ة e su ء dopo alif non si aggiunge alif.",
+      "esempi": [
+        { "ar": "شُكْرًا", "tr": "shukran", "it": "grazie" },
+        { "ar": "أَهْلًا", "tr": "ahlan", "it": "benvenuto / ciao" },
+        { "ar": "عَفْوًا", "tr": "ʿafwan", "it": "prego / scusa" }
+      ]
+    },
+    {
+      "id": "tanwin_kasr",
+      "segno": "ٍ",
+      "unicode": "U+064D",
+      "nome": "tanwīn kasr",
+      "ar_nome": "تَنْوِين كَسْر",
+      "suono": "suono finale «-in»",
+      "posizione": "sotto l'ultima consonante",
+      "regola_breve": "Segna un nome indeterminato dopo preposizione o in caso genitivo; nella lettura lenta si pronuncia «-in», in pausa spesso cade.",
+      "esempi": [
+        { "ar": "بَيْتٍ", "tr": "baytin", "it": "(di/in) una casa" },
+        { "ar": "كِتَابٍ", "tr": "kitābin", "it": "(di/in) un libro" },
+        { "ar": "يَوْمٍ", "tr": "yawmin", "it": "(di/in) un giorno" }
+      ]
+    },
+    {
+      "id": "tanwin_damm",
+      "segno": "ٌ",
+      "unicode": "U+064C",
+      "nome": "tanwīn ḍamm",
+      "ar_nome": "تَنْوِين ضَمّ",
+      "suono": "suono finale «-un»",
+      "posizione": "sopra l'ultima consonante",
+      "regola_breve": "Segna un nome indeterminato al nominativo (es. soggetto o predicato). Nella lettura parlata in pausa si omette spesso.",
+      "esempi": [
+        { "ar": "كِتَابٌ", "tr": "kitābun", "it": "un libro" },
+        { "ar": "بَيْتٌ", "tr": "baytun", "it": "una casa" },
+        { "ar": "صَدِيقٌ", "tr": "ṣadīqun", "it": "un amico" }
+      ]
+    }
+  ],
+  "caratteri_speciali": [
+    {
+      "id": "hamza_alif_sopra",
+      "ar": "أ",
+      "unicode": "U+0623",
+      "nome": "alif con hamza sopra",
+      "suono": "stacco glottidale «ʾ» seguito da «a» o «u» (o da sukūn in mezzo alla parola)",
+      "lega": false,
+      "regola_breve": "A inizio parola porta la vocale fatḥa (أَ «a») o ḍamma (أُ «u»). Non lega mai a sinistra.",
+      "esempi": [
+        { "ar": "أَنَا", "tr": "anā", "it": "io" },
+        { "ar": "أُمّ", "tr": "umm", "it": "madre" },
+        { "ar": "رَأْس", "tr": "raʾs", "it": "testa" }
+      ]
+    },
+    {
+      "id": "hamza_alif_sotto",
+      "ar": "إ",
+      "unicode": "U+0625",
+      "nome": "alif con hamza sotto",
+      "suono": "stacco glottidale «ʾ» con vocale «i»",
+      "lega": false,
+      "regola_breve": "Compare a inizio parola quando la vocale iniziale è kasra (إِ «i»). Non lega a sinistra.",
+      "esempi": [
+        { "ar": "إِلَى", "tr": "ilā", "it": "verso, a" },
+        { "ar": "إِسْلَام", "tr": "islām", "it": "islam" },
+        { "ar": "إِيمَان", "tr": "īmān", "it": "fede" }
+      ]
+    },
+    {
+      "id": "hamza_waw",
+      "ar": "ؤ",
+      "unicode": "U+0624",
+      "nome": "wāw con hamza",
+      "suono": "stacco glottidale «ʾ» in mezzo o a fine parola vicino a una «u»",
+      "lega": false,
+      "regola_breve": "La wāw fa solo da sostegno grafico: si legge la hamza, non la wāw.",
+      "esempi": [
+        { "ar": "سُؤَال", "tr": "suʾāl", "it": "domanda" },
+        { "ar": "فُؤَاد", "tr": "fuʾād", "it": "cuore" },
+        { "ar": "لُؤْلُؤ", "tr": "luʾluʾ", "it": "perla" }
+      ]
+    },
+    {
+      "id": "hamza_ya",
+      "ar": "ئ",
+      "unicode": "U+0626",
+      "nome": "yāʾ con hamza (senza puntini)",
+      "suono": "stacco glottidale «ʾ» in mezzo o a fine parola vicino a una «i»",
+      "lega": true,
+      "regola_breve": "Il sostegno è una yāʾ senza i due puntini sotto. Lega a destra e a sinistra.",
+      "esempi": [
+        { "ar": "عَائِلَة", "tr": "ʿāʾila", "it": "famiglia" },
+        { "ar": "مِئَة", "tr": "miʾa", "it": "cento" },
+        { "ar": "بِئْر", "tr": "biʾr", "it": "pozzo" }
+      ]
+    },
+    {
+      "id": "hamza_riga",
+      "ar": "ء",
+      "unicode": "U+0621",
+      "nome": "hamza sulla riga",
+      "suono": "stacco glottidale «ʾ» senza sostegno",
+      "lega": false,
+      "regola_breve": "Compare spesso a fine parola dopo una vocale lunga o una consonante con sukūn. Non lega né a destra né a sinistra.",
+      "esempi": [
+        { "ar": "مَاء", "tr": "māʾ", "it": "acqua" },
+        { "ar": "مَسَاء", "tr": "masāʾ", "it": "sera" },
+        { "ar": "ضَوْء", "tr": "ḍawʾ", "it": "luce" }
+      ]
+    },
+    {
+      "id": "alif_madda",
+      "ar": "آ",
+      "unicode": "U+0622",
+      "nome": "alif madda",
+      "suono": "«ʾā» lunga (fusione di hamza + fatḥa + alif)",
+      "lega": false,
+      "regola_breve": "Sostituisce la sequenza grafica أَا. Si legge come una «a» lunga preceduta da stacco glottidale.",
+      "esempi": [
+        { "ar": "الْآنَ", "tr": "al-ʾāna", "it": "adesso, ora" },
+        { "ar": "آخَر", "tr": "ākhar", "it": "altro" },
+        { "ar": "قُرْآن", "tr": "qurʾān", "it": "Corano" }
+      ]
+    },
+    {
+      "id": "ta_marbuta",
+      "ar": "ة",
+      "unicode": "U+0629",
+      "nome": "tāʾ marbūṭa",
+      "suono": "«-a» in pausa; «-at» quando la parola si lega alla seguente",
+      "lega": false,
+      "regola_breve": "Compare solo a fine parola (isolata ة o finale ـة). Ha la forma di ه finale con i due puntini di ت sopra. Indica nella maggior parte dei casi il genere femminile.",
+      "confronto": "Non confondere con ه finale (senza puntini), che si pronuncia sempre «h» aspirata (es. وَجْه wajh).",
+      "esempi": [
+        { "ar": "غُرْفَة", "tr": "ghurfa", "it": "stanza" },
+        { "ar": "مَدْرَسَة", "tr": "madrasa", "it": "scuola" },
+        { "ar": "سَاعَة", "tr": "sāʿa", "it": "ora, orologio" }
+      ]
+    },
+    {
+      "id": "alif_maqsura",
+      "ar": "ى",
+      "unicode": "U+0649",
+      "nome": "alif maqṣūra",
+      "suono": "vocale lunga «ā» a fine parola",
+      "lega": false,
+      "regola_breve": "Compare solo a fine parola (isolata ى o finale ـى). Ha la forma della yāʾ finale ma senza i due puntini sotto.",
+      "confronto": "Non confondere con ي finale (con due puntini sotto), che si pronuncia «ī» o «y» (es. فِي fī).",
+      "esempi": [
+        { "ar": "عَلَى", "tr": "ʿalā", "it": "su, sopra" },
+        { "ar": "إِلَى", "tr": "ilā", "it": "verso, a" },
+        { "ar": "مَقْهَى", "tr": "maqhā", "it": "caffè, bar" }
+      ]
+    },
+    {
+      "id": "lam_alif",
+      "ar": "لا",
+      "unicode": "U+0644+U+0627",
+      "nome": "legatura lām-alif",
+      "suono": "«lā» (ل + ا legate in forma fissa)",
+      "lega": false,
+      "regola_breve": "Ogni volta che ل è seguita da ا (anche con hamza: لأ، لإ، لآ), le due lettere si fondono nel segno لا (ـلا dopo lettera legante).",
+      "esempi": [
+        { "ar": "لَا", "tr": "lā", "it": "no" },
+        { "ar": "سَلَام", "tr": "salām", "it": "pace" },
+        { "ar": "كَلَام", "tr": "kalām", "it": "discorso, parole" }
+      ]
+    }
+  ],
+  "parole_riattivate": [
+    { "ar": "أَنَا", "ar_senza_vocali": "أنا", "tr": "anā", "it": "io", "motivo_riattivazione": "hamza_alif_sopra", "segni": ["أ", "fatha"] },
+    { "ar": "أَخ", "ar_senza_vocali": "أخ", "tr": "akh", "it": "fratello", "motivo_riattivazione": "hamza_alif_sopra", "segni": ["أ", "fatha"] },
+    { "ar": "رَأْس", "ar_senza_vocali": "رأس", "tr": "raʾs", "it": "testa", "motivo_riattivazione": "hamza_alif_sopra", "segni": ["أ", "fatha", "sukun"] },
+    { "ar": "ضَوْء", "ar_senza_vocali": "ضوء", "tr": "ḍawʾ", "it": "luce", "motivo_riattivazione": "hamza_riga", "segni": ["ء", "fatha", "sukun"] },
+    { "ar": "أَخْضَر", "ar_senza_vocali": "أخضر", "tr": "akhḍar", "it": "verde", "motivo_riattivazione": "hamza_alif_sopra", "segni": ["أ", "fatha", "sukun"] },
+    { "ar": "أَرْض", "ar_senza_vocali": "أرض", "tr": "arḍ", "it": "terra", "motivo_riattivazione": "hamza_alif_sopra", "segni": ["أ", "fatha", "sukun"] },
+    { "ar": "نَخْلَة", "ar_senza_vocali": "نخلة", "tr": "nakhla", "it": "palma", "motivo_riattivazione": "ta_marbuta", "segni": ["ة", "fatha", "sukun"] },
+    { "ar": "بَطَّة", "ar_senza_vocali": "بطة", "tr": "baṭṭa", "it": "anatra", "motivo_riattivazione": "ta_marbuta", "segni": ["ة", "fatha", "shadda"] },
+    { "ar": "غُرْفَة", "ar_senza_vocali": "غرفة", "tr": "ghurfa", "it": "stanza", "motivo_riattivazione": "ta_marbuta", "segni": ["ة", "damma", "sukun", "fatha"] },
+    { "ar": "بَقَرَة", "ar_senza_vocali": "بقرة", "tr": "baqara", "it": "mucca", "motivo_riattivazione": "ta_marbuta", "segni": ["ة", "fatha"] }
+  ],
+  "parole_nuove": [
+    { "ar": "مَاء", "ar_senza_vocali": "ماء", "tr": "māʾ", "it": "acqua", "focus": "hamza_riga", "categoria": "natura" },
+    { "ar": "سَمَاء", "ar_senza_vocali": "سماء", "tr": "samāʾ", "it": "cielo", "focus": "hamza_riga", "categoria": "natura" },
+    { "ar": "مَسَاء", "ar_senza_vocali": "مساء", "tr": "masāʾ", "it": "sera", "focus": "hamza_riga", "categoria": "tempo" },
+    { "ar": "شِتَاء", "ar_senza_vocali": "شتاء", "tr": "shitāʾ", "it": "inverno", "focus": "hamza_riga", "categoria": "tempo" },
+    { "ar": "أَب", "ar_senza_vocali": "أب", "tr": "ab", "it": "padre", "focus": "hamza_alif_sopra", "categoria": "famiglia" },
+    { "ar": "أُمّ", "ar_senza_vocali": "أم", "tr": "umm", "it": "madre", "focus": "hamza_alif_sopra+shadda", "categoria": "famiglia" },
+    { "ar": "أُخْت", "ar_senza_vocali": "أخت", "tr": "ukht", "it": "sorella", "focus": "hamza_alif_sopra+sukun", "categoria": "famiglia" },
+    { "ar": "أُسْرَة", "ar_senza_vocali": "أسرة", "tr": "usra", "it": "famiglia", "focus": "hamza_alif_sopra+ta_marbuta", "categoria": "famiglia" },
+    { "ar": "إِلَى", "ar_senza_vocali": "إلى", "tr": "ilā", "it": "verso, a", "focus": "hamza_alif_sotto+alif_maqsura", "categoria": "preposizione" },
+    { "ar": "إِنْسَان", "ar_senza_vocali": "إنسان", "tr": "insān", "it": "essere umano, persona", "focus": "hamza_alif_sotto", "categoria": "persone" },
+    { "ar": "إِجَازَة", "ar_senza_vocali": "إجازة", "tr": "ijāza", "it": "vacanza, permesso", "focus": "hamza_alif_sotto+ta_marbuta", "categoria": "tempo" },
+    { "ar": "سُؤَال", "ar_senza_vocali": "سؤال", "tr": "suʾāl", "it": "domanda", "focus": "hamza_waw", "categoria": "studio" },
+    { "ar": "رُؤْيَة", "ar_senza_vocali": "رؤية", "tr": "ruʾya", "it": "visione", "focus": "hamza_waw+ta_marbuta", "categoria": "astratto" },
+    { "ar": "عَائِلَة", "ar_senza_vocali": "عائلة", "tr": "ʿāʾila", "it": "famiglia", "focus": "hamza_ya+ta_marbuta", "categoria": "famiglia" },
+    { "ar": "مِئَة", "ar_senza_vocali": "مئة", "tr": "miʾa", "it": "cento", "focus": "hamza_ya+ta_marbuta", "categoria": "numeri" },
+    { "ar": "قَائِمَة", "ar_senza_vocali": "قائمة", "tr": "qāʾima", "it": "lista, elenco", "focus": "hamza_ya+ta_marbuta", "categoria": "quotidiano" },
+    { "ar": "آخَر", "ar_senza_vocali": "آخر", "tr": "ākhar", "it": "altro", "focus": "alif_madda", "categoria": "aggettivo" },
+    { "ar": "الْآنَ", "ar_senza_vocali": "الآن", "tr": "al-ʾāna", "it": "adesso", "focus": "alif_madda", "categoria": "tempo" },
+    { "ar": "مَدْرَسَة", "ar_senza_vocali": "مدرسة", "tr": "madrasa", "it": "scuola", "focus": "ta_marbuta", "categoria": "luoghi" },
+    { "ar": "مَدِينَة", "ar_senza_vocali": "مدينة", "tr": "madīna", "it": "città", "focus": "ta_marbuta", "categoria": "luoghi" },
+    { "ar": "جَامِعَة", "ar_senza_vocali": "جامعة", "tr": "jāmiʿa", "it": "università", "focus": "ta_marbuta", "categoria": "luoghi" },
+    { "ar": "مَكْتَبَة", "ar_senza_vocali": "مكتبة", "tr": "maktaba", "it": "biblioteca, libreria", "focus": "ta_marbuta", "categoria": "luoghi" },
+    { "ar": "سَيَّارَة", "ar_senza_vocali": "سيارة", "tr": "sayyāra", "it": "automobile", "focus": "ta_marbuta+shadda", "categoria": "trasporti" },
+    { "ar": "قَهْوَة", "ar_senza_vocali": "قهوة", "tr": "qahwa", "it": "caffè (bevanda)", "focus": "ta_marbuta+sukun", "categoria": "cibo" },
+    { "ar": "سَاعَة", "ar_senza_vocali": "ساعة", "tr": "sāʿa", "it": "ora, orologio", "focus": "ta_marbuta", "categoria": "tempo" },
+    { "ar": "طَاوِلَة", "ar_senza_vocali": "طاولة", "tr": "ṭāwila", "it": "tavolo", "focus": "ta_marbuta", "categoria": "casa" },
+    { "ar": "نَافِذَة", "ar_senza_vocali": "نافذة", "tr": "nāfidha", "it": "finestra", "focus": "ta_marbuta", "categoria": "casa" },
+    { "ar": "لُغَة", "ar_senza_vocali": "لغة", "tr": "lugha", "it": "lingua", "focus": "ta_marbuta", "categoria": "studio" },
+    { "ar": "عَلَى", "ar_senza_vocali": "على", "tr": "ʿalā", "it": "su, sopra", "focus": "alif_maqsura", "categoria": "preposizione" },
+    { "ar": "مَقْهَى", "ar_senza_vocali": "مقهى", "tr": "maqhā", "it": "bar, caffetteria", "focus": "alif_maqsura", "categoria": "luoghi" },
+    { "ar": "مُسْتَشْفَى", "ar_senza_vocali": "مستشفى", "tr": "mustashfā", "it": "ospedale", "focus": "alif_maqsura+sukun", "categoria": "luoghi" },
+    { "ar": "مَعْنَى", "ar_senza_vocali": "معنى", "tr": "maʿnā", "it": "significato", "focus": "alif_maqsura", "categoria": "studio" },
+    { "ar": "مُعَلِّم", "ar_senza_vocali": "معلم", "tr": "muʿallim", "it": "insegnante (m.)", "focus": "shadda+kasra", "categoria": "persone" },
+    { "ar": "مُهَنْدِس", "ar_senza_vocali": "مهندس", "tr": "muhandis", "it": "ingegnere (m.)", "focus": "damma+sukun+kasra", "categoria": "persone" },
+    { "ar": "مَكْتَب", "ar_senza_vocali": "مكتب", "tr": "maktab", "it": "scrivania, ufficio", "focus": "sukun", "categoria": "casa" },
+    { "ar": "كُتُب", "ar_senza_vocali": "كتب", "tr": "kutub", "it": "libri", "focus": "damma", "categoria": "studio" },
+    { "ar": "لَا", "ar_senza_vocali": "لا", "tr": "lā", "it": "no", "focus": "lam_alif", "categoria": "funzionale" },
+    { "ar": "سَلَام", "ar_senza_vocali": "سلام", "tr": "salām", "it": "pace", "focus": "lam_alif", "categoria": "saluti" },
+    { "ar": "شُكْرًا", "ar_senza_vocali": "شكرا", "tr": "shukran", "it": "grazie", "focus": "tanwin_fath", "categoria": "saluti" },
+    { "ar": "عَفْوًا", "ar_senza_vocali": "عفوا", "tr": "ʿafwan", "it": "prego, scusa", "focus": "tanwin_fath", "categoria": "saluti" }
+  ],
+  "esercizi_pronti": {
+    "coppie_minime_vocali": [
+      {
+        "scheletro": "علم",
+        "a": { "ar": "عِلْم", "tr": "ʿilm", "it": "scienza, conoscenza" },
+        "b": { "ar": "عَلَم", "tr": "ʿalam", "it": "bandiera" },
+        "nota": "kasra + sukūn contro due fatḥa"
+      },
+      {
+        "scheletro": "شعر",
+        "a": { "ar": "شَعْر", "tr": "shaʿr", "it": "capelli" },
+        "b": { "ar": "شِعْر", "tr": "shiʿr", "it": "poesia" },
+        "nota": "fatḥa contro kasra sulla prima lettera"
+      },
+      {
+        "scheletro": "ملك",
+        "a": { "ar": "مَلِك", "tr": "malik", "it": "re" },
+        "b": { "ar": "مُلْك", "tr": "mulk", "it": "regno, proprietà" },
+        "nota": "fatḥa + kasra contro ḍamma + sukūn"
+      },
+      {
+        "scheletro": "جد",
+        "a": { "ar": "جَدّ", "tr": "jadd", "it": "nonno" },
+        "b": { "ar": "جِدّ", "tr": "jidd", "it": "serietà" },
+        "nota": "fatḥa contro kasra con shadda finale"
+      },
+      {
+        "scheletro": "حلم",
+        "a": { "ar": "حُلْم", "tr": "ḥulm", "it": "sogno" },
+        "b": { "ar": "حِلْم", "tr": "ḥilm", "it": "pazienza, mitezza" },
+        "nota": "ḍamma contro kasra sulla prima lettera"
+      },
+      {
+        "scheletro": "درس",
+        "a": { "ar": "دَرْس", "tr": "dars", "it": "lezione" },
+        "b": { "ar": "دَرَسَ", "tr": "darasa", "it": "studiò" },
+        "nota": "sukūn contro fatḥa (nome contro verbo al passato)"
+      },
+      {
+        "scheletro": "كتب",
+        "a": { "ar": "كُتُب", "tr": "kutub", "it": "libri" },
+        "b": { "ar": "كَتَبَ", "tr": "kataba", "it": "scrisse" },
+        "nota": "ḍamma contro fatḥa (plurale contro verbo al passato)"
+      },
+      {
+        "scheletro": "حر",
+        "a": { "ar": "حَرّ", "tr": "ḥarr", "it": "caldo (sostantivo)" },
+        "b": { "ar": "حُرّ", "tr": "ḥurr", "it": "libero" },
+        "nota": "fatḥa contro ḍamma con shadda finale"
+      }
+    ],
+    "distinzione_ta_marbuta_vs_ha": [
+      { "ar": "غُرْفَة", "tr": "ghurfa", "it": "stanza", "finale": "ة" },
+      { "ar": "مَدْرَسَة", "tr": "madrasa", "it": "scuola", "finale": "ة" },
+      { "ar": "سَاعَة", "tr": "sāʿa", "it": "ora, orologio", "finale": "ة" },
+      { "ar": "قَهْوَة", "tr": "qahwa", "it": "caffè", "finale": "ة" },
+      { "ar": "وَجْه", "tr": "wajh", "it": "viso", "finale": "ه" },
+      { "ar": "مِيَاه", "tr": "miyāh", "it": "acque", "finale": "ه" },
+      { "ar": "فَوَاكِه", "tr": "fawākih", "it": "frutta (pl.)", "finale": "ه" },
+      { "ar": "تَنْبِيه", "tr": "tanbīh", "it": "avviso", "finale": "ه" }
+    ],
+    "distinzione_alif_maqsura_vs_ya": [
+      { "ar": "عَلَى", "tr": "ʿalā", "it": "su, sopra", "finale": "ى" },
+      { "ar": "إِلَى", "tr": "ilā", "it": "verso, a", "finale": "ى" },
+      { "ar": "مَقْهَى", "tr": "maqhā", "it": "bar, caffetteria", "finale": "ى" },
+      { "ar": "مُسْتَشْفَى", "tr": "mustashfā", "it": "ospedale", "finale": "ى" },
+      { "ar": "فِي", "tr": "fī", "it": "in", "finale": "ي" },
+      { "ar": "كُرْسِيّ", "tr": "kursī", "it": "sedia", "finale": "ي" },
+      { "ar": "عَرَبِيّ", "tr": "ʿarabī", "it": "arabo", "finale": "ي" },
+      { "ar": "شَاي", "tr": "shāy", "it": "tè", "finale": "ي" }
+    ],
+    "quale_vocalizzazione": [
+      { "tr": "kitāb", "it": "libro", "corretta": "كِتَاب", "distrattori": ["كَتَاب", "كُتَاب", "كِتَب"] },
+      { "tr": "madrasa", "it": "scuola", "corretta": "مَدْرَسَة", "distrattori": ["مُدْرِسَة", "مِدْرَسَة", "مَدَرَسَة"] },
+      { "tr": "muʿallim", "it": "insegnante", "corretta": "مُعَلِّم", "distrattori": ["مَعَلِّم", "مُعِلَّم", "مُعَلْم"] },
+      { "tr": "sukkar", "it": "zucchero", "corretta": "سُكَّر", "distrattori": ["سَكَّر", "سِكَّر", "سُكْر"] },
+      { "tr": "ghurfa", "it": "stanza", "corretta": "غُرْفَة", "distrattori": ["غَرْفَة", "غِرْفَة", "غُرَفَة"] },
+      { "tr": "maktab", "it": "scrivania", "corretta": "مَكْتَب", "distrattori": ["مُكْتِب", "مِكْتَب", "مَكَتَب"] },
+      { "tr": "sayyāra", "it": "automobile", "corretta": "سَيَّارَة", "distrattori": ["سِيَارَة", "سُيَّارَة", "سَيَارَة"] },
+      { "tr": "shukran", "it": "grazie", "corretta": "شُكْرًا", "distrattori": ["شَكْرًا", "شِكْرًا", "شُكَرًا"] },
+      { "tr": "suʾāl", "it": "domanda", "corretta": "سُؤَال", "distrattori": ["سَؤَال", "سِؤَال", "سُئَال"] },
+      { "tr": "mustashfā", "it": "ospedale", "corretta": "مُسْتَشْفَى", "distrattori": ["مَسْتَشْفَى", "مُسْتِشْفَى", "مُسْتَشْفِي"] }
+    ]
+  }
+};
+
+/* ---- dati Modulo 2 Lessico (157 voci, articolo al, solari/lunari) ---- */
+const DATI_M2_LESSICO = {"lessico_tematico":{"saluti_cortesia":[{"ar":"مَرْحَبًا","ar_senza_vocali":"مرحبا","tr":"marḥaban","it":"ciao, benvenuto"},{"ar":"أَهْلًا","ar_senza_vocali":"أهلا","tr":"ahlan","it":"ciao, benvenuto"},{"ar":"أَهْلًا وَسَهْلًا","ar_senza_vocali":"أهلا وسهلا","tr":"ahlan wa sahlan","it":"benvenuto/a"},{"ar":"السَّلَامُ عَلَيْكُمْ","ar_senza_vocali":"السلام عليكم","tr":"as-salāmu ʿalaykum","it":"la pace sia su di voi (saluto)"},{"ar":"وَعَلَيْكُمُ السَّلَامُ","ar_senza_vocali":"وعليكم السلام","tr":"wa ʿalaykumu s-salāmu","it":"e su di voi la pace (risposta)"},{"ar":"صَبَاحُ الْخَيْرِ","ar_senza_vocali":"صباح الخير","tr":"ṣabāḥu l-khayri","it":"buongiorno"},{"ar":"صَبَاحُ النُّورِ","ar_senza_vocali":"صباح النور","tr":"ṣabāḥu n-nūri","it":"buongiorno (risposta)"},{"ar":"مَسَاءُ الْخَيْرِ","ar_senza_vocali":"مساء الخير","tr":"masāʾu l-khayri","it":"buonasera"},{"ar":"مَسَاءُ النُّورِ","ar_senza_vocali":"مساء النور","tr":"masāʾu n-nūri","it":"buonasera (risposta)"},{"ar":"شُكْرًا","ar_senza_vocali":"شكرا","tr":"shukran","it":"grazie"},{"ar":"عَفْوًا","ar_senza_vocali":"عفوا","tr":"ʿafwan","it":"prego, scusa"},{"ar":"مِنْ فَضْلِكَ","ar_senza_vocali":"من فضلك","tr":"min faḍlika","it":"per favore (a un uomo)"},{"ar":"مِنْ فَضْلِكِ","ar_senza_vocali":"من فضلك","tr":"min faḍliki","it":"per favore (a una donna)"},{"ar":"مَعَ السَّلَامَةِ","ar_senza_vocali":"مع السلامة","tr":"maʿa s-salāmati","it":"arrivederci"},{"ar":"نَعَمْ","ar_senza_vocali":"نعم","tr":"naʿam","it":"sì"},{"ar":"لَا","ar_senza_vocali":"لا","tr":"lā","it":"no"}],"famiglia_persone":[{"ar":"أَب","ar_senza_vocali":"أب","tr":"ab","it":"padre","genere":"m","solare":false},{"ar":"أُمّ","ar_senza_vocali":"أم","tr":"umm","it":"madre","genere":"f","solare":false},{"ar":"أَخ","ar_senza_vocali":"أخ","tr":"akh","it":"fratello","genere":"m","solare":false},{"ar":"أُخْت","ar_senza_vocali":"أخت","tr":"ukht","it":"sorella","genere":"f","solare":false},{"ar":"اِبْن","ar_senza_vocali":"ابن","tr":"ibn","it":"figlio","genere":"m","solare":false},{"ar":"اِبْنَة","ar_senza_vocali":"ابنة","tr":"ibna","it":"figlia","genere":"f","solare":false},{"ar":"جَدّ","ar_senza_vocali":"جد","tr":"jadd","it":"nonno","genere":"m","solare":false},{"ar":"جَدَّة","ar_senza_vocali":"جدة","tr":"jadda","it":"nonna","genere":"f","solare":false},{"ar":"زَوْج","ar_senza_vocali":"زوج","tr":"zawj","it":"marito","genere":"m","solare":true},{"ar":"زَوْجَة","ar_senza_vocali":"زوجة","tr":"zawja","it":"moglie","genere":"f","solare":true},{"ar":"عَائِلَة","ar_senza_vocali":"عائلة","tr":"ʿāʾila","it":"famiglia","genere":"f","solare":false},{"ar":"طِفْل","ar_senza_vocali":"طفل","tr":"ṭifl","it":"bambino","genere":"m","solare":true},{"ar":"طِفْلَة","ar_senza_vocali":"طفلة","tr":"ṭifla","it":"bambina","genere":"f","solare":true},{"ar":"صَدِيق","ar_senza_vocali":"صديق","tr":"ṣadīq","it":"amico","genere":"m","solare":true},{"ar":"صَدِيقَة","ar_senza_vocali":"صديقة","tr":"ṣadīqa","it":"amica","genere":"f","solare":true},{"ar":"طَالِب","ar_senza_vocali":"طالب","tr":"ṭālib","it":"studente","genere":"m","solare":true},{"ar":"طَالِبَة","ar_senza_vocali":"طالبة","tr":"ṭāliba","it":"studentessa","genere":"f","solare":true},{"ar":"مُعَلِّم","ar_senza_vocali":"معلم","tr":"muʿallim","it":"insegnante (m.)","genere":"m","solare":false},{"ar":"مُعَلِّمَة","ar_senza_vocali":"معلمة","tr":"muʿallima","it":"insegnante (f.)","genere":"f","solare":false},{"ar":"طَبِيب","ar_senza_vocali":"طبيب","tr":"ṭabīb","it":"medico (m.)","genere":"m","solare":true},{"ar":"طَبِيبَة","ar_senza_vocali":"طبيبة","tr":"ṭabība","it":"medico (f.)","genere":"f","solare":true},{"ar":"اِسْم","ar_senza_vocali":"اسم","tr":"ism","it":"nome","genere":"m","solare":false}],"casa_oggetti":[{"ar":"بَيْت","ar_senza_vocali":"بيت","tr":"bayt","it":"casa","genere":"m","solare":false},{"ar":"غُرْفَة","ar_senza_vocali":"غرفة","tr":"ghurfa","it":"stanza","genere":"f","solare":false},{"ar":"مَطْبَخ","ar_senza_vocali":"مطبخ","tr":"maṭbakh","it":"cucina","genere":"m","solare":false},{"ar":"حَمَّام","ar_senza_vocali":"حمام","tr":"ḥammām","it":"bagno","genere":"m","solare":false},{"ar":"حَدِيقَة","ar_senza_vocali":"حديقة","tr":"ḥadīqa","it":"giardino","genere":"f","solare":false},{"ar":"بَاب","ar_senza_vocali":"باب","tr":"bāb","it":"porta","genere":"m","solare":false},{"ar":"نَافِذَة","ar_senza_vocali":"نافذة","tr":"nāfidha","it":"finestra","genere":"f","solare":true},{"ar":"طَاوِلَة","ar_senza_vocali":"طاولة","tr":"ṭāwila","it":"tavolo","genere":"f","solare":true},{"ar":"كُرْسِيّ","ar_senza_vocali":"كرسي","tr":"kursī","it":"sedia","genere":"m","solare":false},{"ar":"سَرِير","ar_senza_vocali":"سرير","tr":"sarīr","it":"letto","genere":"m","solare":true},{"ar":"مَكْتَب","ar_senza_vocali":"مكتب","tr":"maktab","it":"scrivania, ufficio","genere":"m","solare":false},{"ar":"مِفْتَاح","ar_senza_vocali":"مفتاح","tr":"miftāḥ","it":"chiave","genere":"m","solare":false},{"ar":"هَاتِف","ar_senza_vocali":"هاتف","tr":"hātif","it":"telefono","genere":"m","solare":false},{"ar":"حَاسُوب","ar_senza_vocali":"حاسوب","tr":"ḥāsūb","it":"computer","genere":"m","solare":false},{"ar":"حَقِيبَة","ar_senza_vocali":"حقيبة","tr":"ḥaqība","it":"borsa, valigia","genere":"f","solare":false},{"ar":"دَفْتَر","ar_senza_vocali":"دفتر","tr":"daftar","it":"quaderno","genere":"m","solare":true},{"ar":"كِتَاب","ar_senza_vocali":"كتاب","tr":"kitāb","it":"libro","genere":"m","solare":false},{"ar":"قَلَم","ar_senza_vocali":"قلم","tr":"qalam","it":"penna","genere":"m","solare":false},{"ar":"سَاعَة","ar_senza_vocali":"ساعة","tr":"sāʿa","it":"orologio, ora","genere":"f","solare":true},{"ar":"مِصْبَاح","ar_senza_vocali":"مصباح","tr":"miṣbāḥ","it":"lampada","genere":"m","solare":false}],"luoghi_citta":[{"ar":"مَدِينَة","ar_senza_vocali":"مدينة","tr":"madīna","it":"città","genere":"f","solare":false},{"ar":"قَرْيَة","ar_senza_vocali":"قرية","tr":"qarya","it":"villaggio","genere":"f","solare":false},{"ar":"شَارِع","ar_senza_vocali":"شارع","tr":"shāriʿ","it":"strada","genere":"m","solare":true},{"ar":"مَدْرَسَة","ar_senza_vocali":"مدرسة","tr":"madrasa","it":"scuola","genere":"f","solare":false},{"ar":"جَامِعَة","ar_senza_vocali":"جامعة","tr":"jāmiʿa","it":"università","genere":"f","solare":false},{"ar":"مَكْتَبَة","ar_senza_vocali":"مكتبة","tr":"maktaba","it":"biblioteca, libreria","genere":"f","solare":false},{"ar":"مُسْتَشْفَى","ar_senza_vocali":"مستشفى","tr":"mustashfā","it":"ospedale","genere":"m","solare":false},{"ar":"صَيْدَلِيَّة","ar_senza_vocali":"صيدلية","tr":"ṣaydaliyya","it":"farmacia","genere":"f","solare":true},{"ar":"مَطْعَم","ar_senza_vocali":"مطعم","tr":"maṭʿam","it":"ristorante","genere":"m","solare":false},{"ar":"مَقْهَى","ar_senza_vocali":"مقهى","tr":"maqhā","it":"bar, caffetteria","genere":"m","solare":false},{"ar":"سُوق","ar_senza_vocali":"سوق","tr":"sūq","it":"mercato","genere":"m/f","solare":true},{"ar":"مَحَطَّة","ar_senza_vocali":"محطة","tr":"maḥaṭṭa","it":"stazione","genere":"f","solare":false},{"ar":"مَطَار","ar_senza_vocali":"مطار","tr":"maṭār","it":"aeroporto","genere":"m","solare":false},{"ar":"فُنْدُق","ar_senza_vocali":"فندق","tr":"funduq","it":"albergo","genere":"m","solare":false},{"ar":"بَنْك","ar_senza_vocali":"بنك","tr":"bank","it":"banca","genere":"m","solare":false},{"ar":"بَلَد","ar_senza_vocali":"بلد","tr":"balad","it":"paese, nazione","genere":"m","solare":false}],"cibo_bevande":[{"ar":"مَاء","ar_senza_vocali":"ماء","tr":"māʾ","it":"acqua","genere":"m","solare":false},{"ar":"قَهْوَة","ar_senza_vocali":"قهوة","tr":"qahwa","it":"caffè","genere":"f","solare":false},{"ar":"شَاي","ar_senza_vocali":"شاي","tr":"shāy","it":"tè","genere":"m","solare":true},{"ar":"حَلِيب","ar_senza_vocali":"حليب","tr":"ḥalīb","it":"latte","genere":"m","solare":false},{"ar":"عَصِير","ar_senza_vocali":"عصير","tr":"ʿaṣīr","it":"succo","genere":"m","solare":false},{"ar":"خُبْز","ar_senza_vocali":"خبز","tr":"khubz","it":"pane","genere":"m","solare":false},{"ar":"جُبْن","ar_senza_vocali":"جبن","tr":"jubn","it":"formaggio","genere":"m","solare":false},{"ar":"أَرُزّ","ar_senza_vocali":"أرز","tr":"aruzz","it":"riso","genere":"m","solare":false},{"ar":"لَحْم","ar_senza_vocali":"لحم","tr":"laḥm","it":"carne","genere":"m","solare":true},{"ar":"سَمَك","ar_senza_vocali":"سمك","tr":"samak","it":"pesce","genere":"m","solare":true},{"ar":"دَجَاج","ar_senza_vocali":"دجاج","tr":"dajāj","it":"pollo","genere":"m","solare":true},{"ar":"تُفَّاحَة","ar_senza_vocali":"تفاحة","tr":"tuffāḥa","it":"mela","genere":"f","solare":true},{"ar":"بُرْتُقَال","ar_senza_vocali":"برتقال","tr":"burtuqāl","it":"arance","genere":"m","solare":false},{"ar":"طَعَام","ar_senza_vocali":"طعام","tr":"ṭaʿām","it":"cibo","genere":"m","solare":true},{"ar":"فُطُور","ar_senza_vocali":"فطور","tr":"fuṭūr","it":"colazione","genere":"m","solare":false},{"ar":"عَشَاء","ar_senza_vocali":"عشاء","tr":"ʿashāʾ","it":"cena","genere":"m","solare":false}],"aggettivi_base":[{"ar":"كَبِير","ar_senza_vocali":"كبير","tr":"kabīr","it":"grande","femminile":"كَبِيرَة","contrario":"صَغِير"},{"ar":"صَغِير","ar_senza_vocali":"صغير","tr":"ṣaghīr","it":"piccolo","femminile":"صَغِيرَة","contrario":"كَبِير"},{"ar":"جَدِيد","ar_senza_vocali":"جديد","tr":"jadīd","it":"nuovo","femminile":"جَدِيدَة","contrario":"قَدِيم"},{"ar":"قَدِيم","ar_senza_vocali":"قديم","tr":"qadīm","it":"vecchio, antico","femminile":"قَدِيمَة","contrario":"جَدِيد"},{"ar":"قَرِيب","ar_senza_vocali":"قريب","tr":"qarīb","it":"vicino","femminile":"قَرِيبَة","contrario":"بَعِيد"},{"ar":"بَعِيد","ar_senza_vocali":"بعيد","tr":"baʿīd","it":"lontano","femminile":"بَعِيدَة","contrario":"قَرِيب"},{"ar":"سَهْل","ar_senza_vocali":"سهل","tr":"sahl","it":"facile","femminile":"سَهْلَة","contrario":"صَعْب"},{"ar":"صَعْب","ar_senza_vocali":"صعب","tr":"ṣaʿb","it":"difficile","femminile":"صَعْبَة","contrario":"سَهْل"},{"ar":"جَيِّد","ar_senza_vocali":"جيد","tr":"jayyid","it":"buono","femminile":"جَيِّدَة","contrario":"سَيِّئ"},{"ar":"سَيِّئ","ar_senza_vocali":"سيئ","tr":"sayyiʾ","it":"cattivo, scarso","femminile":"سَيِّئَة","contrario":"جَيِّد"},{"ar":"حَارّ","ar_senza_vocali":"حار","tr":"ḥārr","it":"caldo","femminile":"حَارَّة","contrario":"بَارِد"},{"ar":"بَارِد","ar_senza_vocali":"بارد","tr":"bārid","it":"freddo","femminile":"بَارِدَة","contrario":"حَارّ"},{"ar":"طَوِيل","ar_senza_vocali":"طويل","tr":"ṭawīl","it":"lungo, alto","femminile":"طَوِيلَة","contrario":"قَصِير"},{"ar":"قَصِير","ar_senza_vocali":"قصير","tr":"qaṣīr","it":"corto, basso","femminile":"قَصِيرَة","contrario":"طَوِيل"},{"ar":"مَفْتُوح","ar_senza_vocali":"مفتوح","tr":"maftūḥ","it":"aperto","femminile":"مَفْتُوحَة","contrario":"مُغْلَق"},{"ar":"مُغْلَق","ar_senza_vocali":"مغلق","tr":"mughlaq","it":"chiuso","femminile":"مُغْلَقَة","contrario":"مَفْتُوح"},{"ar":"نَظِيف","ar_senza_vocali":"نظيف","tr":"naẓīf","it":"pulito","femminile":"نَظِيفَة","contrario":"وَسِخ"},{"ar":"وَسِخ","ar_senza_vocali":"وسخ","tr":"wasikh","it":"sporco","femminile":"وَسِخَة","contrario":"نَظِيف"},{"ar":"سَعِيد","ar_senza_vocali":"سعيد","tr":"saʿīd","it":"felice","femminile":"سَعِيدَة","contrario":"حَزِين"},{"ar":"حَزِين","ar_senza_vocali":"حزين","tr":"ḥazīn","it":"triste","femminile":"حَزِينَة","contrario":"سَعِيد"},{"ar":"جَمِيل","ar_senza_vocali":"جميل","tr":"jamīl","it":"bello","femminile":"جَمِيلَة"},{"ar":"مَرِيض","ar_senza_vocali":"مريض","tr":"marīḍ","it":"malato","femminile":"مَرِيضَة"},{"ar":"أَبْيَض","ar_senza_vocali":"أبيض","tr":"abyaḍ","it":"bianco","femminile":"بَيْضَاء"},{"ar":"أَسْوَد","ar_senza_vocali":"أسود","tr":"aswad","it":"nero","femminile":"سَوْدَاء"}],"preposizioni_avverbi_luogo":[{"ar":"فِي","ar_senza_vocali":"في","tr":"fī","it":"in, dentro"},{"ar":"عَلَى","ar_senza_vocali":"على","tr":"ʿalā","it":"su, sopra"},{"ar":"إِلَى","ar_senza_vocali":"إلى","tr":"ilā","it":"verso, a"},{"ar":"مِنْ","ar_senza_vocali":"من","tr":"min","it":"da, di"},{"ar":"مَعَ","ar_senza_vocali":"مع","tr":"maʿa","it":"con"},{"ar":"عِنْدَ","ar_senza_vocali":"عند","tr":"ʿinda","it":"presso, da (con suffisso: avere)"},{"ar":"تَحْتَ","ar_senza_vocali":"تحت","tr":"taḥta","it":"sotto"},{"ar":"أَمَامَ","ar_senza_vocali":"أمام","tr":"amāma","it":"davanti a"},{"ar":"خَلْفَ","ar_senza_vocali":"خلف","tr":"khalfa","it":"dietro a"},{"ar":"هُنَا","ar_senza_vocali":"هنا","tr":"hunā","it":"qui"},{"ar":"هُنَاكَ","ar_senza_vocali":"هناك","tr":"hunāka","it":"là, ci sono"},{"ar":"جِدًّا","ar_senza_vocali":"جدا","tr":"jiddan","it":"molto"}],"numeri_0_20":[{"valore":0,"cifra_ar":"٠","ar":"صِفْر","tr":"ṣifr","it":"zero"},{"valore":1,"cifra_ar":"١","ar":"وَاحِد","tr":"wāḥid","it":"uno"},{"valore":2,"cifra_ar":"٢","ar":"اِثْنَان","tr":"ithnān","it":"due"},{"valore":3,"cifra_ar":"٣","ar":"ثَلَاثَة","tr":"thalātha","it":"tre"},{"valore":4,"cifra_ar":"٤","ar":"أَرْبَعَة","tr":"arbaʿa","it":"quattro"},{"valore":5,"cifra_ar":"٥","ar":"خَمْسَة","tr":"khamsa","it":"cinque"},{"valore":6,"cifra_ar":"٦","ar":"سِتَّة","tr":"sitta","it":"sei"},{"valore":7,"cifra_ar":"٧","ar":"سَبْعَة","tr":"sabʿa","it":"sette"},{"valore":8,"cifra_ar":"٨","ar":"ثَمَانِيَة","tr":"thamāniya","it":"otto"},{"valore":9,"cifra_ar":"٩","ar":"تِسْعَة","tr":"tisʿa","it":"nove"},{"valore":10,"cifra_ar":"١٠","ar":"عَشَرَة","tr":"ʿashara","it":"dieci"},{"valore":11,"cifra_ar":"١١","ar":"أَحَدَ عَشَرَ","tr":"aḥada ʿashara","it":"undici"},{"valore":12,"cifra_ar":"١٢","ar":"اِثْنَا عَشَرَ","tr":"ithnā ʿashara","it":"dodici"},{"valore":13,"cifra_ar":"١٣","ar":"ثَلَاثَةَ عَشَرَ","tr":"thalāthata ʿashara","it":"tredici"},{"valore":14,"cifra_ar":"١٤","ar":"أَرْبَعَةَ عَشَرَ","tr":"arbaʿata ʿashara","it":"quattordici"},{"valore":15,"cifra_ar":"١٥","ar":"خَمْسَةَ عَشَرَ","tr":"khamsata ʿashara","it":"quindici"},{"valore":16,"cifra_ar":"١٦","ar":"سِتَّةَ عَشَرَ","tr":"sittata ʿashara","it":"sedici"},{"valore":17,"cifra_ar":"١٧","ar":"سَبْعَةَ عَشَرَ","tr":"sabʿata ʿashara","it":"diciassette"},{"valore":18,"cifra_ar":"١٨","ar":"ثَمَانِيَةَ عَشَرَ","tr":"thamāniyata ʿashara","it":"diciotto"},{"valore":19,"cifra_ar":"١٩","ar":"تِسْعَةَ عَشَرَ","tr":"tisʿata ʿashara","it":"diciannove"},{"valore":20,"cifra_ar":"٢٠","ar":"عِشْرُونَ","tr":"ʿishrūna","it":"venti"}],"tempo_base":[{"ar":"الْيَوْم","ar_senza_vocali":"اليوم","tr":"al-yawm","it":"oggi"},{"ar":"غَدًا","ar_senza_vocali":"غدا","tr":"ghadan","it":"domani"},{"ar":"أَمْسِ","ar_senza_vocali":"أمس","tr":"amsi","it":"ieri"},{"ar":"الْآنَ","ar_senza_vocali":"الآن","tr":"al-ʾāna","it":"adesso"},{"ar":"صَبَاح","ar_senza_vocali":"صباح","tr":"ṣabāḥ","it":"mattino"},{"ar":"مَسَاء","ar_senza_vocali":"مساء","tr":"masāʾ","it":"sera"},{"ar":"لَيْل","ar_senza_vocali":"ليل","tr":"layl","it":"notte"},{"ar":"أُسْبُوع","ar_senza_vocali":"أسبوع","tr":"usbūʿ","it":"settimana"},{"ar":"شَهْر","ar_senza_vocali":"شهر","tr":"shahr","it":"mese"},{"ar":"سَنَة","ar_senza_vocali":"سنة","tr":"sana","it":"anno"}]},"articolo_al":{"titolo":"Articolo determinativo «ال» e lettere solari/lunari","regola":"L'articolo «ال» (al-) si attacca all'inizio del nome ed è invariabile per genere e numero. Davanti alle 14 lettere solari la «l» si assimila alla consonante seguente, che prende shadda (es. الشَّمْس ash-shams). Davanti alle 14 lettere lunari la «l» si pronuncia con sukūn (es. الْقَمَر al-qamar).","lettere_solari":["ت","ث","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ل","ن"],"lettere_lunari":["ا","ب","ج","ح","خ","ع","غ","ف","ق","ك","م","ه","و","ي"],"esempi":[{"base":"شَمْس","con_al":"الشَّمْس","tr":"ash-shams","it":"il sole","tipo":"solare"},{"base":"قَمَر","con_al":"الْقَمَر","tr":"al-qamar","it":"la luna","tipo":"lunare"},{"base":"دَرْس","con_al":"الدَّرْس","tr":"ad-dars","it":"la lezione","tipo":"solare"},{"base":"بَيْت","con_al":"الْبَيْت","tr":"al-bayt","it":"la casa","tipo":"lunare"},{"base":"سَيَّارَة","con_al":"السَّيَّارَة","tr":"as-sayyāra","it":"l'automobile","tipo":"solare"},{"base":"كِتَاب","con_al":"الْكِتَاب","tr":"al-kitāb","it":"il libro","tipo":"lunare"}]},"solare_o_lunare":[{"parola":"شَمْس","con_al":"الشَّمْس","tr_con_al":"ash-shams","it":"il sole","tipo":"solare"},{"parola":"قَمَر","con_al":"الْقَمَر","tr_con_al":"al-qamar","it":"la luna","tipo":"lunare"},{"parola":"طَاوِلَة","con_al":"الطَّاوِلَة","tr_con_al":"aṭ-ṭāwila","it":"il tavolo","tipo":"solare"},{"parola":"بَيْت","con_al":"الْبَيْت","tr_con_al":"al-bayt","it":"la casa","tipo":"lunare"},{"parola":"نَافِذَة","con_al":"النَّافِذَة","tr_con_al":"an-nāfidha","it":"la finestra","tipo":"solare"},{"parola":"غُرْفَة","con_al":"الْغُرْفَة","tr_con_al":"al-ghurfa","it":"la stanza","tipo":"lunare"},{"parola":"سَيَّارَة","con_al":"السَّيَّارَة","tr_con_al":"as-sayyāra","it":"l'automobile","tipo":"solare"},{"parola":"مَدْرَسَة","con_al":"الْمَدْرَسَة","tr_con_al":"al-madrasa","it":"la scuola","tipo":"lunare"},{"parola":"دَرْس","con_al":"الدَّرْس","tr_con_al":"ad-dars","it":"la lezione","tipo":"solare"},{"parola":"كِتَاب","con_al":"الْكِتَاب","tr_con_al":"al-kitāb","it":"il libro","tipo":"lunare"},{"parola":"صَيْدَلِيَّة","con_al":"الصَّيْدَلِيَّة","tr_con_al":"aṣ-ṣaydaliyya","it":"la farmacia","tipo":"solare"},{"parola":"حَدِيقَة","con_al":"الْحَدِيقَة","tr_con_al":"al-ḥadīqa","it":"il giardino","tipo":"lunare"},{"parola":"لَيْل","con_al":"اللَّيْل","tr_con_al":"al-layl","it":"la notte","tipo":"solare"},{"parola":"مَاء","con_al":"الْمَاء","tr_con_al":"al-māʾ","it":"l'acqua","tipo":"lunare"}]};
+
+/* ---- dati Modulo 2 Frasi (7 schede grammatica, 52 frasi, 6 dialoghi, 10 cloze) ---- */
+const DATI_M2_FRASI = {"grammatica":{"articolo_al":{"titolo":"Articolo determinativo «ال» e lettere solari/lunari","regola":"L'articolo «ال» (al-) si attacca all'inizio del nome ed è invariabile per genere e numero. Davanti alle 14 lettere solari la «l» si assimila alla consonante seguente, che prende shadda (es. الشَّمْس ash-shams). Davanti alle 14 lettere lunari la «l» si pronuncia con sukūn (es. الْقَمَر al-qamar).","lettere_solari":["ت","ث","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ل","ن"],"lettere_lunari":["ا","ب","ج","ح","خ","ع","غ","ف","ق","ك","م","ه","و","ي"],"esempi":[{"base":"شَمْس","con_al":"الشَّمْس","tr":"ash-shams","it":"il sole","tipo":"solare"},{"base":"قَمَر","con_al":"الْقَمَر","tr":"al-qamar","it":"la luna","tipo":"lunare"},{"base":"دَرْس","con_al":"الدَّرْس","tr":"ad-dars","it":"la lezione","tipo":"solare"},{"base":"بَيْت","con_al":"الْبَيْت","tr":"al-bayt","it":"la casa","tipo":"lunare"},{"base":"سَيَّارَة","con_al":"السَّيَّارَة","tr":"as-sayyāra","it":"l'automobile","tipo":"solare"},{"base":"كِتَاب","con_al":"الْكِتَاب","tr":"al-kitāb","it":"il libro","tipo":"lunare"}]},"genere_e_accordo":{"titolo":"Genere (maschile/femminile) e accordo dell'aggettivo","regola":"La maggior parte dei nomi e degli aggettivi femminili termina in tāʾ marbūṭa (ة). L'aggettivo segue sempre il nome e concorda con esso in genere e determinatezza (entrambi con «ال» oppure entrambi senza «ال»).","esempi":[{"ar":"بَيْتٌ كَبِيرٌ","tr":"baytun kabīrun","it":"una casa grande"},{"ar":"غُرْفَةٌ كَبِيرَةٌ","tr":"ghurfatun kabīratun","it":"una stanza grande"},{"ar":"الْبَيْتُ كَبِيرٌ","tr":"al-baytu kabīrun","it":"la casa è grande (frase nominale)"},{"ar":"الْغُرْفَةُ كَبِيرَةٌ","tr":"al-ghurfatu kabīratun","it":"la stanza è grande (frase nominale)"},{"ar":"الْبَيْتُ الْكَبِيرُ","tr":"al-baytu l-kabīru","it":"la casa grande (sintagma nominale)"}]},"dimostrativi":{"titolo":"Dimostrativi singolari","regola":"I dimostrativi concordano in genere con il nome. In «هَذَا», «هَذِهِ» e «ذَلِكَ» la prima «ā» si pronuncia lunga anche se non si scrive la alif.","elementi":[{"ar":"هَذَا","tr":"hādhā","it":"questo","genere":"m","distanza":"vicino"},{"ar":"هَذِهِ","tr":"hādhihi","it":"questa","genere":"f","distanza":"vicino"},{"ar":"ذَلِكَ","tr":"dhālika","it":"quello","genere":"m","distanza":"lontano"},{"ar":"تِلْكَ","tr":"tilka","it":"quella","genere":"f","distanza":"lontano"}]},"pronomi_personali":{"titolo":"Pronomi personali soggetto","regola":"Nella frase nominale al presente il verbo «essere» non si esprime: basta affiancare pronome e predicato (es. أَنَا طَالِبٌ «io [sono] studente»).","elementi":[{"ar":"أَنَا","tr":"anā","it":"io","persona":"1s"},{"ar":"أَنْتَ","tr":"anta","it":"tu (m.)","persona":"2ms"},{"ar":"أَنْتِ","tr":"anti","it":"tu (f.)","persona":"2fs"},{"ar":"هُوَ","tr":"huwa","it":"lui / esso","persona":"3ms"},{"ar":"هِيَ","tr":"hiya","it":"lei / essa","persona":"3fs"},{"ar":"نَحْنُ","tr":"naḥnu","it":"noi","persona":"1p"},{"ar":"أَنْتُمْ","tr":"antum","it":"voi (m./misto)","persona":"2mp"},{"ar":"هُمْ","tr":"hum","it":"loro (m./misto)","persona":"3mp"}]},"suffissi_possessivi":{"titolo":"Suffissi possessivi","regola":"Il possesso si esprime attaccando un suffisso alla fine del nome (senza articolo «ال»). Se il nome termina in tāʾ marbūṭa (ة), questa si apre in una tāʾ normale (ت) prima del suffisso (es. مَدْرَسَة → مَدْرَسَتِي).","elementi":[{"suffisso":"ـي","tr":"-ī","it":"mio/mia","esempio_m":"بَيْتِي (baytī)","esempio_f":"مَدْرَسَتِي (madrasatī)"},{"suffisso":"ـكَ","tr":"-ka","it":"tuo/tua (m.)","esempio_m":"بَيْتُكَ (baytuka)","esempio_f":"مَدْرَسَتُكَ (madrasatuka)"},{"suffisso":"ـكِ","tr":"-ki","it":"tuo/tua (f.)","esempio_m":"بَيْتُكِ (baytuki)","esempio_f":"مَدْرَسَتُكِ (madrasatuki)"},{"suffisso":"ـهُ","tr":"-hu","it":"suo/sua (di lui)","esempio_m":"بَيْتُهُ (baytuhu)","esempio_f":"مَدْرَسَتُهُ (madrasatuhu)"},{"suffisso":"ـهَا","tr":"-hā","it":"suo/sua (di lei)","esempio_m":"بَيْتُهَا (baytuhā)","esempio_f":"مَدْرَسَتُهَا (madrasatuhā)"},{"suffisso":"ـنَا","tr":"-nā","it":"nostro/nostra","esempio_m":"بَيْتُنَا (baytunā)","esempio_f":"مَدْرَسَتُنَا (madrasatunā)"}]},"interrogativi":{"titolo":"Parole interrogative di base","regola":"Si collocano all'inizio della domanda. «هَلْ» trasforma qualsiasi frase affermativa in una domanda chiusa (risposta: نَعَمْ / لَا). Il punto interrogativo arabo è «؟».","elementi":[{"ar":"مَا","tr":"mā","it":"che cosa? (davanti a nome)"},{"ar":"مَنْ","tr":"man","it":"chi?"},{"ar":"أَيْنَ","tr":"ayna","it":"dove?"},{"ar":"هَلْ","tr":"hal","it":"(introduce domanda sì/no)"},{"ar":"كَيْفَ","tr":"kayfa","it":"come?"},{"ar":"بِكَمْ","tr":"bi-kam","it":"quanto costa?"},{"ar":"مَتَى","tr":"matā","it":"quando?"},{"ar":"لِمَاذَا","tr":"limādhā","it":"perché?"}]},"negazione_nominale_laysa":{"titolo":"Negazione della frase nominale con «لَيْسَ»","regola":"«لَيْسَ» nega la frase nominale («non è»). Si accorda con il soggetto: لَسْتُ (io non sono), لَيْسَ (lui/esso non è), لَيْسَتْ (lei/essa non è). Il predicato indeterminato dopo لَيْسَ prende la terminazione «-an» (es. لَيْسَ طِفْلًا).","esempi":[{"ar":"لَيْسَ هُنَا","tr":"laysa hunā","it":"non è qui"},{"ar":"لَيْسَ سَيِّئًا","tr":"laysa sayyiʾan","it":"non è male"},{"ar":"لَيْسَتْ طِفْلَةً","tr":"laysat ṭiflatan","it":"non è una bambina"},{"ar":"لَسْتُ مَرِيضًا","tr":"lastu marīḍan","it":"non sono malato"}]}},"frasi_nominali":[{"id":"t_375518","ar":"صَبَاحُ الْخَيْرِ.","ar_senza_vocali":"صباح الخير.","tr":"ṣabāḥu l-khayri.","it":"Buongiorno.","struttura":"saluto","tessere":["صَبَاحُ","الْخَيْرِ"],"fonte":"Tatoeba","tatoeba_id":375518,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_7818706","ar":"مَرْحَبًا!","ar_senza_vocali":"مرحبا!","tr":"marḥaban!","it":"Ciao!","struttura":"saluto","tessere":["مَرْحَبًا"],"fonte":"Tatoeba","tatoeba_id":7818706,"autore":"mustafa836","licenza":"CC BY 2.0"},{"id":"t_422692","ar":"مَرْحَبًا بِكَ!","ar_senza_vocali":"مرحبا بك!","tr":"marḥaban bika!","it":"Benvenuto! (a un uomo)","struttura":"saluto","tessere":["مَرْحَبًا","بِكَ"],"fonte":"Tatoeba","tatoeba_id":422692,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_13205965","ar":"أَهْلًا!","ar_senza_vocali":"أهلا!","tr":"ahlan!","it":"Ciao!","struttura":"saluto","tessere":["أَهْلًا"],"fonte":"Tatoeba","tatoeba_id":13205965,"autore":"atitarev","licenza":"CC BY 2.0"},{"id":"t_13174827","ar":"شُكْرًا.","ar_senza_vocali":"شكرا.","tr":"shukran.","it":"Grazie.","struttura":"saluto","tessere":["شُكْرًا"],"fonte":"Tatoeba","tatoeba_id":13174827,"autore":"atitarev","licenza":"CC BY 2.0"},{"id":"t_370662","ar":"كَيْفَ حَالُكَ؟","ar_senza_vocali":"كيف حالك؟","tr":"kayfa ḥāluka?","it":"Come stai? (a un uomo)","struttura":"interrogativo+possessivo","tessere":["كَيْفَ","حَالُكَ؟"],"fonte":"Tatoeba","tatoeba_id":370662,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_1904217","ar":"كَيْفَ حَالُكِ؟","ar_senza_vocali":"كيف حالك؟","tr":"kayfa ḥāluki?","it":"Come stai? (a una donna)","struttura":"interrogativo+possessivo","tessere":["كَيْفَ","حَالُكِ؟"],"fonte":"Tatoeba","tatoeba_id":1904217,"autore":"Asma","licenza":"CC BY 2.0"},{"id":"t_13174760","ar":"كَيْفَ الْحَالُ؟","ar_senza_vocali":"كيف الحال؟","tr":"kayfa l-ḥālu?","it":"Come va?","struttura":"interrogativo+al","tessere":["كَيْفَ","الْحَالُ؟"],"fonte":"Tatoeba","tatoeba_id":13174760,"autore":"atitarev","licenza":"CC BY 2.0"},{"id":"t_12354877","ar":"هَذَا أَنَا.","ar_senza_vocali":"هذا أنا.","tr":"hādhā anā.","it":"Sono io.","struttura":"dimostrativo+pronome","tessere":["هَذَا","أَنَا"],"fonte":"Tatoeba","tatoeba_id":12354877,"autore":"dididodo","licenza":"CC BY 2.0"},{"id":"t_5548163","ar":"هَذَا بَيْتِي.","ar_senza_vocali":"هذا بيتي.","tr":"hādhā baytī.","it":"Questa è casa mia.","struttura":"dimostrativo+possessivo","tessere":["هَذَا","بَيْتِي"],"fonte":"Tatoeba","tatoeba_id":5548163,"autore":"WaelAlwasel","licenza":"CC BY 2.0"},{"id":"t_458343","ar":"هَذَا بَيْتُهَا.","ar_senza_vocali":"هذا بيتها.","tr":"hādhā baytuhā.","it":"Questa è casa sua (di lei).","struttura":"dimostrativo+possessivo","tessere":["هَذَا","بَيْتُهَا"],"fonte":"Tatoeba","tatoeba_id":458343,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_405860","ar":"هَذَا بَيْتُهُ.","ar_senza_vocali":"هذا بيته.","tr":"hādhā baytuhu.","it":"Questa è casa sua (di lui).","struttura":"dimostrativo+possessivo","tessere":["هَذَا","بَيْتُهُ"],"fonte":"Tatoeba","tatoeba_id":405860,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_3276154","ar":"هَذِهِ أُخْتِي.","ar_senza_vocali":"هذه أختي.","tr":"hādhihi ukhtī.","it":"Questa è mia sorella.","struttura":"dimostrativo+possessivo","tessere":["هَذِهِ","أُخْتِي"],"fonte":"Tatoeba","tatoeba_id":3276154,"autore":"odexed","licenza":"CC BY 2.0"},{"id":"t_13228486","ar":"هَذِهِ صَدِيقَتِي.","ar_senza_vocali":"هذه صديقتي.","tr":"hādhihi ṣadīqatī.","it":"Questa è la mia amica.","struttura":"dimostrativo+possessivo_f","tessere":["هَذِهِ","صَدِيقَتِي"],"fonte":"Tatoeba","tatoeba_id":13228486,"autore":"atitarev","licenza":"CC BY 2.0","nota_adattamento":"Corretto genere nella traduzione italiana (su Tatoeba era al maschile)."},{"id":"t_3084733","ar":"هَذِهِ مَدْرَسَةٌ.","ar_senza_vocali":"هذه مدرسة.","tr":"hādhihi madrasatun.","it":"Questa è una scuola.","struttura":"dimostrativo+nome_f","tessere":["هَذِهِ","مَدْرَسَةٌ"],"fonte":"Tatoeba","tatoeba_id":3084733,"autore":"odexed","licenza":"CC BY 2.0"},{"id":"t_13228447","ar":"هَذِهِ مَكْتَبَةٌ.","ar_senza_vocali":"هذه مكتبة.","tr":"hādhihi maktabatun.","it":"Questa è una biblioteca.","struttura":"dimostrativo+nome_f","tessere":["هَذِهِ","مَكْتَبَةٌ"],"fonte":"Tatoeba","tatoeba_id":13228447,"autore":"atitarev","licenza":"CC BY 2.0"},{"id":"t_3065724","ar":"هَذِهِ مَدْرَسَتِي.","ar_senza_vocali":"هذه مدرستي.","tr":"hādhihi madrasatī.","it":"Questa è la mia scuola.","struttura":"dimostrativo+possessivo_f","tessere":["هَذِهِ","مَدْرَسَتِي"],"fonte":"Tatoeba","tatoeba_id":3065724,"autore":"altusi","licenza":"CC BY 2.0"},{"id":"t_11644058","ar":"هَذِهِ تُفَّاحَتِي.","ar_senza_vocali":"هذه تفاحتي.","tr":"hādhihi tuffāḥatī.","it":"Questa è la mia mela.","struttura":"dimostrativo+possessivo_f","tessere":["هَذِهِ","تُفَّاحَتِي"],"fonte":"Tatoeba","tatoeba_id":11644058,"autore":"dididodo","licenza":"CC BY 2.0"},{"id":"t_2990232","ar":"الْبَيْتُ كَبِيرٌ.","ar_senza_vocali":"البيت كبير.","tr":"al-baytu kabīrun.","it":"La casa è grande.","struttura":"nominale_al+aggettivo","tessere":["الْبَيْتُ","كَبِيرٌ"],"fonte":"Tatoeba","tatoeba_id":2990232,"autore":"odexed","licenza":"CC BY 2.0"},{"id":"t_2635749","ar":"الْبَيْتُ صَغِيرٌ.","ar_senza_vocali":"البيت صغير.","tr":"al-baytu ṣaghīrun.","it":"La casa è piccola.","struttura":"nominale_al+aggettivo","tessere":["الْبَيْتُ","صَغِيرٌ"],"fonte":"Tatoeba","tatoeba_id":2635749,"autore":"User105223","licenza":"CC BY 2.0"},{"id":"t_10702650","ar":"الْكِتَابُ أَبْيَضُ.","ar_senza_vocali":"الكتاب أبيض.","tr":"al-kitābu abyaḍu.","it":"Il libro è bianco.","struttura":"nominale_al+aggettivo","tessere":["الْكِتَابُ","أَبْيَضُ"],"fonte":"Tatoeba","tatoeba_id":10702650,"autore":"User103370","licenza":"CC BY 2.0"},{"id":"t_13462733","ar":"الْكِتَابُ عِلْمِيٌّ.","ar_senza_vocali":"الكتاب علمي.","tr":"al-kitābu ʿilmiyyun.","it":"Il libro è scientifico.","struttura":"nominale_al+aggettivo","tessere":["الْكِتَابُ","عِلْمِيٌّ"],"fonte":"Tatoeba","tatoeba_id":13462733,"autore":"sad15","licenza":"CC BY 2.0"},{"id":"t_13117336","ar":"أَيْنَ الْأُمُّ؟","ar_senza_vocali":"أين الأم؟","tr":"ayna l-ummu?","it":"Dov'è la madre?","struttura":"interrogativo_ayna","tessere":["أَيْنَ","الْأُمُّ؟"],"fonte":"Tatoeba","tatoeba_id":13117336,"autore":"atitarev","licenza":"CC BY 2.0"},{"id":"t_13350315","ar":"أَيْنَ الْحَدِيقَةُ؟","ar_senza_vocali":"أين الحديقة؟","tr":"ayna l-ḥadīqatu?","it":"Dov'è il giardino?","struttura":"interrogativo_ayna","tessere":["أَيْنَ","الْحَدِيقَةُ؟"],"fonte":"Tatoeba","tatoeba_id":13350315,"autore":"Adelpa","licenza":"CC BY 2.0"},{"id":"t_481900","ar":"أَيْنَ بَيْتُهَا؟","ar_senza_vocali":"أين بيتها؟","tr":"ayna baytuhā?","it":"Dov'è casa sua (di lei)?","struttura":"interrogativo_ayna+possessivo","tessere":["أَيْنَ","بَيْتُهَا؟"],"fonte":"Tatoeba","tatoeba_id":481900,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_481901","ar":"أَيْنَ بَيْتُهُ؟","ar_senza_vocali":"أين بيته؟","tr":"ayna baytuhu?","it":"Dov'è casa sua (di lui)?","struttura":"interrogativo_ayna+possessivo","tessere":["أَيْنَ","بَيْتُهُ؟"],"fonte":"Tatoeba","tatoeba_id":481901,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_12354906","ar":"مَنْ هَذَا؟","ar_senza_vocali":"من هذا؟","tr":"man hādhā?","it":"Chi è questo?","struttura":"interrogativo_man","tessere":["مَنْ","هَذَا؟"],"fonte":"Tatoeba","tatoeba_id":12354906,"autore":"dididodo","licenza":"CC BY 2.0"},{"id":"t_13228222","ar":"بِكَمْ هَذَا؟","ar_senza_vocali":"بكم هذا؟","tr":"bi-kam hādhā?","it":"Quanto costa questo?","struttura":"interrogativo_bikam","tessere":["بِكَمْ","هَذَا؟"],"fonte":"Tatoeba","tatoeba_id":13228222,"autore":"atitarev","licenza":"CC BY 2.0"},{"id":"t_13228260","ar":"بِكَمْ هَذِهِ؟","ar_senza_vocali":"بكم هذه؟","tr":"bi-kam hādhihi?","it":"Quanto costa questa?","struttura":"interrogativo_bikam","tessere":["بِكَمْ","هَذِهِ؟"],"fonte":"Tatoeba","tatoeba_id":13228260,"autore":"atitarev","licenza":"CC BY 2.0"},{"id":"t_13459902","ar":"أَنَا طَبِيبَةٌ.","ar_senza_vocali":"أنا طبيبة.","tr":"anā ṭabībatun.","it":"Sono una dottoressa.","struttura":"pronome+nome_f","tessere":["أَنَا","طَبِيبَةٌ"],"fonte":"Tatoeba","tatoeba_id":13459902,"autore":"Adelpa","licenza":"CC BY 2.0","nota_adattamento":"Traduzione italiana resa al femminile per coerenza con طَبِيبَة."},{"id":"t_13563294","ar":"أَنَا أُمٌّ.","ar_senza_vocali":"أنا أم.","tr":"anā ummun.","it":"Sono una madre.","struttura":"pronome+nome_f","tessere":["أَنَا","أُمٌّ"],"fonte":"Tatoeba","tatoeba_id":13563294,"autore":"ninefi","licenza":"CC BY 2.0"},{"id":"t_13981607","ar":"أَنَا مَرِيضَةٌ.","ar_senza_vocali":"أنا مريضة.","tr":"anā marīḍatun.","it":"Sono malata.","struttura":"pronome+aggettivo_f","tessere":["أَنَا","مَرِيضَةٌ"],"fonte":"Tatoeba","tatoeba_id":13981607,"autore":"Adelpa","licenza":"CC BY 2.0"},{"id":"t_2714919","ar":"عِنْدِي بَيْتٌ.","ar_senza_vocali":"عندي بيت.","tr":"ʿindī baytun.","it":"Ho una casa.","struttura":"possesso_inda","tessere":["عِنْدِي","بَيْتٌ"],"fonte":"Tatoeba","tatoeba_id":2714919,"autore":"damascene","licenza":"CC BY 2.0"},{"id":"t_4951424","ar":"لَيْسَ هُنَا.","ar_senza_vocali":"ليس هنا.","tr":"laysa hunā.","it":"Non è qui.","struttura":"negazione_laysa","tessere":["لَيْسَ","هُنَا"],"fonte":"Tatoeba","tatoeba_id":4951424,"autore":"damascene","licenza":"CC BY 2.0"},{"id":"t_1245425","ar":"لَيْسَ سَيِّئًا.","ar_senza_vocali":"ليس سيئا.","tr":"laysa sayyiʾan.","it":"Non è male.","struttura":"negazione_laysa","tessere":["لَيْسَ","سَيِّئًا"],"fonte":"Tatoeba","tatoeba_id":1245425,"autore":"saeb","licenza":"CC BY 2.0"},{"id":"t_3581838","ar":"لَيْسَ طِفْلًا.","ar_senza_vocali":"ليس طفلا.","tr":"laysa ṭiflan.","it":"Non è un bambino.","struttura":"negazione_laysa","tessere":["لَيْسَ","طِفْلًا"],"fonte":"Tatoeba","tatoeba_id":3581838,"autore":"Safa_Alfulaij","licenza":"CC BY 2.0"},{"id":"t_3581834","ar":"لَيْسَتْ طِفْلَةً.","ar_senza_vocali":"ليست طفلة.","tr":"laysat ṭiflatan.","it":"Non è una bambina.","struttura":"negazione_laysa_f","tessere":["لَيْسَتْ","طِفْلَةً"],"fonte":"Tatoeba","tatoeba_id":3581834,"autore":"Safa_Alfulaij","licenza":"CC BY 2.0"},{"id":"o_01","ar":"مَا هَذَا؟ هَذَا كِتَابٌ جَدِيدٌ.","ar_senza_vocali":"ما هذا؟ هذا كتاب جديد.","tr":"mā hādhā? hādhā kitābun jadīdun.","it":"Che cos'è questo? Questo è un libro nuovo.","struttura":"interrogativo_ma+accordo_m","tessere":["مَا","هَذَا؟","هَذَا","كِتَابٌ","جَدِيدٌ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_02","ar":"هَذِهِ الْغُرْفَةُ نَظِيفَةٌ وَكَبِيرَةٌ.","ar_senza_vocali":"هذه الغرفة نظيفة وكبيرة.","tr":"hādhihi l-ghurfatu naẓīfatun wa kabīratun.","it":"Questa stanza è pulita e grande.","struttura":"dimostrativo+al+accordo_f","tessere":["هَذِهِ","الْغُرْفَةُ","نَظِيفَةٌ","وَكَبِيرَةٌ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_03","ar":"الْكِتَابُ عَلَى الطَّاوِلَةِ.","ar_senza_vocali":"الكتاب على الطاولة.","tr":"al-kitābu ʿalā ṭ-ṭāwilati.","it":"Il libro è sul tavolo.","struttura":"preposizione_ala+solare","tessere":["الْكِتَابُ","عَلَى","الطَّاوِلَةِ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_04","ar":"الْقَلَمُ فِي الْحَقِيبَةِ.","ar_senza_vocali":"القلم في الحقيبة.","tr":"al-qalamu fī l-ḥaqībati.","it":"La penna è nella borsa.","struttura":"preposizione_fi+lunare","tessere":["الْقَلَمُ","فِي","الْحَقِيبَةِ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_05","ar":"هَلِ الْمَطْعَمُ قَرِيبٌ مِنْ هُنَا؟","ar_senza_vocali":"هل المطعم قريب من هنا؟","tr":"hali l-maṭʿamu qarībun min hunā?","it":"Il ristorante è vicino a qui?","struttura":"interrogativo_hal+preposizione","tessere":["هَلِ","الْمَطْعَمُ","قَرِيبٌ","مِنْ","هُنَا؟"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_06","ar":"نَعَمْ، الْمَطْعَمُ أَمَامَ الْمَحَطَّةِ.","ar_senza_vocali":"نعم، المطعم أمام المحطة.","tr":"naʿam, al-maṭʿamu amāma l-maḥaṭṭati.","it":"Sì, il ristorante è davanti alla stazione.","struttura":"preposizione_amama","tessere":["نَعَمْ،","الْمَطْعَمُ","أَمَامَ","الْمَحَطَّةِ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_07","ar":"ذَلِكَ الْبَابُ مَفْتُوحٌ.","ar_senza_vocali":"ذلك الباب مفتوح.","tr":"dhālika l-bābu maftūḥun.","it":"Quella porta è aperta.","struttura":"dimostrativo_lontano_m","tessere":["ذَلِكَ","الْبَابُ","مَفْتُوحٌ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_08","ar":"تِلْكَ النَّافِذَةُ مُغْلَقَةٌ.","ar_senza_vocali":"تلك النافذة مغلقة.","tr":"tilka n-nāfidhatu mughlaqatun.","it":"Quella finestra è chiusa.","struttura":"dimostrativo_lontano_f+solare","tessere":["تِلْكَ","النَّافِذَةُ","مُغْلَقَةٌ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_09","ar":"الدَّرْسُ سَهْلٌ جِدًّا.","ar_senza_vocali":"الدرس سهل جدا.","tr":"ad-darsu sahlun jiddan.","it":"La lezione è molto facile.","struttura":"solare+aggettivo+avverbio","tessere":["الدَّرْسُ","سَهْلٌ","جِدًّا"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_10","ar":"الْقَهْوَةُ حَارَّةٌ وَالْمَاءُ بَارِدٌ.","ar_senza_vocali":"القهوة حارة والماء بارد.","tr":"al-qahwatu ḥārratun wa l-māʾu bāridun.","it":"Il caffè è caldo e l'acqua è fredda.","struttura":"contrari+accordo_m_f","tessere":["الْقَهْوَةُ","حَارَّةٌ","وَالْمَاءُ","بَارِدٌ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_11","ar":"هُوَ مُعَلِّمٌ وَهِيَ طَبِيبَةٌ.","ar_senza_vocali":"هو معلم وهي طبيبة.","tr":"huwa muʿallimun wa hiya ṭabībatun.","it":"Lui è insegnante e lei è dottoressa.","struttura":"pronomi_3s","tessere":["هُوَ","مُعَلِّمٌ","وَهِيَ","طَبِيبَةٌ"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_12","ar":"الْمَدْرَسَةُ لَيْسَتْ بَعِيدَةً.","ar_senza_vocali":"المدرسة ليست بعيدة.","tr":"al-madrasatu laysat baʿīdatan.","it":"La scuola non è lontana.","struttura":"negazione_laysat+accordo_f","tessere":["الْمَدْرَسَةُ","لَيْسَتْ","بَعِيدَةً"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_13","ar":"مَا اسْمُكَ؟ اِسْمِي كَرِيم.","ar_senza_vocali":"ما اسمك؟ اسمي كريم.","tr":"mā smuka? ismī Karīm.","it":"Come ti chiami? Mi chiamo Karim.","struttura":"presentazione_m","tessere":["مَا","اسْمُكَ؟","اِسْمِي","كَرِيم"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_14","ar":"مَا اسْمُكِ؟ اِسْمِي سَلْمَى.","ar_senza_vocali":"ما اسمك؟ اسمي سلمى.","tr":"mā smuki? ismī Salmā.","it":"Come ti chiami? Mi chiamo Salma.","struttura":"presentazione_f","tessere":["مَا","اسْمُكِ؟","اِسْمِي","سَلْمَى"],"fonte":"originale","licenza":"CC BY 4.0"},{"id":"o_15","ar":"مِنْ أَيْنَ أَنْتِ؟ أَنَا مِنْ إِيطَالِيَا.","ar_senza_vocali":"من أين أنت؟ أنا من إيطاليا.","tr":"min ayna anti? anā min Īṭāliyā.","it":"Di dove sei (f.)? Sono dall'Italia.","struttura":"provenienza","tessere":["مِنْ","أَيْنَ","أَنْتِ؟","أَنَا","مِنْ","إِيطَالِيَا"],"fonte":"originale","licenza":"CC BY 4.0"}],"mini_dialoghi":[{"id":"d1_saluto","titolo":"Saluto del mattino","battute":[{"chi":"A","ar":"صَبَاحُ الْخَيْرِ! كَيْفَ الْحَالُ؟","tr":"ṣabāḥu l-khayri! kayfa l-ḥālu?","it":"Buongiorno! Come va?"},{"chi":"B","ar":"صَبَاحُ النُّورِ! أَنَا بِخَيْرٍ، شُكْرًا.","tr":"ṣabāḥu n-nūri! anā bi-khayrin, shukran.","it":"Buongiorno! Sto bene, grazie."}]},{"id":"d2_presentazione","titolo":"Presentarsi","battute":[{"chi":"A","ar":"مَرْحَبًا! مَا اسْمُكِ؟","tr":"marḥaban! mā smuki?","it":"Ciao! Come ti chiami?"},{"chi":"B","ar":"أَهْلًا! اِسْمِي لَيْلَى. وَأَنْتَ؟","tr":"ahlan! ismī Laylā. wa anta?","it":"Ciao! Mi chiamo Layla. E tu?"},{"chi":"A","ar":"اِسْمِي سَامِي. أَنَا مِنْ إِيطَالِيَا.","tr":"ismī Sāmī. anā min Īṭāliyā.","it":"Mi chiamo Sami. Sono dall'Italia."}]},{"id":"d3_famiglia","titolo":"Presentare un familiare","battute":[{"chi":"A","ar":"مَنْ هَذِهِ؟","tr":"man hādhihi?","it":"Chi è questa?"},{"chi":"B","ar":"هَذِهِ أُخْتِي سَلْمَى. هِيَ طَبِيبَةٌ.","tr":"hādhihi ukhtī Salmā. hiya ṭabībatun.","it":"Questa è mia sorella Salma. È dottoressa."}]},{"id":"d4_luogo","titolo":"Chiedere dove si trova un luogo","battute":[{"chi":"A","ar":"عَفْوًا، أَيْنَ الصَّيْدَلِيَّةُ؟","tr":"ʿafwan, ayna ṣ-ṣaydaliyyatu?","it":"Scusa, dov'è la farmacia?"},{"chi":"B","ar":"الصَّيْدَلِيَّةُ قَرِيبَةٌ، أَمَامَ الْمُسْتَشْفَى.","tr":"aṣ-ṣaydaliyyatu qarībatun, amāma l-mustashfā.","it":"La farmacia è vicina, davanti all'ospedale."},{"chi":"A","ar":"شُكْرًا جَزِيلًا!","tr":"shukran jazīlan!","it":"Grazie mille!"}]},{"id":"d5_oggetti","titolo":"Cercare un oggetto in casa","battute":[{"chi":"A","ar":"أَيْنَ مِفْتَاحِي؟","tr":"ayna miftāḥī?","it":"Dov'è la mia chiave?"},{"chi":"B","ar":"مِفْتَاحُكَ عَلَى الطَّاوِلَةِ فِي الْمَطْبَخِ.","tr":"miftāḥuka ʿalā ṭ-ṭāwilati fī l-maṭbakhi.","it":"La tua chiave è sul tavolo in cucina."}]},{"id":"d6_caffe","titolo":"Al bar","battute":[{"chi":"A","ar":"قَهْوَةٌ وَمَاءٌ بَارِدٌ، مِنْ فَضْلِكَ.","tr":"qahwatun wa māʾun bāridun, min faḍlika.","it":"Un caffè e dell'acqua fredda, per favore."},{"chi":"B","ar":"تَفَضَّلْ! الْقَهْوَةُ حَارَّةٌ.","tr":"tafaḍḍal! al-qahwatu ḥārratun.","it":"Prego! Il caffè è caldo."},{"chi":"A","ar":"بِكَمْ هَذَا؟","tr":"bi-kam hādhā?","it":"Quanto costa questo?"}]}],"cloze":[{"frase":"الْغُرْفَةُ ___.","it":"La stanza è grande.","corretta":"كَبِيرَةٌ","distrattori":["كَبِيرٌ","صَغِيرٌ","جَدِيدٌ"]},{"frase":"الْبَيْتُ ___.","it":"La casa è nuova.","corretta":"جَدِيدٌ","distrattori":["جَدِيدَةٌ","قَدِيمَةٌ","نَظِيفَةٌ"]},{"frase":"___ أُخْتِي.","it":"Questa è mia sorella.","corretta":"هَذِهِ","distrattori":["هَذَا","ذَلِكَ","هُوَ"]},{"frase":"___ بَيْتِي.","it":"Questa è casa mia.","corretta":"هَذَا","distrattori":["هَذِهِ","تِلْكَ","هِيَ"]},{"frase":"الْمَدْرَسَةُ ___ بَعِيدَةً.","it":"La scuola non è lontana.","corretta":"لَيْسَتْ","distrattori":["لَيْسَ","لَسْتُ","لَا"]},{"frase":"الْمَطْعَمُ ___ قَرِيبًا.","it":"Il ristorante non è vicino.","corretta":"لَيْسَ","distrattori":["لَيْسَتْ","لَسْتُ","هَلْ"]},{"frase":"___ الْحَدِيقَةُ؟","it":"Dov'è il giardino?","corretta":"أَيْنَ","distrattori":["مَنْ","كَيْفَ","بِكَمْ"]},{"frase":"___ هَذَا؟ هَذَا أَخِي.","it":"Chi è questo? È mio fratello.","corretta":"مَنْ","distrattori":["مَا","أَيْنَ","مَتَى"]},{"frase":"الْكِتَابُ ___ الطَّاوِلَةِ.","it":"Il libro è sul tavolo.","corretta":"عَلَى","distrattori":["مِنْ","إِلَى","مَعَ"]},{"frase":"هَذِهِ ___ (la mia scuola).","it":"Questa è la mia scuola.","corretta":"مَدْرَسَتِي","distrattori":["مَدْرَسَةِي","مَدْرَسَتُهُ","الْمَدْرَسَتِي"]}]};
+
 /* ---- configurazione (7 gruppi, 28 lettere) ---- */
 const GRUPPI_ATTIVI = new Set([1, 2, 3, 4, 5, 6, 7]);
 const SOGLIA_RISP = 20;
@@ -1182,11 +1673,181 @@ const ABDI = {
   mistero:          { ab: "riconoscimento", w: 1 },
   figura:           { ab: "parole",         w: 1 },
   traslittParola:   { ab: "parole",         w: 1 },
-  ascoltaParola:    { ab: "ascolto",        w: 1 }
+  ascoltaParola:    { ab: "ascolto",        w: 1 },
+  qualeVocalizzazione: { ab: "parole",      abA1: "vocali", w: 1, a1: true },
+  coppiaMinimaVocale:  { ab: "parole",      abA1: "vocali", w: 1, a1: true },
+  bivioFinale:         { ab: "riconoscimento", abA1: "vocali", w: 1, a1: true },
+  soleLuna:            { ab: "riconoscimento", abA1: "grammatica", w: 1, a1: true },
+  contrarioA1:         { ab: "parole",      abA1: "lessico", w: 1, a1: true },
+  genereAccordo:       { ab: "parole",      abA1: "grammatica", w: 1, a1: true },
+  numeriArabi:         { ab: "parole",      abA1: "lessico", w: 1, a1: true },
+  intrusoTematico:     { ab: "parole",      abA1: "lessico", w: 1, a1: true },
+  vocaboloA1:          { ab: "parole",      abA1: "lessico", w: 1, a1: true },
+  costruisciFrase:     { ab: "scrittura",   abA1: "frasi", w: 1, a1: true },
+  clozeA1:             { ab: "parole",      abA1: "grammatica", w: 1, a1: true },
+  rispondiDialogo:     { ab: "ascolto",     abA1: "frasi", w: 1, a1: true }
 };
+
+const EX_A1_TYPES = new Set([
+  "qualeVocalizzazione", "coppiaMinimaVocale", "bivioFinale",
+  "soleLuna", "contrarioA1", "genereAccordo", "numeriArabi", "intrusoTematico", "vocaboloA1",
+  "costruisciFrase", "clozeA1", "rispondiDialogo"
+]);
+const EX_PRE_A1 = () => Object.keys(EX).filter(t => !EX_A1_TYPES.has(t));
+
+const ABILITA_A1 = [
+  { id: "vocali", nome: "Vocali e segni" },
+  { id: "lessico", nome: "Lessico" },
+  { id: "grammatica", nome: "Grammatica" },
+  { id: "frasi", nome: "Frasi" },
+  { id: "ascolto", nome: "Ascolto" }
+];
+const AB_A1_IDS = ABILITA_A1.map(a => a.id);
+const AB_A1_LABEL = Object.fromEntries(ABILITA_A1.map(a => [a.id, a.nome]));
+
+const M1_SOGLIA_RISP = 12;
+const M1_SOGLIA_PCT = 80;
+const M1_SCHEDA_BY_ID = Object.fromEntries([
+  ...DATI_M1.segni_diacritici.map(x => [x.id, Object.assign({ _kind: "segno" }, x)]),
+  ...DATI_M1.caratteri_speciali.map(x => [x.id, Object.assign({ _kind: "carattere" }, x)])
+]);
+const M1_PAROLE_TUTTE = [...DATI_M1.parole_riattivate, ...DATI_M1.parole_nuove];
+const M1_TAPPE = [
+  {
+    id: "m1_vocali",
+    num: 1,
+    titolo: "Vocali brevi, sukūn e shadda",
+    simboli: "ـَ  ـِ  ـُ  ـْ  ـّ",
+    desc: "I 5 segni base per leggere le vocali brevi, le sillabe chiuse e le consonanti doppie.",
+    schede: ["fatha", "kasra", "damma", "sukun", "shadda"],
+    tipi: ["qualeVocalizzazione", "coppiaMinimaVocale"]
+  },
+  {
+    id: "m1_hamza",
+    num: 2,
+    titolo: "Hamza e alif madda",
+    simboli: "أ  إ  ؤ  ئ  ء  آ",
+    desc: "I 5 sostegni della hamza e l'alif madda, con parole d'uso quotidiano.",
+    schede: ["hamza_alif_sopra", "hamza_alif_sotto", "hamza_waw", "hamza_ya", "hamza_riga", "alif_madda"],
+    tipi: ["qualeVocalizzazione", "coppiaMinimaVocale"]
+  },
+  {
+    id: "m1_finali",
+    num: 3,
+    titolo: "ة, ى, لا e tanwīn",
+    simboli: "ة  ى  لا  ـً  ـٍ  ـٌ",
+    desc: "Distinzione tra ة/ه e ى/ي a fine parola, legatura لا e finali indeterminate.",
+    schede: ["ta_marbuta", "alif_maqsura", "lam_alif", "tanwin_fath", "tanwin_kasr", "tanwin_damm"],
+    tipi: ["bivioFinale", "qualeVocalizzazione", "coppiaMinimaVocale"]
+  }
+];
+const M1_TAPPA_BY_ID = Object.fromEntries(M1_TAPPE.map(t => [t.id, t]));
+
+/* ---- configurazione Modulo 2 Lessico (9 pacchetti tematici) ---- */
+const M2_PACCHETTI = [
+  { id: "saluti_cortesia",          ic: "👋", titolo: "Saluti e cortesia",    tipi: ["vocaboloA1", "intrusoTematico"] },
+  { id: "famiglia_persone",         ic: "👨‍👩‍👧", titolo: "Famiglia e persone",   tipi: ["vocaboloA1", "genereAccordo", "soleLuna", "intrusoTematico"] },
+  { id: "casa_oggetti",             ic: "🏠", titolo: "Casa e oggetti",       tipi: ["vocaboloA1", "genereAccordo", "soleLuna", "intrusoTematico"] },
+  { id: "luoghi_citta",             ic: "🏙️", titolo: "Luoghi e città",       tipi: ["vocaboloA1", "genereAccordo", "soleLuna", "intrusoTematico"] },
+  { id: "cibo_bevande",             ic: "☕", titolo: "Cibo e bevande",       tipi: ["vocaboloA1", "genereAccordo", "soleLuna", "intrusoTematico"] },
+  { id: "aggettivi_base",           ic: "⚖️", titolo: "Aggettivi e contrari", tipi: ["contrarioA1", "genereAccordo", "vocaboloA1", "intrusoTematico"] },
+  { id: "preposizioni_avverbi_luogo", ic: "📍", titolo: "Preposizioni e luogo", tipi: ["vocaboloA1", "intrusoTematico"] },
+  { id: "numeri_0_20",              ic: "🔢", titolo: "Numeri ٠–٢٠",          tipi: ["numeriArabi", "vocaboloA1"] },
+  { id: "tempo_base",               ic: "⏰", titolo: "Tempo",                tipi: ["vocaboloA1", "intrusoTematico"] }
+];
+const M2_PACCHETTO_BY_ID = Object.fromEntries(M2_PACCHETTI.map(p => [p.id, p]));
+const M2_SOLARI_SET = new Set(DATI_M2_LESSICO.articolo_al.lettere_solari);
+const M2_LUNARI_SET = new Set(DATI_M2_LESSICO.articolo_al.lettere_lunari);
+const M2_PAROLE_TUTTE = M2_PACCHETTI.flatMap(p =>
+  (DATI_M2_LESSICO.lessico_tematico[p.id] || []).map(w => Object.assign({ _cat: p.id, _catNome: p.titolo }, w))
+);
+const M2_CONTRARI_COPPIE = (() => {
+  const agg = DATI_M2_LESSICO.lessico_tematico.aggettivi_base || [];
+  const byAr = Object.fromEntries(agg.map(x => [x.ar, x]));
+  const out = [];
+  const seen = new Set();
+  agg.forEach(x => {
+    if(x.contrario && byAr[x.contrario] && !seen.has(x.ar) && !seen.has(x.contrario)){
+      out.push([x, byAr[x.contrario]]);
+      seen.add(x.ar);
+      seen.add(x.contrario);
+    }
+  });
+  return out;
+})();
+const M2_NUMERI = DATI_M2_LESSICO.lessico_tematico.numeri_0_20 || [];
+const M2_NUMERI_BY_VAL = Object.fromEntries(M2_NUMERI.map(x => [x.valore, x]));
+
+function buildConAl(ar, isSolare){
+  if(isSolare){
+    const clusters = splitClusters(ar);
+    if(!clusters.length) return "ال" + ar;
+    const c0 = clusters[0];
+    const withShadda = c0.includes("\u0651") ? c0 : (c0[0] + "\u0651" + c0.slice(1));
+    return "ال" + withShadda + clusters.slice(1).join("");
+  }
+  return "الْ" + ar;
+}
+
+/* ---- configurazione Modulo 2 Frasi e dialoghi (4 micro-tappe) ---- */
+const M3_TAPPE = [
+  {
+    id: "m3_articolo",
+    num: 1,
+    ic: "☀️",
+    titolo: "Articolo ال e solari/lunari",
+    simboli: "الشَّمْس  ·  الْقَمَر",
+    desc: "Articolo «ال» con shadda o sukūn e accordo di genere tra nome e aggettivo.",
+    gramKeys: ["articolo_al", "genere_e_accordo"],
+    tipi: ["soleLuna", "clozeA1", "costruisciFrase", "genereAccordo"],
+    n: 6
+  },
+  {
+    id: "m3_dimostrativi",
+    num: 2,
+    ic: "👉",
+    titolo: "Dimostrativi e possessivi",
+    simboli: "هَذَا بَيْتِي  ·  هَذِهِ أُخْتِي",
+    desc: "هَذَا / هَذِهِ / ذَلِكَ / تِلْكَ e suffissi possessivi con apertura ة → ت.",
+    gramKeys: ["dimostrativi", "suffissi_possessivi"],
+    tipi: ["clozeA1", "costruisciFrase", "genereAccordo"],
+    n: 6
+  },
+  {
+    id: "m3_frasi",
+    num: 3,
+    ic: "💬",
+    titolo: "Frasi nominali e domande",
+    simboli: "أَيْنَ الْحَدِيقَةُ؟  ·  لَيْسَ هُنَا.",
+    desc: "Pronomi personali, domande (مَا، مَنْ، أَيْنَ، هَلْ، كَيْفَ، بِكَمْ) e negazione con لَيْسَ.",
+    gramKeys: ["pronomi_personali", "interrogativi", "negazione_nominale_laysa"],
+    tipi: ["costruisciFrase", "clozeA1", "soleLuna"],
+    n: 6
+  },
+  {
+    id: "m3_dialoghi",
+    num: 4,
+    ic: "🗣️",
+    titolo: "Mini-dialoghi quotidiani",
+    simboli: "صَبَاحُ الْخَيْرِ!  ·  أَهْلًا!",
+    desc: "6 scambi reali: saluto, presentazione, famiglia, indicazioni, casa e bar.",
+    gramKeys: [],
+    tipi: ["rispondiDialogo", "costruisciFrase", "clozeA1"],
+    n: 6
+  }
+];
+const M3_TAPPA_BY_ID = Object.fromEntries(M3_TAPPE.map(t => [t.id, t]));
+const M3_FRASI_TESSERE = DATI_M2_FRASI.frasi_nominali.filter(f => Array.isArray(f.tessere) && f.tessere.length >= 2);
+const M3_TUTTE_TESSERE = [...new Set(M3_FRASI_TESSERE.flatMap(f => f.tessere))];
 
 function emptyAb(){
   return { riconoscimento: [], forme: [], parole: [], ascolto: [], scrittura: [] };
+}
+function emptyAbA1(){
+  return { vocali: [], lessico: [], grammatica: [], frasi: [], ascolto: [] };
+}
+function emptyA1(){
+  return { tappe: {}, srs: {}, ab: emptyAbA1(), storiaLivello: [], nascondiVocali: false };
 }
 
 /* ---- stato e salvataggio (solo chiavi arabo-*) ---- */
@@ -1195,15 +1856,15 @@ const KEY_MAZZI = "arabo-mazzi";
 const KEY_TEMA = "arabo-tema";
 const KEY_ASPETTO = "arabo-aspetto";
 
-let st = { lettere: {}, gruppi: {}, days: {}, ab: emptyAb(), storiaLivello: [], tempo: 0 };
-let memo = { mazzi: {}, tipi: {}, giro: 0, giri: [] };
+let st = { lettere: {}, gruppi: {}, days: {}, ab: emptyAb(), storiaLivello: [], tempo: 0, livelloAttivo: "preA1", avvisoA1Chiuso: false, a1: emptyA1() };
+let memo = { mazzi: {}, tipi: {}, giro: 0, giri: [], giriA1: [] };
 let aspettoMemo = { recenti: [], last: { shape: null, bg: null, bar: null, box: null } };
 let activeAspetto = ASPETTO_DEFAULT;
 
 const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
 
 function sanitizeStato(raw){
-  const out = { lettere: {}, gruppi: {}, days: {}, ab: emptyAb(), storiaLivello: [], tempo: 0 };
+  const out = { lettere: {}, gruppi: {}, days: {}, ab: emptyAb(), storiaLivello: [], tempo: 0, livelloAttivo: "preA1", avvisoA1Chiuso: false, a1: emptyA1() };
   if(!isObj(raw)) return out;
   if(isObj(raw.lettere)){
     for(const [k, v] of Object.entries(raw.lettere)){
@@ -1255,11 +1916,57 @@ function sanitizeStato(raw){
   if(typeof raw.tempo === "number" && raw.tempo >= 0 && isFinite(raw.tempo)){
     out.tempo = Math.floor(raw.tempo);
   }
+  out.livelloAttivo = raw.livelloAttivo === "a1" ? "a1" : "preA1";
+  out.avvisoA1Chiuso = !!raw.avvisoA1Chiuso;
+  if(isObj(raw.a1)){
+    if(isObj(raw.a1.tappe)){
+      for(const [k, v] of Object.entries(raw.a1.tappe)){
+        if(isObj(v)){
+          out.a1.tappe[k] = {
+            visto: !!v.visto,
+            acquisito: !!v.acquisito,
+            tot: typeof v.tot === "number" && v.tot >= 0 ? v.tot : 0,
+            storia: Array.isArray(v.storia) ? v.storia.filter(x => x === 0 || x === 1).slice(-M1_SOGLIA_RISP) : []
+          };
+        }
+      }
+    }
+    if(isObj(raw.a1.srs)){
+      for(const [k, v] of Object.entries(raw.a1.srs)){
+        if(isObj(v)){
+          out.a1.srs[k] = {
+            box: typeof v.box === "number" && v.box >= 0 && v.box <= 4 ? Math.floor(v.box) : 0,
+            t: typeof v.t === "number" ? v.t : 0,
+            d: typeof v.d === "string" ? v.d : today(),
+            ok: typeof v.ok === "number" && v.ok >= 0 ? v.ok : 0,
+            tot: typeof v.tot === "number" && v.tot >= 0 ? v.tot : 0
+          };
+        }
+      }
+    }
+    if(isObj(raw.a1.ab)){
+      for(const id of AB_A1_IDS){
+        if(Array.isArray(raw.a1.ab[id])){
+          out.a1.ab[id] = raw.a1.ab[id]
+            .filter(x => Array.isArray(x) && (x[0] === 0 || x[0] === 1) && typeof x[1] === "number" && x[1] > 0 && x[1] <= 1)
+            .map(x => [x[0], x[1]])
+            .slice(-AB_MAX);
+        }
+      }
+    }
+    if(Array.isArray(raw.a1.storiaLivello)){
+      out.a1.storiaLivello = raw.a1.storiaLivello
+        .filter(x => isObj(x) && typeof x.d === "string" && typeof x.v === "number" && x.v >= 0 && x.v <= 100)
+        .map(x => ({ d: x.d, v: Math.round(x.v) }))
+        .slice(-30);
+    }
+    out.a1.nascondiVocali = !!raw.a1.nascondiVocali;
+  }
   return out;
 }
 
 function sanitizeMazzi(raw){
-  const out = { mazzi: {}, tipi: {}, giro: 0, giri: [] };
+  const out = { mazzi: {}, tipi: {}, giro: 0, giri: [], giriA1: [] };
   if(!isObj(raw)) return out;
   if(isObj(raw.mazzi)){
     for(const [k, v] of Object.entries(raw.mazzi)){
@@ -1273,6 +1980,7 @@ function sanitizeMazzi(raw){
   }
   if(typeof raw.giro === "number" && raw.giro >= 0) out.giro = raw.giro;
   if(Array.isArray(raw.giri)) out.giri = raw.giri.filter(x => typeof x === "string").slice(-4);
+  if(Array.isArray(raw.giriA1)) out.giriA1 = raw.giriA1.filter(x => typeof x === "string").slice(-3);
   return out;
 }
 
@@ -1338,6 +2046,81 @@ function isGroupUnlocked(g){
 }
 function seenLetters(){
   return DATI.lettere.filter(l => isGroupUnlocked(l.gruppo) && groupState(l.gruppo).visto);
+}
+
+/* ---- stato e SRS livello A1 (Modulo 1) ---- */
+function ensureA1(){
+  if(!isObj(st.a1)) st.a1 = emptyA1();
+  if(!isObj(st.a1.tappe)) st.a1.tappe = {};
+  if(!isObj(st.a1.srs)) st.a1.srs = {};
+  if(!isObj(st.a1.ab)) st.a1.ab = emptyAbA1();
+  if(!Array.isArray(st.a1.storiaLivello)) st.a1.storiaLivello = [];
+  return st.a1;
+}
+function m1TappaState(id){
+  const a1 = ensureA1();
+  if(!a1.tappe[id]) a1.tappe[id] = { visto: false, acquisito: false, tot: 0, storia: [] };
+  return a1.tappe[id];
+}
+function m1TappaStats(id){
+  const ts = m1TappaState(id);
+  const hist = ts.storia || [];
+  const giuste = hist.reduce((a, b) => a + b, 0);
+  const pct = hist.length ? Math.round(giuste * 100 / hist.length) : 0;
+  return { tot: ts.tot || 0, camp: hist.length, giuste, pct, acquisito: !!ts.acquisito };
+}
+function gradeA1Item(key, good, tappaId){
+  const a1 = ensureA1();
+  if(key){
+    const r = Object.assign({ box: 0, t: 0, d: today(), ok: 0, tot: 0 }, a1.srs[key]);
+    r.box = good ? Math.min(4, r.box + 1) : 0;
+    r.d = today();
+    r.t = Date.now();
+    r.tot += 1;
+    if(good) r.ok += 1;
+    a1.srs[key] = r;
+  }
+  if(tappaId && (M1_TAPPA_BY_ID[tappaId] || tappaId.startsWith("m2_") || tappaId.startsWith("m3_"))){
+    const ts = m1TappaState(tappaId);
+    ts.tot = (ts.tot || 0) + 1;
+    ts.storia = [...(ts.storia || []), good ? 1 : 0].slice(-M1_SOGLIA_RISP);
+    if(!ts.acquisito && ts.tot >= M1_SOGLIA_RISP){
+      const giuste = ts.storia.reduce((a, b) => a + b, 0);
+      if(Math.round(giuste * 100 / ts.storia.length) >= M1_SOGLIA_PCT){
+        ts.acquisito = true;
+      }
+    }
+  }
+}
+function scoreA1Item(key){
+  const a1 = ensureA1();
+  const r = a1.srs[key];
+  if(!r) return 1.2 + Math.random();
+  const due = dayNum(today()) - dayNum(r.d) >= GAP[r.box];
+  return (due ? 2.2 - r.box * 0.2 : 0) + Math.random() * (r.box === 0 ? 1.5 : 1);
+}
+function pickA1Item(list, keyFn){
+  const fresh = list.filter(x => !used.has(keyFn(x)));
+  const pool = fresh.length ? fresh : list;
+  const chosen = [...pool].sort((a, b) => scoreA1Item(keyFn(b)) - scoreA1Item(keyFn(a)))[0];
+  used.add(keyFn(chosen));
+  return chosen;
+}
+function updateLevelSwitch(){
+  const isA1 = st.livelloAttivo === "a1";
+  const bPre = $("btnLvlPreA1");
+  const bA1 = $("btnLvlA1");
+  if(bPre) bPre.setAttribute("aria-pressed", isA1 ? "false" : "true");
+  if(bA1) bA1.setAttribute("aria-pressed", isA1 ? "true" : "false");
+  const sub = $("brandSub");
+  if(sub) sub.textContent = isA1 ? "Livello A1 · Vocali e parole" : "Alfabeto e lettura";
+}
+function setLivelloAttivo(lvl){
+  const nextLvl = lvl === "a1" ? "a1" : "preA1";
+  st.livelloAttivo = nextLvl;
+  save();
+  updateLevelSwitch();
+  showMap();
 }
 
 /* ---- tema chiaro/scuro e aspetto variabile ---- */
@@ -1441,29 +2224,60 @@ function hasConfirmedArabicVoice(){
   const v = speechSynthesis.getVoices();
   return v.some(x => /^ar/i.test(x.lang));
 }
-function speak(text){
+function speak(text, rate = 0.82){
   const all = canSpeak ? speechSynthesis.getVoices() : [];
   const hasAr = all.some(v => /^ar/i.test(v.lang));
   if(all.length && !hasAr){
     voiceMissing = true;
-    $("sync").textContent = "In questo browser manca la voce araba (ar-SA): puoi continuare senza audio oppure provare con Chrome, Edge o Safari.";
-    return;
+    $("sync").textContent = "In questo browser manca la voce araba (ar-SA): puoi continuare senza audio usando il testo e la traslitterazione.";
+    return false;
   }
   if(hasAr) voiceMissing = false;
   if(!canSpeak){
     voiceMissing = true;
-    $("sync").textContent = "Sintesi vocale non disponibile su questo dispositivo: puoi continuare senza audio.";
-    return;
+    $("sync").textContent = "Sintesi vocale non disponibile su questo dispositivo: puoi continuare senza audio usando il testo e la traslitterazione.";
+    return false;
   }
   try{
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ar-SA";
-    u.rate = 0.82;
+    u.rate = typeof rate === "number" ? rate : 0.82;
     const v = all.find(x => /^ar[-_]SA/i.test(x.lang)) || all.find(x => /^ar/i.test(x.lang));
     if(v) u.voice = v;
     speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+function speakSequence(texts, rate = 0.82){
+  if(!Array.isArray(texts) || !texts.length) return;
+  const all = canSpeak ? speechSynthesis.getVoices() : [];
+  const hasAr = all.some(v => /^ar/i.test(v.lang));
+  if(!canSpeak || (all.length && !hasAr)){
+    voiceMissing = true;
+    $("sync").textContent = "In questo browser manca la voce araba (ar-SA): puoi seguire il dialogo dal testo e dalla traslitterazione.";
+    return;
+  }
+  try{
+    speechSynthesis.cancel();
+    const v = all.find(x => /^ar[-_]SA/i.test(x.lang)) || all.find(x => /^ar/i.test(x.lang));
+    texts.forEach(txt => {
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = "ar-SA";
+      u.rate = typeof rate === "number" ? rate : 0.82;
+      if(v) u.voice = v;
+      speechSynthesis.speak(u);
+    });
   }catch(e){}
+}
+function makeAudioPair(text, label){
+  const wrap = el("div", "audio-pair");
+  const bNorm = btn("🔊 " + (label || "Ascolta"), "", () => speak(text, 0.82));
+  bNorm.setAttribute("aria-label", (label || "Ascolta") + " a velocità normale");
+  const bSlow = btn("🐢 Lento", "", () => speak(text, 0.65));
+  bSlow.setAttribute("aria-label", "Ascolta lentamente");
+  wrap.append(bNorm, bSlow);
+  return wrap;
 }
 function speakLetter(l){
   speak(TTS_NOME[l.ar] || l.ar);
@@ -1524,6 +2338,7 @@ let plan = [];
 let idx = 0;
 let N = 8;
 let missed = [];
+let missedA1 = [];
 let giro = null;
 let inizio = 0;
 let fulmini = 0;
@@ -1578,6 +2393,89 @@ function calcAbScore(abId){
   return den > 0 ? Math.round((num / den) * 100) : 0;
 }
 
+function calcAbA1Score(abId){
+  const a1 = ensureA1();
+  const arr = (a1.ab && a1.ab[abId]) || [];
+  if(arr.length < AB_MIN) return null;
+  let num = 0, den = 0;
+  for(let i = 0; i < arr.length; i++){
+    const age = arr.length - 1 - i;
+    const effW = arr[i][1] * Math.pow(AB_DECAY, age);
+    num += arr[i][0] * effW;
+    den += effW;
+  }
+  return den > 0 ? Math.round((num / den) * 100) : 0;
+}
+
+function calcOverallLevelA1(){
+  const scores = AB_A1_IDS.map(calcAbA1Score).filter(v => v !== null);
+  if(!scores.length) return null;
+  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+}
+
+function snapshotLevelsA1(){
+  const ab = {};
+  AB_A1_IDS.forEach(id => { ab[id] = calcAbA1Score(id); });
+  return { overall: calcOverallLevelA1(), ab };
+}
+
+function findWeakestAbilityA1(){
+  const scored = AB_A1_IDS
+    .map(id => ({ id, score: calcAbA1Score(id) }))
+    .filter(x => x.score !== null);
+  if(scored.length < 2) return null;
+  const maxS = Math.max(...scored.map(x => x.score));
+  scored.sort((a, b) => a.score - b.score);
+  const weak = scored[0];
+  return (maxS - weak.score) >= 10 ? weak.id : null;
+}
+
+function applyRinforzaA1(planList, allowedTypes){
+  const weakAb = findWeakestAbilityA1();
+  if(!weakAb || !planList.length) return planList;
+  const cands = Object.entries(ABDI)
+    .filter(([ex, spec]) => spec.a1 && spec.abA1 === weakAb && (!allowedTypes || allowedTypes.includes(ex)))
+    .map(([ex]) => ex);
+  if(!cands.length) return planList;
+  cands.sort((a, b) => (memo.tipi[a] || 0) - (memo.tipi[b] || 0));
+  const chosenEx = cands[0];
+  const existingIdx = planList.findIndex(item => ABDI[item.t] && ABDI[item.t].abA1 === weakAb);
+  if(existingIdx >= 0){
+    planList[existingIdx].rinforza = weakAb;
+    return planList;
+  }
+  const slotIdx = planList.length > 2 ? Math.floor(planList.length / 2) : planList.length - 1;
+  planList[slotIdx] = { t: chosenEx, rinforza: weakAb };
+  return planList;
+}
+
+function shouldHideVowelsA1(srsKey){
+  const a1 = ensureA1();
+  if(!a1.nascondiVocali || !srsKey) return false;
+  const r = a1.srs[srsKey];
+  return !!(r && r.box >= 2);
+}
+
+function appendA1ArabicWord(parent, ar, arSenzaVocali, srsKey){
+  const hide = shouldHideVowelsA1(srsKey);
+  const shown = hide ? (arSenzaVocali || stripHarakat(ar)) : ar;
+  const wEl = el("p", "ar-word" + (hide ? " tashkil-off" : ""), shown);
+  wEl.lang = "ar"; wEl.dir = "rtl";
+  parent.append(wEl);
+  if(hide){
+    const hint = el("p", "tashkil-hint", "Vocali nascoste (parola consolidata) · tocca la parola per mostrarle");
+    wEl.title = "Tocca per mostrare le vocali";
+    wEl.onclick = () => {
+      const showingFull = wEl.dataset.full === "1";
+      wEl.textContent = showingFull ? shown : ar;
+      wEl.dataset.full = showingFull ? "0" : "1";
+      wEl.classList.toggle("tashkil-off", showingFull);
+    };
+    parent.append(hint);
+  }
+  return wEl;
+}
+
 function calcOverallLevel(){
   const scores = AB_IDS.map(calcAbScore).filter(v => v !== null);
   if(!scores.length) return null;
@@ -1593,9 +2491,15 @@ function snapshotLevels(){
 function recordAbility(exType, good, helpUsed){
   const spec = ABDI[exType];
   if(!spec) return;
+  const w = spec.w * (helpUsed ? 0.5 : 1);
+  if(spec.a1 && spec.abA1){
+    const a1 = ensureA1();
+    const arr = a1.ab[spec.abA1] || [];
+    a1.ab[spec.abA1] = [...arr, [good ? 1 : 0, w]].slice(-AB_MAX);
+    return;
+  }
   if(!st.ab) st.ab = emptyAb();
   const arr = st.ab[spec.ab] || [];
-  const w = spec.w * (helpUsed ? 0.5 : 1);
   st.ab[spec.ab] = [...arr, [good ? 1 : 0, w]].slice(-AB_MAX);
 }
 
@@ -1606,7 +2510,7 @@ function findWeakestAbility(checkRunnable = true){
   if(scored.length < 2) return null;
   const maxS = Math.max(...scored.map(x => x.score));
   const pool = checkRunnable
-    ? scored.filter(x => Object.entries(ABDI).some(([ex, spec]) => spec.ab === x.id && canRunExercise(ex)))
+    ? scored.filter(x => Object.entries(ABDI).some(([ex, spec]) => !spec.a1 && spec.ab === x.id && canRunExercise(ex)))
     : scored;
   if(!pool.length) return null;
   pool.sort((a, b) => a.score - b.score);
@@ -1618,7 +2522,7 @@ function applyRinforza(planList, allowedTypes){
   const weakAb = findWeakestAbility(true);
   if(!weakAb || !planList.length) return planList;
   const cands = Object.entries(ABDI)
-    .filter(([ex, spec]) => spec.ab === weakAb && canRunExercise(ex) && (!allowedTypes || allowedTypes.includes(ex)))
+    .filter(([ex, spec]) => !spec.a1 && spec.ab === weakAb && canRunExercise(ex) && (!allowedTypes || allowedTypes.includes(ex)))
     .map(([ex]) => ex);
   if(!cands.length) return planList;
   cands.sort((a, b) => (memo.tipi[a] || 0) - (memo.tipi[b] || 0));
@@ -1809,7 +2713,7 @@ function choices(list, right, onPick, opts = {}){
 const LODI = ["Giusto.", "Bene così.", "Esatto.", "Centro."];
 const RITO = ["Non ancora.", "Ci sei quasi.", "Riproviamola al prossimo giro."];
 
-function done(good, gradedLetters, detail){
+function done(good, gradedLetters, detail, a1Meta){
   stopTimer();
   turnAnswered = true;
   round[idx] = good;
@@ -1818,6 +2722,11 @@ function done(good, gradedLetters, detail){
   if(curEx) recordAbility(curEx, good, helpUsedInTurn);
   gradedLetters.forEach(x => gradeLetter(x.l, x.good));
   gradedLetters.filter(x => x.l && !x.good).forEach(x => missed.push(x.l));
+  if(a1Meta){
+    const tappaId = roundContext && roundContext.tappaId ? roundContext.tappaId : a1Meta.tappaId;
+    gradeA1Item(a1Meta.key, good, tappaId);
+    if(!good && a1Meta.review) missedA1.push(a1Meta.review);
+  }
   st.days[today()] = (st.days[today()] || 0) + 1;
   save();
   header();
@@ -1844,11 +2753,25 @@ function done(good, gradedLetters, detail){
   if(detail.info) f.append(el("p", "kind", detail.info));
 
   const row = el("div", "row");
-  if(detail.speakText && voiceOk()){
-    const a = btn("🔊", "ico", () => speak(detail.speakText));
+  if(detail.speakSeq){
+    const a = btn("🔊", "ico", () => speakSequence(detail.speakSeq, 0.82));
+    a.title = "Ascolta tutto il dialogo";
+    a.setAttribute("aria-label", "Ascolta tutto il dialogo");
+    const sl = btn("🐢", "ico", () => speakSequence(detail.speakSeq, 0.65));
+    sl.title = "Ascolta lentamente";
+    sl.setAttribute("aria-label", "Ascolta tutto il dialogo lentamente");
+    row.append(a, sl);
+  } else if(detail.speakText && (detail.slowSpeak || voiceOk())){
+    const a = btn("🔊", "ico", () => speak(detail.speakText, 0.82));
     a.title = "Ascolta";
     a.setAttribute("aria-label", "Ascolta");
     row.append(a);
+    if(detail.slowSpeak){
+      const sl = btn("🐢", "ico", () => speak(detail.speakText, 0.65));
+      sl.title = "Ascolta lentamente";
+      sl.setAttribute("aria-label", "Ascolta lentamente");
+      row.append(sl);
+    }
   }
   const finishedByLives = giro && giro.vite && round.filter(x => x === false).length >= giro.vite;
   const isLast = idx >= N - 1 || finishedByLives;
@@ -2857,6 +3780,773 @@ const EX = {
         speakText: p.ar
       });
     }, { ar: true, words: true }), rev);
+  },
+
+  /* 25. A1 – Quale vocalizzazione è giusta */
+  qualeVocalizzazione(s){
+    const pool = DATI_M1.esercizi_pronti.quale_vocalizzazione;
+    const item = pickA1Item(pool, x => "qv:" + x.corretta);
+    s.append(el("p", "kind", "Quale vocalizzazione corrisponde a questa lettura?"));
+    s.append(el("p", "ask", item.tr + " – " + item.it));
+    if(voiceOk()) s.append(btn("▶ Ascolta la parola", "listen", () => speak(item.corretta)));
+    const opts = [item.corretta, ...item.distrattori].map(w => ({ val: w, label: w }));
+    s.append(choices(opts, item.corretta, g => {
+      done(g, [], {
+        ar: item.corretta,
+        title: item.tr + " – " + item.it,
+        info: "Controlla i segni delle vocali brevi, del sukūn e della shadda sulla forma corretta.",
+        speakText: item.corretta
+      }, {
+        key: "qv:" + item.corretta,
+        review: { ar: item.corretta, tr: item.tr, it: item.it }
+      });
+    }, { ar: true, words: true }));
+  },
+
+  /* 26. A1 – Coppia minima vocalica */
+  coppiaMinimaVocale(s){
+    const pool = DATI_M1.esercizi_pronti.coppie_minime_vocali;
+    const pair = pickA1Item(pool, x => "cm:" + x.scheletro);
+    const pickA = Math.random() < 0.5;
+    const target = pickA ? pair.a : pair.b;
+    const other = pickA ? pair.b : pair.a;
+
+    s.append(el("p", "kind", "Stesso scheletro consonantico, vocali diverse. Scegli la forma giusta:"));
+    const skel = el("p", "ar-skel", pair.scheletro);
+    skel.lang = "ar"; skel.dir = "rtl";
+    s.append(skel, el("p", "ask", "«" + target.it + "»"));
+    if(voiceOk()) s.append(btn("▶ Ascolta", "listen", () => speak(target.ar)));
+
+    const trBtn = btn("Mostra traslitterazione", "link", () => {
+      markHelpUsed();
+      trBtn.replaceWith(el("p", "note", "Traslitterazione: " + target.tr));
+    });
+
+    const opts = [
+      { val: pair.a.ar, label: pair.a.ar },
+      { val: pair.b.ar, label: pair.b.ar }
+    ];
+    s.append(choices(opts, target.ar, g => {
+      trBtn.remove();
+      done(g, [], {
+        ar: target.ar,
+        title: target.tr + " – " + target.it,
+        info: pair.nota + " · l'altra forma è " + other.ar + " (" + other.tr + " = " + other.it + ").",
+        speakText: target.ar
+      }, {
+        key: "cm:" + pair.scheletro,
+        review: { ar: target.ar, tr: target.tr, it: target.it }
+      });
+    }, { ar: true, words: true }), trBtn);
+  },
+
+  /* 27. A1 – Bivio finale: ة vs ه e ى vs ي */
+  bivioFinale(s){
+    const all = [
+      ...DATI_M1.esercizi_pronti.distinzione_ta_marbuta_vs_ha.map(x => Object.assign({ _pair: "th" }, x)),
+      ...DATI_M1.esercizi_pronti.distinzione_alif_maqsura_vs_ya.map(x => Object.assign({ _pair: "ay" }, x))
+    ];
+    const item = pickA1Item(all, x => "bf:" + x.ar);
+    const clusters = splitClusters(item.ar);
+    const bases = clusters.map(stripHarakat);
+    const lastIdx = clusters.length - 1;
+    const prevL = lastIdx > 0 ? LETTER_BY_CHAR[bases[lastIdx - 1]] : null;
+    const joinRight = !!(prevL && prevL.lega);
+
+    const pairChars = item._pair === "th" ? ["ة", "ه"] : ["ى", "ي"];
+    s.append(el("p", "kind", "Con quale lettera finisce questa parola? (" + pairChars[0] + " oppure " + pairChars[1] + ")"));
+
+    const wordEl = el("p", "ar-word");
+    wordEl.lang = "ar"; wordEl.dir = "rtl";
+    const beforeTxt = clusters.slice(0, lastIdx).join("") + (joinRight ? ZWJ : "");
+    if(beforeTxt) wordEl.append(document.createTextNode(beforeTxt));
+    wordEl.append(el("span", "gap-slot", "؟"));
+    s.append(wordEl, el("p", "ask", "«" + item.it + "»"));
+    if(voiceOk()) s.append(btn("▶ Ascolta", "listen", () => speak(item.ar)));
+
+    const trBtn = btn("Mostra traslitterazione", "link", () => {
+      markHelpUsed();
+      trBtn.replaceWith(el("p", "note", "Traslitterazione: " + item.tr));
+    });
+
+    const regole = {
+      "ة": "«ة» (tāʾ marbūṭa, con due puntini) si legge «-a» a fine parola.",
+      "ه": "«ه» finale (senza puntini) si pronuncia sempre «h» aspirata.",
+      "ى": "«ى» (alif maqṣūra, senza puntini) si legge «-ā» lunga a fine parola.",
+      "ي": "«ي» finale (con due puntini sotto) si legge «-ī» o «-y»."
+    };
+
+    const box = el("div", "bivio-opts");
+    shuffle(pairChars).forEach(ch => {
+      const label = joinRight ? ZWJ + ch : ch;
+      const b = btn(label, "ar", () => {
+        const good = ch === item.finale;
+        box.querySelectorAll("button").forEach(x => {
+          x.disabled = true;
+          if(x.dataset.val === item.finale){
+            x.classList.add("ok");
+            x.append(el("span", "mark ok", " ✓"));
+          }
+        });
+        if(!good){
+          b.classList.add("ko", "scossa");
+          b.append(el("span", "mark ko", " ✗"));
+        }
+        trBtn.remove();
+        done(good, [], {
+          arNode: buildHighlightedWord(item.ar, (_, i) => i === lastIdx),
+          title: item.tr + " – " + item.it,
+          info: regole[item.finale],
+          speakText: item.ar
+        }, {
+          key: "bf:" + item.ar,
+          review: { ar: item.ar, tr: item.tr, it: item.it }
+        });
+      });
+      b.dataset.val = ch;
+      b.lang = "ar"; b.dir = "rtl";
+      box.append(b);
+    });
+    s.append(box, trBtn);
+  },
+
+  /* 28. A1 – Sole o Luna (articolo ال: shadda sulle solari, sukūn sulle lunari) */
+  soleLuna(s){
+    const pacId = roundContext && roundContext.pacId;
+    const pacWords = pacId ? (DATI_M2_LESSICO.lessico_tematico[pacId] || []).filter(w => typeof w.solare === "boolean") : [];
+    const pool = pacWords.length >= 4
+      ? pacWords.map(w => ({
+          parola: w.ar,
+          con_al: buildConAl(w.ar, w.solare),
+          tr: w.tr,
+          it: w.it,
+          tipo: w.solare ? "solare" : "lunare"
+        }))
+      : DATI_M2_LESSICO.solare_o_lunare.map(x => ({
+          parola: x.parola,
+          con_al: x.con_al,
+          tr: x.tr_con_al,
+          it: x.it,
+          tipo: x.tipo
+        }));
+    const item = pickA1Item(pool, x => "sl:" + x.parola);
+    const firstCh = stripHarakat(item.parola)[0];
+
+    s.append(el("p", "kind", "Con l'articolo «ال», questa parola inizia con lettera solare o lunare?"));
+    appendA1ArabicWord(s, item.parola, null, "sl:" + item.parola);
+    s.append(el("p", "ask", "«" + item.it + "»"));
+    if(voiceOk()) s.append(btn("▶ Ascolta la parola", "listen", () => speak(item.parola)));
+
+    const trBtn = btn("Mostra traslitterazione", "link", () => {
+      markHelpUsed();
+      trBtn.replaceWith(el("p", "note", "Traslitterazione: " + item.tr));
+    });
+
+    const box = el("div", "choice-2");
+    const opts = [
+      { val: "solare", label: "☀️ Solare" },
+      { val: "lunare", label: "🌙 Lunare" }
+    ];
+    opts.forEach(o => {
+      const b = btn(o.label, "", () => {
+        const good = o.val === item.tipo;
+        box.querySelectorAll("button").forEach(x => {
+          x.disabled = true;
+          if(x.dataset.val === item.tipo){
+            x.classList.add("ok");
+            x.append(el("span", "mark ok", " ✓"));
+          }
+        });
+        if(!good){
+          b.classList.add("ko", "scossa");
+          b.append(el("span", "mark ko", " ✗"));
+        }
+        trBtn.remove();
+        if(voiceOk()) speak(item.con_al);
+        const why = item.tipo === "solare"
+          ? "La lettera iniziale «" + firstCh + "» è solare: la ل si assimila e prende la shadda (" + item.con_al + ")."
+          : "La lettera iniziale «" + firstCh + "» è lunare: la ل si pronuncia con sukūn (" + item.con_al + ").";
+        done(good, [], {
+          ar: item.con_al,
+          title: (item.tipo === "solare" ? "☀️ Solare" : "🌙 Lunare") + " · " + item.tr + " – " + item.it,
+          info: why,
+          speakText: item.con_al
+        }, {
+          key: "sl:" + item.parola,
+          review: { ar: item.con_al, tr: item.tr, it: item.it }
+        });
+      });
+      b.dataset.val = o.val;
+      box.append(b);
+    });
+    s.append(box, trBtn);
+  },
+
+  /* 29. A1 – Contrari (scelta multipla + variante Memory a 4 coppie) */
+  contrarioA1(s){
+    const useMemory = Math.random() < 0.35 && M2_CONTRARI_COPPIE.length >= 4;
+    if(useMemory){
+      const picked = shuffle(M2_CONTRARI_COPPIE).slice(0, 4);
+      const cards = shuffle(picked.flatMap(([a, b], i) => [
+        { pid: i, ar: a.ar, tr: a.tr, it: a.it, side: 0 },
+        { pid: i, ar: b.ar, tr: b.tr, it: b.it, side: 1 }
+      ]));
+      s.append(el("p", "kind", "Memory dei contrari: abbina le 4 coppie di aggettivi opposti."));
+      const grid = el("div", "mem");
+      const trBtn = btn("Mostra traslitterazione", "link", () => {
+        markHelpUsed();
+        grid.classList.add("show-tr");
+        trBtn.remove();
+      });
+
+      let first = null, lock = false, matched = 0, errs = 0;
+      const buttons = [];
+      cards.forEach((c, idxCard) => {
+        const b = btn("", "ar open", () => {
+          if(lock || b.disabled || b === first?.b) return;
+          b.classList.add("sel");
+          if(voiceOk()) speak(c.ar);
+          if(!first){
+            first = { b, c };
+            return;
+          }
+          const prev = first;
+          first = null;
+          if(prev.c.pid === c.pid && prev.c.side !== c.side){
+            prev.b.classList.remove("sel");
+            b.classList.remove("sel");
+            prev.b.classList.add("ok");
+            b.classList.add("ok");
+            prev.b.disabled = true;
+            b.disabled = true;
+            matched++;
+            if(matched === 4){
+              trBtn.remove();
+              const good = errs <= 2;
+              const summary = picked.map(([a, bb]) => a.ar + " ↔ " + bb.ar + " (" + a.it + "/" + bb.it + ")").join(" · ");
+              done(good, [], {
+                title: errs === 0 ? "Tutte e 4 le coppie senza errori." : "4 coppie abbinate con " + errs + (errs === 1 ? " errore." : " errori."),
+                info: summary
+              }, {
+                key: "ct:mem:" + picked.map(([a]) => a.ar).sort().join("+"),
+                review: { ar: picked[0][0].ar + " ↔ " + picked[0][1].ar, tr: picked[0][0].tr + " / " + picked[0][1].tr, it: picked[0][0].it + " ↔ " + picked[0][1].it }
+              });
+            }
+          } else {
+            errs++;
+            lock = true;
+            prev.b.classList.add("ko", "scossa");
+            b.classList.add("ko", "scossa");
+            setTimeout(() => {
+              prev.b.classList.remove("sel", "ko", "scossa");
+              b.classList.remove("sel", "ko", "scossa");
+              lock = false;
+            }, 650);
+          }
+        });
+        b.lang = "ar"; b.dir = "rtl";
+        b.append(document.createTextNode(c.ar), el("span", "mem-tr", c.tr + " · " + c.it));
+        buttons.push(b);
+        grid.append(b);
+      });
+      s.append(grid, trBtn);
+      return;
+    }
+
+    const pair = pickA1Item(M2_CONTRARI_COPPIE, ([a, b]) => "ct:" + a.ar + ":" + b.ar);
+    const flip = Math.random() < 0.5;
+    const ask = flip ? pair[0] : pair[1];
+    const ans = flip ? pair[1] : pair[0];
+    const allAgg = DATI_M2_LESSICO.lessico_tematico.aggettivi_base;
+    const dist = shuffle(allAgg.filter(x => x.ar !== ask.ar && x.ar !== ans.ar)).slice(0, 3);
+
+    s.append(el("p", "kind", "Qual è il contrario di questo aggettivo?"));
+    appendA1ArabicWord(s, ask.ar, ask.ar_senza_vocali, "ct:" + pair[0].ar + ":" + pair[1].ar);
+    s.append(el("p", "ask", "«" + ask.it + "»"));
+    if(voiceOk()) s.append(btn("▶ Ascolta", "listen", () => speak(ask.ar)));
+
+    const trBtn = btn("Mostra traslitterazione", "link", () => {
+      markHelpUsed();
+      trBtn.replaceWith(el("p", "note", "Traslitterazione: " + ask.tr));
+    });
+
+    const opts = [ans, ...dist].map(x => ({ val: x.ar, label: x.ar, tr: x.tr }));
+    s.append(choices(opts, ans.ar, g => {
+      trBtn.remove();
+      done(g, [], {
+        ar: ask.ar + " ↔ " + ans.ar,
+        title: ask.tr + " (" + ask.it + ") ↔ " + ans.tr + " (" + ans.it + ")",
+        info: "Coppia di aggettivi contrari di base.",
+        speakText: ans.ar
+      }, {
+        key: "ct:" + pair[0].ar + ":" + pair[1].ar,
+        review: { ar: ask.ar + " ↔ " + ans.ar, tr: ask.tr + " / " + ans.tr, it: ask.it + " ↔ " + ans.it }
+      });
+    }, { ar: true, words: true }), trBtn);
+  },
+
+  /* 30. A1 – Genere e accordo (maschile/femminile o trasformazione aggettivale) */
+  genereAccordo(s){
+    const pacId = roundContext && roundContext.pacId;
+    const aggList = DATI_M2_LESSICO.lessico_tematico.aggettivi_base.filter(x => !!x.femminile);
+    const nounsInPac = pacId
+      ? (DATI_M2_LESSICO.lessico_tematico[pacId] || []).filter(x => x.genere === "m" || x.genere === "f")
+      : M2_PAROLE_TUTTE.filter(x => x.genere === "m" || x.genere === "f");
+
+    const doAdjTransform = pacId === "aggettivi_base" || (!nounsInPac.length) || (Math.random() < 0.45);
+    if(doAdjTransform && aggList.length >= 4){
+      const adj = pickA1Item(aggList, x => "ga:adj:" + x.ar);
+      const others = shuffle(aggList.filter(x => x.ar !== adj.ar)).slice(0, 2);
+      const opts = [
+        { val: adj.femminile, label: adj.femminile },
+        { val: adj.ar, label: adj.ar },
+        { val: others[0].femminile, label: others[0].femminile },
+        { val: others[1].femminile, label: others[1].femminile }
+      ];
+
+      s.append(el("p", "kind", "Scegli la forma femminile di questo aggettivo:"));
+      const wEl = el("p", "ar-word", adj.ar);
+      wEl.lang = "ar"; wEl.dir = "rtl";
+      s.append(wEl, el("p", "ask", "«" + adj.it + "» (al femminile)"));
+      if(voiceOk()) s.append(btn("▶ Ascolta il maschile", "listen", () => speak(adj.ar)));
+
+      const trBtn = btn("Mostra traslitterazione", "link", () => {
+        markHelpUsed();
+        trBtn.replaceWith(el("p", "note", "Traslitterazione: " + adj.tr));
+      });
+
+      s.append(choices(opts, adj.femminile, g => {
+        trBtn.remove();
+        done(g, [], {
+          ar: adj.ar + " → " + adj.femminile,
+          title: adj.tr + " → femminile in «ة» (" + adj.it + ")",
+          info: "Per accordare un aggettivo al femminile si aggiunge «ة» (tāʾ marbūṭa) alla fine.",
+          speakText: adj.femminile
+        }, {
+          key: "ga:adj:" + adj.ar,
+          review: { ar: adj.femminile, tr: adj.tr + "a", it: adj.it + " (f.)" }
+        });
+      }, { ar: true, words: true }), trBtn);
+      return;
+    }
+
+    const noun = pickA1Item(nounsInPac, x => "ga:n:" + x.ar);
+    s.append(el("p", "kind", "Questo nome è maschile o femminile?"));
+    appendA1ArabicWord(s, noun.ar, noun.ar_senza_vocali, "ga:n:" + noun.ar);
+    s.append(el("p", "ask", "«" + noun.it + "»"));
+    if(voiceOk()) s.append(btn("▶ Ascolta", "listen", () => speak(noun.ar)));
+
+    const trBtn = btn("Mostra traslitterazione", "link", () => {
+      markHelpUsed();
+      trBtn.replaceWith(el("p", "note", "Traslitterazione: " + noun.tr));
+    });
+
+    const box = el("div", "choice-2");
+    const opts = [
+      { val: "m", label: "Maschile (m.)" },
+      { val: "f", label: "Femminile (f.)" }
+    ];
+    opts.forEach(o => {
+      const b = btn(o.label, "", () => {
+        const good = o.val === noun.genere;
+        box.querySelectorAll("button").forEach(x => {
+          x.disabled = true;
+          if(x.dataset.val === noun.genere){
+            x.classList.add("ok");
+            x.append(el("span", "mark ok", " ✓"));
+          }
+        });
+        if(!good){
+          b.classList.add("ko", "scossa");
+          b.append(el("span", "mark ko", " ✗"));
+        }
+        trBtn.remove();
+        const endsTa = stripHarakat(noun.ar).endsWith("ة");
+        const why = noun.genere === "f"
+          ? (endsTa ? "«" + noun.ar + "» termina in «ة» (tāʾ marbūṭa): è femminile." : "«" + noun.ar + "» è femminile anche senza «ة» finale.")
+          : "«" + noun.ar + "» è un nome maschile.";
+        done(good, [], {
+          ar: noun.ar,
+          title: noun.tr + " – " + noun.it + " (" + (noun.genere === "f" ? "femminile" : "maschile") + ")",
+          info: why,
+          speakText: noun.ar
+        }, {
+          key: "ga:n:" + noun.ar,
+          review: { ar: noun.ar, tr: noun.tr, it: noun.it + " (" + noun.genere + ".)" }
+        });
+      });
+      b.dataset.val = o.val;
+      box.append(b);
+    });
+    s.append(box, trBtn);
+  },
+
+  /* 31. A1 – Numeri arabi ٠–٢٠ e micro-somme flash */
+  numeriArabi(s){
+    const sub = rnd(3);
+    if(sub === 2){
+      /* Micro-somma flash (a + b <= 20) */
+      const a = 1 + rnd(10);
+      const b = 1 + rnd(Math.min(10, 20 - a));
+      const sum = a + b;
+      const na = M2_NUMERI_BY_VAL[a];
+      const nb = M2_NUMERI_BY_VAL[b];
+      const nSum = M2_NUMERI_BY_VAL[sum];
+      const dist = shuffle(M2_NUMERI.filter(x => x.valore !== sum && Math.abs(x.valore - sum) <= 5)).slice(0, 3);
+
+      s.append(el("p", "kind", "Micro-somma flash con le cifre arabe:"));
+      s.append(el("p", "math-expr", na.cifra_ar + " + " + nb.cifra_ar + " = ؟"));
+      const opts = [nSum, ...dist].map(x => ({ val: String(x.valore), label: x.cifra_ar }));
+      s.append(choices(opts, String(sum), g => {
+        done(g, [], {
+          ar: nSum.cifra_ar + " · " + nSum.ar,
+          title: a + " + " + b + " = " + sum + " (" + nSum.tr + " – " + nSum.it + ")",
+          info: na.cifra_ar + " (" + a + ") + " + nb.cifra_ar + " (" + b + ") = " + nSum.cifra_ar + " (" + sum + ").",
+          speakText: nSum.ar
+        }, {
+          key: "num:" + sum,
+          review: { ar: nSum.cifra_ar + " " + nSum.ar, tr: nSum.tr, it: String(sum) + " (" + nSum.it + ")" }
+        });
+      }, { ar: true }));
+      return;
+    }
+
+    const num = pickA1Item(M2_NUMERI, x => "num:" + x.valore);
+    const dist = shuffle(M2_NUMERI.filter(x => x.valore !== num.valore)).slice(0, 3);
+    if(sub === 0){
+      /* Cifra araba -> numero occidentale + parola italiana */
+      s.append(el("p", "kind", "A quale numero corrisponde questa cifra araba?"));
+      const box = el("div", "ar-box", num.cifra_ar);
+      box.lang = "ar";
+      s.append(box);
+      const opts = [num, ...dist].map(x => ({ val: String(x.valore), label: x.valore + " – " + x.it }));
+      s.append(choices(opts, String(num.valore), g => {
+        done(g, [], {
+          ar: num.cifra_ar + " · " + num.ar,
+          title: num.valore + " – " + num.it + " (" + num.tr + ")",
+          info: "Le cifre arabe orientali si leggono da sinistra a destra (es. ١٢ = 12).",
+          speakText: num.ar
+        }, {
+          key: "num:" + num.valore,
+          review: { ar: num.cifra_ar + " " + num.ar, tr: num.tr, it: num.valore + " (" + num.it + ")" }
+        });
+      }));
+    } else {
+      /* Parola araba -> cifra araba */
+      s.append(el("p", "kind", "Quale cifra araba corrisponde a questa parola?"));
+      const wEl = el("p", "ar-word", num.ar);
+      wEl.lang = "ar"; wEl.dir = "rtl";
+      s.append(wEl);
+      if(voiceOk()) s.append(btn("▶ Ascolta il numero", "listen", () => speak(num.ar)));
+      const trBtn = btn("Mostra traslitterazione", "link", () => {
+        markHelpUsed();
+        trBtn.replaceWith(el("p", "note", "Traslitterazione: " + num.tr));
+      });
+      const opts = [num, ...dist].map(x => ({ val: String(x.valore), label: x.cifra_ar }));
+      s.append(choices(opts, String(num.valore), g => {
+        trBtn.remove();
+        done(g, [], {
+          ar: num.cifra_ar + " · " + num.ar,
+          title: num.valore + " – " + num.it + " (" + num.tr + ")",
+          info: "Cifra araba orientale: " + num.cifra_ar + ".",
+          speakText: num.ar
+        }, {
+          key: "num:" + num.valore,
+          review: { ar: num.cifra_ar + " " + num.ar, tr: num.tr, it: num.valore + " (" + num.it + ")" }
+        });
+      }, { ar: true }), trBtn);
+    }
+  },
+
+  /* 32. A1 – Intruso tematico (3 parole della stessa categoria + 1 intruso) */
+  intrusoTematico(s){
+    const pacId = roundContext && roundContext.pacId;
+    const mainPac = (pacId && M2_PACCHETTO_BY_ID[pacId]) ? M2_PACCHETTO_BY_ID[pacId] : caso(M2_PACCHETTI);
+    const mainWords = DATI_M2_LESSICO.lessico_tematico[mainPac.id] || [];
+    const othersPac = shuffle(M2_PACCHETTI.filter(p => p.id !== mainPac.id));
+    const intrPac = othersPac[0];
+    const intrWords = DATI_M2_LESSICO.lessico_tematico[intrPac.id] || [];
+
+    const three = shuffle(mainWords).slice(0, 3);
+    const intruder = pickA1Item(intrWords, x => "intr:" + x.ar);
+
+    s.append(el("p", "kind", "Trova l'intruso: quale parola NON appartiene al gruppo «" + mainPac.titolo + "»?"));
+    const opts = [intruder, ...three].map(w => ({ val: w.ar, label: w.ar, tr: w.tr }));
+    s.append(choices(opts, intruder.ar, g => {
+      done(g, [], {
+        ar: intruder.ar,
+        title: intruder.tr + " – " + intruder.it,
+        info: "«" + intruder.ar + "» (" + intruder.it + ") appartiene a «" + intrPac.titolo + "», non a «" + mainPac.titolo + "».",
+        speakText: intruder.ar
+      }, {
+        key: "intr:" + intruder.ar,
+        review: { ar: intruder.ar, tr: intruder.tr, it: intruder.it + " (" + intrPac.titolo + ")" }
+      });
+    }, { ar: true, words: true }));
+  },
+
+  /* 33. A1 – Vocabolo A1 (parola araba <-> significato nel pacchetto) */
+  vocaboloA1(s){
+    const pacId = roundContext && roundContext.pacId;
+    const pool = pacId ? (DATI_M2_LESSICO.lessico_tematico[pacId] || M2_PAROLE_TUTTE) : M2_PAROLE_TUTTE;
+    const w = pickA1Item(pool, x => "voc:" + x.ar);
+    const distPool = pool.length >= 4 ? pool : M2_PAROLE_TUTTE;
+    const dist = shuffle(distPool.filter(x => x.ar !== w.ar && !meaningsOverlap(x.it, w.it))).slice(0, 3);
+    const toItalian = Math.random() < 0.5;
+
+    if(toItalian){
+      s.append(el("p", "kind", "Che cosa significa questa parola?"));
+      appendA1ArabicWord(s, w.ar, w.ar_senza_vocali, "voc:" + w.ar);
+      if(voiceOk()) s.append(btn("▶ Ascolta", "listen", () => speak(w.ar)));
+      const trBtn = btn("Mostra traslitterazione", "link", () => {
+        markHelpUsed();
+        trBtn.replaceWith(el("p", "note", "Traslitterazione: " + w.tr));
+      });
+      const opts = [w, ...dist].map(x => ({ val: x.ar, label: x.it }));
+      s.append(choices(opts, w.ar, g => {
+        trBtn.remove();
+        done(g, [], {
+          ar: w.ar,
+          title: w.tr + " – " + w.it,
+          info: w.genere ? ("Genere: " + (w.genere === "f" ? "femminile" : "maschile") + (typeof w.solare === "boolean" ? (w.solare ? " · ☀️ solare" : " · 🌙 lunare") : "")) : "",
+          speakText: w.ar
+        }, {
+          key: "voc:" + w.ar,
+          review: { ar: w.ar, tr: w.tr, it: w.it }
+        });
+      }), trBtn);
+    } else {
+      s.append(el("p", "kind", "Quale parola araba significa:"));
+      s.append(el("p", "ask", "«" + w.it + "»"));
+      const opts = [w, ...dist].map(x => ({ val: x.ar, label: x.ar, tr: x.tr }));
+      s.append(choices(opts, w.ar, g => {
+        done(g, [], {
+          ar: w.ar,
+          title: w.tr + " – " + w.it,
+          info: w.genere ? ("Genere: " + (w.genere === "f" ? "femminile" : "maschile") + (typeof w.solare === "boolean" ? (w.solare ? " · ☀️ solare" : " · 🌙 lunare") : "")) : "",
+          speakText: w.ar
+        }, {
+          key: "voc:" + w.ar,
+          review: { ar: w.ar, tr: w.tr, it: w.it }
+        });
+      }, { ar: true, words: true }));
+    }
+  },
+
+  /* 34. A1 – Costruisci la frase con tessere RTL + 1-2 distrattori */
+  costruisciFrase(s){
+    const tappaId = roundContext && roundContext.tappaId;
+    let pool = M3_FRASI_TESSERE;
+    if(tappaId === "m3_articolo"){
+      const sub = pool.filter(f => /al|solare|lunare|accordo/.test(f.struttura || ""));
+      if(sub.length >= 3) pool = sub;
+    } else if(tappaId === "m3_dimostrativi"){
+      const sub = pool.filter(f => /dimostrativo|possessivo|possesso/.test(f.struttura || ""));
+      if(sub.length >= 3) pool = sub;
+    } else if(tappaId === "m3_frasi"){
+      const sub = pool.filter(f => /interrogativo|negazione|pronome|presentazione|provenienza|nominale/.test(f.struttura || ""));
+      if(sub.length >= 3) pool = sub;
+    }
+    const fr = pickA1Item(pool, x => "cf:" + x.id);
+    const target = fr.tessere;
+    const hideVow = shouldHideVowelsA1("cf:" + fr.id);
+    const distCount = target.length <= 2 ? 2 : 1;
+    const distTiles = shuffle(M3_TUTTE_TESSERE.filter(t => !target.includes(t))).slice(0, distCount);
+    const allTiles = shuffle([...target, ...distTiles].map((txt, i) => ({ id: i, txt, disp: hideVow ? stripHarakat(txt) : txt })));
+
+    s.append(el("p", "kind", "Componi la frase in arabo toccando le tessere (da destra a sinistra). C'è qualche intruso:"));
+    s.append(el("p", "ask", "«" + fr.it + "»"));
+    if(hideVow){
+      s.append(el("p", "tashkil-hint", "Modalità senza vocali attiva su questa frase consolidata."));
+    }
+    s.append(makeAudioPair(fr.ar, "Ascolta la frase"));
+
+    const trBtn = btn("Mostra traslitterazione", "link", () => {
+      markHelpUsed();
+      trBtn.replaceWith(el("p", "note", "Traslitterazione: " + fr.tr));
+    });
+
+    const ansBox = el("div", "answer-box phrase-box");
+    ansBox.lang = "ar"; ansBox.dir = "rtl";
+    ansBox.setAttribute("aria-label", "Frase composta finora");
+
+    const tilesBox = el("div", "tiles-ar phrase-tiles");
+    const placed = [];
+    const tileBtnById = new Map();
+
+    const actRow = el("div", "due");
+    const clearBtn = btn("Cancella", "sm", () => {
+      placed.length = 0;
+      tileBtnById.forEach(b => { b.disabled = false; b.style.visibility = "visible"; });
+      renderPlaced();
+    });
+    const checkBtn = btn("Controlla", "main sm", () => {
+      const built = placed.map(x => x.txt).join(" ");
+      const good = built === target.join(" ");
+      tileBtnById.forEach(b => { b.disabled = true; });
+      ansBox.querySelectorAll("button").forEach(b => { b.disabled = true; });
+      clearBtn.disabled = true;
+      checkBtn.disabled = true;
+      trBtn.remove();
+      done(good, [], {
+        ar: fr.ar,
+        title: fr.tr + " – " + fr.it,
+        info: good ? "Ordine delle parole corretto (da destra a sinistra)." : "Ordine giusto: " + target.join(" "),
+        speakText: fr.ar,
+        slowSpeak: true
+      }, {
+        key: "cf:" + fr.id,
+        review: { ar: fr.ar, tr: fr.tr, it: fr.it }
+      });
+    });
+    actRow.append(clearBtn, checkBtn);
+
+    function renderPlaced(){
+      ansBox.replaceChildren();
+      if(!placed.length){
+        ansBox.append(el("span", "kind", "Tocca le tessere qui sotto…"));
+      } else {
+        placed.forEach((item, pos) => {
+          const pb = btn(item.disp || item.txt, "placed-tile", () => {
+            placed.splice(pos, 1);
+            const srcBtn = tileBtnById.get(item.id);
+            if(srcBtn){ srcBtn.disabled = false; srcBtn.style.visibility = "visible"; }
+            renderPlaced();
+          });
+          pb.lang = "ar"; pb.dir = "rtl";
+          pb.setAttribute("aria-label", "Rimuovi " + item.txt);
+          ansBox.append(pb);
+        });
+      }
+      clearBtn.disabled = placed.length === 0;
+      checkBtn.disabled = placed.length === 0;
+    }
+
+    allTiles.forEach(item => {
+      const tb = btn(item.disp || item.txt, "ar", () => {
+        tb.disabled = true;
+        tb.style.visibility = "hidden";
+        placed.push(item);
+        renderPlaced();
+      });
+      tb.lang = "ar"; tb.dir = "rtl";
+      tileBtnById.set(item.id, tb);
+      tilesBox.append(tb);
+    });
+    renderPlaced();
+    s.append(ansBox, tilesBox, actRow, trBtn);
+  },
+
+  /* 35. A1 – Cloze mirato con feedback esplicativo di 1 riga */
+  clozeA1(s){
+    const tappaId = roundContext && roundContext.tappaId;
+    let pool = DATI_M2_FRASI.cloze;
+    if(tappaId === "m3_articolo"){
+      const sub = pool.filter(c => /كَبِيرَةٌ|جَدِيدٌ|عَلَى/.test(c.corretta));
+      if(sub.length >= 2) pool = sub;
+    } else if(tappaId === "m3_dimostrativi"){
+      const sub = pool.filter(c => /هَذِهِ|هَذَا|مَدْرَسَتِي/.test(c.corretta));
+      if(sub.length >= 2) pool = sub;
+    } else if(tappaId === "m3_frasi"){
+      const sub = pool.filter(c => /لَيْسَتْ|لَيْسَ|أَيْنَ|مَنْ/.test(c.corretta));
+      if(sub.length >= 2) pool = sub;
+    }
+    const item = pickA1Item(pool, x => "clz:" + x.frase + ":" + x.corretta);
+    const fullAr = item.frase.replace("___", item.corretta).replace(/\s*\([^)]*\)/, "");
+
+    s.append(el("p", "kind", "Completa la frase scegliendo la parola giusta:"));
+    const parts = item.frase.split("___");
+    const wEl = el("p", "ar-word");
+    wEl.lang = "ar"; wEl.dir = "rtl";
+    if(parts[0]) wEl.append(document.createTextNode(parts[0]));
+    wEl.append(el("span", "gap-slot", "؟"));
+    if(parts[1]) wEl.append(document.createTextNode(parts[1]));
+    s.append(wEl, el("p", "ask", "«" + item.it + "»"));
+
+    const whyMap = {
+      "كَبِيرَةٌ": "«الْغُرْفَةُ» è femminile in «ة», quindi l'aggettivo prende «ة»: كَبِيرَةٌ.",
+      "جَدِيدٌ": "«الْبَيْتُ» è maschile, quindi l'aggettivo resta al maschile: جَدِيدٌ.",
+      "هَذِهِ": "«أُخْتِي» (mia sorella) è femminile: si usa il dimostrativo femminile هَذِهِ.",
+      "هَذَا": "«بَيْتِي» (casa mia) è maschile: si usa il dimostrativo maschile هَذَا.",
+      "لَيْسَتْ": "«الْمَدْرَسَةُ» è femminile: la negazione nominale si accorda in لَيْسَتْ.",
+      "لَيْسَ": "«الْمَطْعَمُ» è maschile: la negazione nominale resta al maschile لَيْسَ.",
+      "أَيْنَ": "Per chiedere «dove?» si usa l'interrogativo أَيْنَ.",
+      "مَنْ": "Per chiedere «chi?» riferito a persone si usa مَنْ (مَا è per le cose).",
+      "عَلَى": "«sul tavolo» si traduce con la preposizione عَلَى (su, sopra).",
+      "مَدْرَسَتِي": "Con il suffisso «ـي» (mio/mia) la «ة» di مَدْرَسَة si apre in «ت» e cade l'articolo: مَدْرَسَتِي."
+    };
+
+    const opts = [item.corretta, ...item.distrattori].map(w => ({ val: w, label: w }));
+    s.append(choices(opts, item.corretta, g => {
+      const hiNode = document.createDocumentFragment();
+      if(parts[0]) hiNode.append(document.createTextNode(parts[0]));
+      const hl = el("span", "hl", item.corretta);
+      hiNode.append(hl);
+      if(parts[1]) hiNode.append(document.createTextNode(parts[1].replace(/\s*\([^)]*\)/, "")));
+      done(g, [], {
+        arNode: hiNode,
+        title: item.it,
+        info: whyMap[item.corretta] || ("La forma corretta è «" + item.corretta + "»."),
+        speakText: fullAr,
+        slowSpeak: true
+      }, {
+        key: "clz:" + item.corretta + ":" + item.frase,
+        review: { ar: fullAr, tr: item.corretta, it: item.it }
+      });
+    }, { ar: true, words: true }));
+  },
+
+  /* 36. A1 – Rispondi al mini-dialogo */
+  rispondiDialogo(s){
+    const dlgs = DATI_M2_FRASI.mini_dialoghi;
+    const dlg = pickA1Item(dlgs, x => "dlg:" + x.id);
+    const bA = dlg.battute[0];
+    const bB = dlg.battute[1];
+    const dist = shuffle(dlgs.filter(x => x.id !== dlg.id).map(x => x.battute[1])).slice(0, 2);
+
+    s.append(el("p", "kind", "🗣️ " + dlg.titolo + " · Ascolta A e scegli la risposta giusta di B:"));
+    appendA1ArabicWord(s, bA.ar, null, "dlg:" + dlg.id);
+    s.append(el("p", "ask", "A: «" + bA.it + "»"));
+    s.append(makeAudioPair(bA.ar, "Ascolta A"));
+
+    const trBtn = btn("Mostra traslitterazione", "link", () => {
+      markHelpUsed();
+      trBtn.replaceWith(el("p", "note", "Traslitterazione A: " + bA.tr));
+    });
+
+    const optsBox = el("div", "opts");
+    shuffle([bB, ...dist]).forEach(opt => {
+      const b = btn(opt.ar, "dlg-opt", () => {
+        const good = opt.ar === bB.ar;
+        optsBox.querySelectorAll("button").forEach(x => {
+          x.disabled = true;
+          if(x.dataset.val === bB.ar){
+            x.classList.add("ok");
+            x.append(el("span", "mark ok", " ✓"));
+          }
+        });
+        if(!good){
+          b.classList.add("ko", "scossa");
+          b.append(el("span", "mark ko", " ✗"));
+        }
+        trBtn.remove();
+
+        const dlgSummary = dlg.battute.map(bt => bt.chi + ": " + bt.ar + " (" + bt.tr + " – " + bt.it + ")").join(" · ");
+        done(good, [], {
+          ar: bB.ar,
+          title: "B: " + bB.tr + " – " + bB.it,
+          info: "Dialogo completo (" + dlg.titolo + "): " + dlgSummary,
+          speakSeq: dlg.battute.map(bt => bt.ar)
+        }, {
+          key: "dlg:" + dlg.id,
+          review: { ar: bB.ar, tr: bB.tr, it: bB.it }
+        });
+      });
+      b.dataset.val = opt.ar;
+      b.lang = "ar"; b.dir = "rtl";
+      optsBox.append(b);
+    });
+    s.append(optsBox, trBtn);
   }
 };
 
@@ -2929,7 +4619,7 @@ const GIRI = {
     nome: "Di tutto un po'",
     ic: "🎲",
     n: 8,
-    tipi: Object.keys(EX)
+    tipi: EX_PRE_A1()
   }),
   fulmine: () => ({
     nome: "Lampo: rispondi in 8 secondi",
@@ -2943,7 +4633,7 @@ const GIRI = {
     ic: "❤️",
     n: 12,
     vite: 3,
-    tipi: Object.keys(EX).filter(t => t !== "trovaCoppia" && t !== "traccia")
+    tipi: EX_PRE_A1().filter(t => t !== "trovaCoppia" && t !== "traccia")
   }),
   mani: () => ({
     nome: "Con le mani",
@@ -3019,6 +4709,47 @@ function buildExerciseList(candidateTypes, count){
   return lista;
 }
 
+/* ---- giri a tema livello A1 (rotazione senza ripetizioni recenti) ---- */
+const GIRI_A1 = {
+  soleVocali: {
+    nome: "Sole, luna e vocali",
+    ic: "☀️🌙",
+    n: 6,
+    tipi: ["soleLuna", "qualeVocalizzazione", "coppiaMinimaVocale", "bivioFinale"]
+  },
+  frasiDialoghi: {
+    nome: "Frasi e dialoghi",
+    ic: "💬",
+    n: 6,
+    tipi: ["costruisciFrase", "clozeA1", "rispondiDialogo"]
+  },
+  contrariGeneri: {
+    nome: "Contrari e generi",
+    ic: "⚖️",
+    n: 6,
+    tipi: ["contrarioA1", "genereAccordo", "vocaboloA1", "intrusoTematico"]
+  },
+  numeriTempo: {
+    nome: "Numeri e tempo",
+    ic: "🔢",
+    n: 6,
+    pacId: "tempo_base",
+    tipi: ["numeriArabi", "vocaboloA1", "intrusoTematico"]
+  }
+};
+
+function capCostruisciFrase(lista, fallbackTypes){
+  const alt = fallbackTypes.filter(t => t !== "costruisciFrase");
+  let count = 0;
+  return lista.map(t => {
+    if(t === "costruisciFrase"){
+      count++;
+      if(count > 2 && alt.length) return caso(alt);
+    }
+    return t;
+  });
+}
+
 /* ---- avvio giro ---- */
 function startRound(opts){
   $("btnMap").hidden = false;
@@ -3028,7 +4759,72 @@ function startRound(opts){
 
   let allowedTypes = null;
   const seen = seenLetters();
-  if(opts.mode === "intro"){
+  if(opts.mode === "m1_tappa"){
+    const tappa = M1_TAPPA_BY_ID[opts.tappaId] || M1_TAPPE[0];
+    giro = {
+      nome: "A1 · " + tappa.titolo,
+      ic: "🔤",
+      n: 6,
+      isA1: true
+    };
+    allowedTypes = tappa.tipi;
+    const lista = buildExerciseList(tappa.tipi, 6);
+    plan = lista.map(t => ({ t }));
+  } else if(opts.mode === "m2_pacchetto"){
+    const pac = M2_PACCHETTO_BY_ID[opts.pacId] || M2_PACCHETTI[0];
+    roundContext = Object.assign({}, opts, { tappaId: "m2_" + pac.id });
+    giro = {
+      nome: "A1 · " + pac.titolo,
+      ic: pac.ic,
+      n: 6,
+      isA1: true
+    };
+    allowedTypes = pac.tipi;
+    const lista = buildExerciseList(pac.tipi, 6);
+    plan = lista.map(t => ({ t }));
+  } else if(opts.mode === "m3_tappa"){
+    const tappa = M3_TAPPA_BY_ID[opts.tappaId] || M3_TAPPE[0];
+    roundContext = Object.assign({}, opts, { tappaId: tappa.id });
+    giro = {
+      nome: "A1 · " + tappa.titolo,
+      ic: tappa.ic,
+      n: tappa.n || 6,
+      isA1: true
+    };
+    allowedTypes = tappa.tipi;
+    const lista = capCostruisciFrase(buildExerciseList(tappa.tipi, tappa.n || 6), tappa.tipi);
+    plan = lista.map(t => ({ t }));
+  } else if(opts.mode === "a1_tema"){
+    const g = GIRI_A1[opts.temaKey] || GIRI_A1.soleVocali;
+    roundContext = Object.assign({}, opts, g.pacId ? { pacId: g.pacId } : {});
+    giro = {
+      nome: "A1 · " + g.nome,
+      ic: g.ic,
+      n: g.n,
+      isA1: true
+    };
+    allowedTypes = g.tipi;
+    const lista = capCostruisciFrase(buildExerciseList(g.tipi, g.n), g.tipi);
+    plan = lista.map(t => ({ t }));
+  } else if(opts.mode === "m1_surprise"){
+    const recenti = memo.giriA1 || [];
+    const keys = Object.keys(GIRI_A1);
+    const liberi = shuffle(keys.filter(k => !recenti.includes(k)));
+    const chosenKey = liberi.length ? liberi[0] : caso(keys);
+    memo.giriA1 = [...recenti, chosenKey].slice(-3);
+    keep();
+    const g = GIRI_A1[chosenKey];
+    roundContext = Object.assign({}, opts, g.pacId ? { pacId: g.pacId } : {});
+    giro = {
+      nome: "Sorpresa A1 · " + g.nome,
+      ic: g.ic,
+      n: g.n,
+      isA1: true
+    };
+    allowedTypes = g.tipi;
+    const lista = capCostruisciFrase(buildExerciseList(g.tipi, g.n), g.tipi);
+    plan = lista.map(t => ({ t }));
+  } else if(opts.mode === "intro"){
     currentPool = groupLetters(opts.group);
     currentFallbackPool = seen.length ? seen : currentPool;
     giro = {
@@ -3046,7 +4842,7 @@ function startRound(opts){
       ic: "📘",
       n: 8
     };
-    allowedTypes = Object.keys(EX);
+    allowedTypes = EX_PRE_A1();
     const lista = buildExerciseList(allowedTypes, 8);
     plan = lista.map(t => ({ t }));
   } else {
@@ -3068,14 +4864,20 @@ function startRound(opts){
     plan = lista.map(t => ({ t }));
   }
 
-  if(opts.mode !== "intro") plan = applyRinforza(plan, allowedTypes);
+  if(giro.isA1){
+    plan = applyRinforzaA1(plan, allowedTypes);
+    plan = capCostruisciFrase(plan.map(p => p.t), allowedTypes || []).map((t, i) => ({ t, rinforza: plan[i].rinforza }));
+  } else if(opts.mode !== "intro"){
+    plan = applyRinforza(plan, allowedTypes);
+  }
   N = plan.length;
   round = [];
   idx = 0;
   missed = [];
+  missedA1 = [];
   used = new Set();
   fulmini = 0;
-  roundStartSnap = snapshotLevels();
+  roundStartSnap = giro.isA1 ? snapshotLevelsA1() : snapshotLevels();
   applyAspetto(pickNextAspetto());
   next();
 }
@@ -3099,7 +4901,8 @@ function next(){
   const vite = giro.vite ? "  " + "❤️".repeat(Math.max(0, giro.vite - round.filter(x => x === false).length)) : "";
   const chipEl = el("p", "chip", giro.ic + " " + giro.nome + vite);
   if(plan[idx] && plan[idx].rinforza){
-    chipEl.append(el("span", "rinf-tag", "· 🎯 Rinforzo: " + AB_LABEL[plan[idx].rinforza]));
+    const rLabel = giro && giro.isA1 ? AB_A1_LABEL[plan[idx].rinforza] : AB_LABEL[plan[idx].rinforza];
+    chipEl.append(el("span", "rinf-tag", "· 🎯 Rinforzo: " + (rLabel || plan[idx].rinforza)));
   }
   s.append(chipEl);
   helpUsedInTurn = false;
@@ -3120,8 +4923,9 @@ function formatDeltaSpan(before, after){
 
 function showSummary(s){
   const okCount = round.filter(x => x === true).length;
-  const endSnap = snapshotLevels();
-  if(endSnap.overall !== null){
+  const isA1Round = !!(giro && giro.isA1);
+  const endSnap = isA1Round ? null : snapshotLevels();
+  if(!isA1Round && endSnap.overall !== null){
     st.storiaLivello = [...(st.storiaLivello || []), { d: today(), v: endSnap.overall }].slice(-30);
     save();
   }
@@ -3131,7 +4935,7 @@ function showSummary(s){
   if(giro.vite) s.append(el("p", "ask", "Domande raggiunte: " + N + "."));
   s.append(el("p", "ask", okCount + " su " + N + " giuste."));
 
-  if(endSnap.overall !== null){
+  if(!isA1Round && endSnap.overall !== null){
     const dBox = el("div", "delta-box");
     const dMain = el("div", "delta-main");
     const leftTxt = el("span", "", "Livello attuale: " + endSnap.overall + " / 100");
@@ -3152,7 +4956,7 @@ function showSummary(s){
     s.append(dBox);
   }
 
-  if(newlyUnlockedGroup && GRUPPI_ATTIVI.has(newlyUnlockedGroup)){
+  if(!isA1Round && newlyUnlockedGroup && GRUPPI_ATTIVI.has(newlyUnlockedGroup)){
     const gNext = newlyUnlockedGroup;
     const box = el("div", "fb");
     box.append(
@@ -3161,6 +4965,100 @@ function showSummary(s){
       btn("Inizia il gruppo " + gNext, "main sm", () => showIntro(gNext, 0))
     );
     s.append(box);
+  } else if(!isA1Round && newlyUnlockedGroup === 8){
+    const box = el("div", "fb");
+    box.append(
+      el("p", "fb-title", "✓ Gruppo 7 acquisito · Alfabeto completato"),
+      el("p", "", "Tutte le 28 lettere sono sbloccate. Puoi passare al livello A1 per iniziare da vocali, segni e parole intere."),
+      btn("Passa al livello A1", "main sm", () => setLivelloAttivo("a1"))
+    );
+    s.append(box);
+  }
+
+  if(isA1Round){
+    const endSnapA1 = snapshotLevelsA1();
+    if(endSnapA1.overall !== null){
+      const a1 = ensureA1();
+      a1.storiaLivello = [...(a1.storiaLivello || []), { d: today(), v: endSnapA1.overall }].slice(-30);
+      save();
+
+      const dBox = el("div", "delta-box");
+      const dMain = el("div", "delta-main");
+      dMain.append(
+        el("span", "", "Livello A1 attuale: " + endSnapA1.overall + " / 100"),
+        formatDeltaSpan(roundStartSnap ? roundStartSnap.overall : null, endSnapA1.overall)
+      );
+      dBox.append(dMain);
+      const pills = el("div", "delta-list");
+      AB_A1_IDS.forEach(id => {
+        const bef = roundStartSnap ? roundStartSnap.ab[id] : null;
+        const aft = endSnapA1.ab[id];
+        if(aft !== null && (bef === null || aft !== bef)){
+          const pill = el("span", "delta-pill");
+          pill.append(document.createTextNode(AB_A1_LABEL[id] + ": " + aft + " "), formatDeltaSpan(bef, aft));
+          pills.append(pill);
+        }
+      });
+      if(pills.childNodes.length) dBox.append(pills);
+      s.append(dBox);
+    }
+
+    const uniqA1 = [...new Map(missedA1.map(x => [x.ar, x])).values()];
+    if(uniqA1.length){
+      s.append(el("p", "kind", "Da rivedere (torneranno più spesso nei prossimi giri):"));
+      const u = el("ul", "rev");
+      uniqA1.forEach(w => {
+        const li = el("li");
+        const a = el("span", "rev-ar", w.ar);
+        a.lang = "ar"; a.dir = "rtl";
+        const tx = el("div", "rev-txt");
+        tx.append(el("strong", "", w.tr), document.createTextNode(" – " + w.it));
+        li.append(a, tx);
+        if(voiceOk()){
+          const sp = btn("🔊", "sm", () => speak(w.ar));
+          sp.setAttribute("aria-label", "Ascolta " + w.tr);
+          li.append(sp);
+        }
+        u.append(li);
+      });
+      s.append(u);
+    }
+
+    /* Cartolina «Frase utile del giorno» estratta senza ripetizioni da frasi_nominali */
+    const frase = deck("FRASE_GIORNO_A1", DATI_M2_FRASI.frasi_nominali);
+    if(frase){
+      const podCard = el("div", "card pod-card");
+      const podHead = el("div", "pod-head");
+      podHead.append(el("span", "pod-title", "✨ Frase utile del giorno"));
+      const aud = el("div", "due");
+      aud.style.marginTop = "0";
+      const spN = btn("🔊", "sm", () => speak(frase.ar, 0.82));
+      spN.setAttribute("aria-label", "Ascolta la frase");
+      spN.title = "Ascolta";
+      const spS = btn("🐢", "sm", () => speak(frase.ar, 0.65));
+      spS.setAttribute("aria-label", "Ascolta lentamente");
+      spS.title = "Ascolta lentamente";
+      aud.append(spN, spS);
+      podHead.append(aud);
+      podCard.append(podHead);
+
+      const wEl = el("p", "pod-word", frase.ar);
+      wEl.lang = "ar"; wEl.dir = "rtl";
+      podCard.append(wEl);
+      const metaEl = el("p", "pod-meta");
+      metaEl.append(el("strong", "", frase.tr), document.createTextNode(" – " + frase.it));
+      podCard.append(metaEl);
+      s.append(podCard);
+    }
+
+    s.append(btn("Un altro giro", "main", () => startRound(roundContext)));
+    const actions = el("div", "due");
+    actions.append(
+      btn("📊 Livello", "", () => showLivello("a1")),
+      btn("Mappa A1", "", showMap)
+    );
+    s.append(actions);
+    return;
   }
 
   const uniqMissed = [...new Map(missed.map(l => [l.ar, l])).values()];
@@ -3282,7 +5180,7 @@ function buildSparklineSvg(points){
   return svg;
 }
 
-function showLivello(){
+function showLivello(tab){
   if(canSpeak) speechSynthesis.cancel();
   stopTimer();
   $("btnMap").hidden = false;
@@ -3290,13 +5188,29 @@ function showLivello(){
   $("sync").textContent = "";
   applyAspetto(ASPETTO_DEFAULT);
 
+  const activeTab = (tab === "a1" || tab === "preA1")
+    ? tab
+    : (st.livelloAttivo === "a1" ? "a1" : "preA1");
+  const isA1 = activeTab === "a1";
+
   const s = $("stage");
   s.replaceChildren();
   window.scrollTo(0, 0);
 
-  s.append(el("p", "chip", "📊 Quadro del livello"));
+  s.append(el("p", "chip", "📊 Quadro del livello · " + (isA1 ? "A1" : "Pre-A1")));
 
-  const overall = calcOverallLevel();
+  const tabs = el("div", "lvl-tabs");
+  tabs.setAttribute("role", "tablist");
+  const tPre = btn("Pre-A1 · Alfabeto", "", () => showLivello("preA1"));
+  tPre.setAttribute("role", "tab");
+  tPre.setAttribute("aria-selected", isA1 ? "false" : "true");
+  const tA1 = btn("A1 · Vocali, lessico e frasi", "", () => showLivello("a1"));
+  tA1.setAttribute("role", "tab");
+  tA1.setAttribute("aria-selected", isA1 ? "true" : "false");
+  tabs.append(tPre, tA1);
+  s.append(tabs);
+
+  const overall = isA1 ? calcOverallLevelA1() : calcOverallLevel();
   const tNum = dayNum(today());
   const activeDays21 = Object.keys(st.days).filter(d => tNum - dayNum(d) < 21 && st.days[d] >= 5).length;
 
@@ -3307,7 +5221,7 @@ function showLivello(){
     k.append(el("span", "val", val), el("span", "lbl", lbl));
     kpiGrid.append(k);
   };
-  addKpi(overall !== null ? overall + "/100" : "—", "Livello");
+  addKpi(overall !== null ? overall + "/100" : "—", isA1 ? "Livello A1" : "Livello Pre-A1");
   addKpi(activeDays21 + "/21", "Giorni attivi");
   addKpi(fmtTempo(st.tempo), "Tempo attivo");
   kpiCard.append(kpiGrid);
@@ -3316,8 +5230,8 @@ function showLivello(){
 
   /* Sparkline SVG inline */
   const sparkCard = el("div", "card");
-  sparkCard.append(el("h2", "", "Andamento del livello"));
-  const pts = st.storiaLivello || [];
+  sparkCard.append(el("h2", "", isA1 ? "Andamento livello A1" : "Andamento livello Pre-A1"));
+  const pts = isA1 ? (ensureA1().storiaLivello || []) : (st.storiaLivello || []);
   if(pts.length >= 2){
     sparkCard.append(buildSparklineSvg(pts));
     sparkCard.append(el("p", "ab-meta", "Ultimi " + pts.length + " giri registrati (scala 0–100)."));
@@ -3354,17 +5268,24 @@ function showLivello(){
   dCard.append(chart, axis, el("p", "ab-meta", "Le colonne piene indicano i giorni con almeno 5 risposte."));
   s.append(dCard);
 
-  /* Tabella delle 5 abilità */
+  /* Tabella delle 5 abilità (Pre-A1 oppure A1) */
   const abCard = el("div", "card");
-  abCard.append(el("h2", "", "Le cinque abilità"));
-  const prevFallback = currentFallbackPool;
-  if(!currentFallbackPool.length) currentFallbackPool = seenLetters();
-  const weakAb = findWeakestAbility(true);
-  currentFallbackPool = prevFallback;
+  abCard.append(el("h2", "", isA1 ? "Le cinque abilità A1" : "Le cinque abilità Pre-A1"));
+  let weakAb = null;
+  if(isA1){
+    weakAb = findWeakestAbilityA1();
+  } else {
+    const prevFallback = currentFallbackPool;
+    if(!currentFallbackPool.length) currentFallbackPool = seenLetters();
+    weakAb = findWeakestAbility(true);
+    currentFallbackPool = prevFallback;
+  }
   const abList = el("div", "ab-list");
-  ABILITA.forEach(a => {
-    const arr = (st.ab && st.ab[a.id]) || [];
-    const sc = calcAbScore(a.id);
+  const abDefs = isA1 ? ABILITA_A1 : ABILITA;
+  const abStore = isA1 ? (ensureA1().ab || {}) : (st.ab || {});
+  abDefs.forEach(a => {
+    const arr = abStore[a.id] || [];
+    const sc = isA1 ? calcAbA1Score(a.id) : calcAbScore(a.id);
     const row = el("div", "ab-row");
     const head = el("div", "ab-head");
     const nameEl = el("span", "ab-name", a.nome);
@@ -3382,7 +5303,7 @@ function showLivello(){
     row.append(track);
 
     const metaTxt = sc !== null
-      ? "Ultime " + arr.length + " risposte (finestra di " + AB_MAX + ", peso ridotto se usi un aiuto)."
+      ? "Ultime " + arr.length + " risposte (finestra di " + AB_MAX + ", decadimento 0,95, peso ridotto se usi un aiuto)."
       : "Servono " + (AB_MIN - arr.length) + (AB_MIN - arr.length === 1 ? " altra risposta" : " altre risposte") + " per mostrare il punteggio (" + arr.length + "/" + AB_MIN + ").";
     row.append(el("p", "ab-meta", metaTxt));
     abList.append(row);
@@ -3494,6 +5415,587 @@ function showIntro(groupNum, letterIdx){
   s.append(nav);
 }
 
+/* ---- schede flash Modulo 1 (livello A1) ---- */
+function showIntroM1(tappaId, cardIdx){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  $("btnMap").hidden = false;
+  $("sync").textContent = "";
+
+  const tappa = M1_TAPPA_BY_ID[tappaId] || M1_TAPPE[0];
+  const ids = tappa.schede;
+  const item = M1_SCHEDA_BY_ID[ids[cardIdx]];
+  if(!item){ showMap(); return; }
+
+  const b = $("bar");
+  b.hidden = false;
+  b.replaceChildren(...ids.map((_, i) =>
+    el("i", i < cardIdx ? "ok" : i === cardIdx ? "now" : "")
+  ));
+
+  const s = $("stage");
+  s.replaceChildren();
+  window.scrollTo(0, 0);
+
+  s.append(el("p", "chip", "Tappa " + tappa.num + " · scheda " + (cardIdx + 1) + " di " + ids.length));
+
+  const card = el("div", "card");
+  const top = el("div", "intro-top");
+  const glyphTxt = item._kind === "segno" ? ("ـ" + item.segno) : item.ar;
+  const glyph = el("div", "intro-glyph", glyphTxt);
+  glyph.lang = "ar"; glyph.dir = "rtl";
+
+  const info = el("div", "intro-info");
+  info.append(el("p", "intro-name", item.nome));
+  if(item.ar_nome){
+    const arN = el("p", "kind", item.ar_nome);
+    arN.lang = "ar"; arN.dir = "rtl";
+    info.append(arN);
+  }
+  info.append(el("p", "", item.suono));
+  if(item._kind === "segno" && item.posizione){
+    info.append(el("span", "pill", item.posizione));
+  } else if(item._kind === "carattere"){
+    info.append(el("span", "pill " + (item.lega ? "join" : "nojoin"),
+      item.lega ? "Si lega a sinistra" : "Non si lega a sinistra"));
+  }
+  top.append(glyph, info);
+  card.append(top);
+
+  if(item.regola_breve){
+    const tip = el("div", "tip-box");
+    tip.append(el("strong", "", "Regola: "), document.createTextNode(item.regola_breve));
+    card.append(tip);
+  }
+  if(item.confronto){
+    const cmp = el("div", "tip-box");
+    cmp.append(el("strong", "", "Attenzione: "), document.createTextNode(item.confronto));
+    card.append(cmp);
+  }
+
+  if(Array.isArray(item.esempi) && item.esempi.length){
+    card.append(el("p", "kind", "Tre esempi con audio:"));
+    const ul = el("ul", "word-list");
+    item.esempi.forEach(p => {
+      const li = el("li");
+      const wSpan = el("span", "word-ar", p.ar);
+      wSpan.lang = "ar"; wSpan.dir = "rtl";
+      const meta = el("div", "word-meta");
+      meta.append(el("strong", "", p.tr), document.createTextNode(" – " + p.it));
+      li.append(wSpan, meta);
+      if(voiceOk()){
+        const sp = btn("🔊", "sm", () => speak(p.ar));
+        sp.setAttribute("aria-label", "Ascolta " + p.tr);
+        li.append(sp);
+      }
+      ul.append(li);
+    });
+    card.append(ul);
+  }
+  s.append(card);
+
+  const nav = el("div", "due");
+  if(cardIdx > 0){
+    nav.append(btn("← Precedente", "", () => showIntroM1(tappa.id, cardIdx - 1)));
+  }
+  if(cardIdx < ids.length - 1){
+    nav.append(btn("Prossima scheda →", "main", () => showIntroM1(tappa.id, cardIdx + 1)));
+  } else {
+    const ts = m1TappaState(tappa.id);
+    const label = ts.visto ? "Allenati su questa tappa" : "Inizia il giro di pratica";
+    nav.append(btn(label, "main", () => {
+      ts.visto = true;
+      save();
+      startRound({ mode: "m1_tappa", tappaId: tappa.id });
+    }));
+  }
+  s.append(nav);
+}
+
+/* ---- anteprima scorribile pacchetto Modulo 2 (5 parole per pagina) ---- */
+function showPreviewM2(pacId, pageIdx){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  $("btnMap").hidden = false;
+  $("sync").textContent = "";
+
+  const pac = M2_PACCHETTO_BY_ID[pacId] || M2_PACCHETTI[0];
+  const words = DATI_M2_LESSICO.lessico_tematico[pac.id] || [];
+  const perPage = 5;
+  const totalPages = Math.max(1, Math.ceil(words.length / perPage));
+  const pIdx = Math.max(0, Math.min(totalPages - 1, pageIdx || 0));
+  const slice = words.slice(pIdx * perPage, (pIdx + 1) * perPage);
+
+  const b = $("bar");
+  b.hidden = false;
+  b.replaceChildren(...Array.from({ length: totalPages }, (_, i) =>
+    el("i", i < pIdx ? "ok" : i === pIdx ? "now" : "")
+  ));
+
+  const s = $("stage");
+  s.replaceChildren();
+  window.scrollTo(0, 0);
+
+  s.append(el("p", "chip", pac.ic + " " + pac.titolo + " · pagina " + (pIdx + 1) + " di " + totalPages));
+
+  const card = el("div", "card");
+  card.append(el("p", "kind", "Guarda e ascolta " + slice.length + " parole prima di iniziare il giro:"));
+
+  const ul = el("ul", "word-list");
+  slice.forEach(w => {
+    const li = el("li");
+    const arTxt = w.cifra_ar ? (w.cifra_ar + " · " + w.ar) : w.ar;
+    const wSpan = el("span", "word-ar", arTxt);
+    wSpan.lang = "ar"; wSpan.dir = "rtl";
+
+    const meta = el("div", "word-meta");
+    meta.append(el("strong", "", w.tr), document.createTextNode(" – " + w.it));
+    if(w.genere){
+      meta.append(el("span", "m2-tag", w.genere === "f" ? "f." : "m."));
+    }
+    if(typeof w.solare === "boolean"){
+      meta.append(el("span", "m2-tag", w.solare ? "☀️ solare" : "🌙 lunare"));
+    }
+    if(w.femminile){
+      const fTag = el("span", "m2-tag", "f. " + w.femminile);
+      fTag.lang = "ar";
+      meta.append(fTag);
+    }
+    if(w.contrario){
+      const cTag = el("span", "m2-tag", "↔ " + w.contrario);
+      cTag.lang = "ar";
+      meta.append(cTag);
+    }
+
+    li.append(wSpan, meta);
+    if(voiceOk()){
+      const sp = btn("🔊", "sm", () => speak(w.ar));
+      sp.setAttribute("aria-label", "Ascolta " + w.tr);
+      li.append(sp);
+    }
+    ul.append(li);
+  });
+  card.append(ul);
+  s.append(card);
+
+  const nav = el("div", "due");
+  if(pIdx > 0){
+    nav.append(btn("← Precedenti", "", () => showPreviewM2(pac.id, pIdx - 1)));
+  }
+  if(pIdx < totalPages - 1){
+    nav.append(btn("Successive →", "main", () => showPreviewM2(pac.id, pIdx + 1)));
+  } else {
+    nav.append(btn("Inizia il giro di pratica", "main", () => {
+      const ts = m1TappaState("m2_" + pac.id);
+      ts.visto = true;
+      save();
+      startRound({ mode: "m2_pacchetto", pacId: pac.id });
+    }));
+  }
+  s.append(nav);
+
+  if(pIdx < totalPages - 1){
+    s.append(btn("Salta l'anteprima e allenati subito", "link", () => {
+      const ts = m1TappaState("m2_" + pac.id);
+      ts.visto = true;
+      save();
+      startRound({ mode: "m2_pacchetto", pacId: pac.id });
+    }));
+  }
+}
+
+/* ---- schede regola flash Modulo 2 Frasi e dialoghi (Corsia 3) ---- */
+function showIntroM3(tappaId, cardIdx){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  $("btnMap").hidden = false;
+  $("sync").textContent = "";
+
+  const tappa = M3_TAPPA_BY_ID[tappaId] || M3_TAPPE[0];
+  const keys = tappa.gramKeys || [];
+  const s = $("stage");
+  s.replaceChildren();
+  window.scrollTo(0, 0);
+
+  /* Tappa 4 (Mini-dialoghi): scheda introduttiva con un dialogo d'esempio + avvio giro */
+  if(!keys.length){
+    const b = $("bar");
+    b.hidden = false;
+    b.replaceChildren(el("i", "now"));
+    s.append(el("p", "chip", tappa.ic + " " + tappa.titolo));
+    const card = el("div", "card");
+    card.append(el("h2", "", "Come funzionano i mini-dialoghi"));
+    const tip = el("div", "tip-box");
+    tip.append(el("strong", "", "Regola: "), document.createTextNode("Ascolta la battuta di A a velocità normale (🔊) o lenta (🐢), scegli la risposta più naturale di B e poi riascolta l'intero scambio."));
+    card.append(tip);
+
+    const exDlg = DATI_M2_FRASI.mini_dialoghi[0];
+    if(exDlg){
+      card.append(el("p", "kind", "Esempio · " + exDlg.titolo + ":"));
+      const ul = el("ul", "dlg-lines");
+      exDlg.battute.forEach(bt => {
+        const li = el("li");
+        const arP = el("p", "dlg-ar", bt.chi + ": " + bt.ar);
+        arP.lang = "ar"; arP.dir = "rtl";
+        li.append(arP, el("p", "dlg-meta", bt.tr + " – " + bt.it));
+        ul.append(li);
+      });
+      card.append(ul);
+      const ap = el("div", "audio-pair");
+      ap.append(
+        btn("🔊 Ascolta esempio", "", () => speakSequence(exDlg.battute.map(bt => bt.ar), 0.82)),
+        btn("🐢 Lento", "", () => speakSequence(exDlg.battute.map(bt => bt.ar), 0.65))
+      );
+      card.append(ap);
+    }
+    s.append(card);
+    s.append(btn("Inizia il giro di pratica", "main", () => {
+      const ts = m1TappaState(tappa.id);
+      ts.visto = true;
+      save();
+      startRound({ mode: "m3_tappa", tappaId: tappa.id });
+    }));
+    return;
+  }
+
+  const idxCard = Math.max(0, Math.min(keys.length - 1, cardIdx || 0));
+  const gram = DATI_M2_FRASI.grammatica[keys[idxCard]];
+  if(!gram){ showMap(); return; }
+
+  const b = $("bar");
+  b.hidden = false;
+  b.replaceChildren(...keys.map((_, i) =>
+    el("i", i < idxCard ? "ok" : i === idxCard ? "now" : "")
+  ));
+
+  s.append(el("p", "chip", tappa.ic + " " + tappa.titolo + " · regola " + (idxCard + 1) + " di " + keys.length));
+
+  const card = el("div", "card");
+  card.append(el("h2", "", gram.titolo));
+  const tip = el("div", "tip-box");
+  tip.append(el("strong", "", "Regola: "), document.createTextNode(gram.regola));
+  card.append(tip);
+
+  const items = gram.esempi || gram.elementi || [];
+  if(items.length){
+    card.append(el("p", "kind", "Esempi con audio:"));
+    const ul = el("ul", "word-list");
+    items.slice(0, 6).forEach(it => {
+      const li = el("li");
+      const arTxt = it.con_al || it.ar || it.suffisso || "";
+      const speakTxt = it.con_al || it.ar || (it.esempio_m ? it.esempio_m.split(" ")[0] : "");
+      const wSpan = el("span", "word-ar", arTxt);
+      wSpan.lang = "ar"; wSpan.dir = "rtl";
+
+      const meta = el("div", "word-meta");
+      const trTxt = it.tr || "";
+      const itTxt = it.it || "";
+      meta.append(el("strong", "", trTxt), document.createTextNode(itTxt ? " – " + itTxt : ""));
+      if(it.esempio_m){
+        meta.append(el("span", "m2-tag", it.esempio_m));
+      }
+      if(it.esempio_f){
+        meta.append(el("span", "m2-tag", it.esempio_f));
+      }
+      if(it.tipo){
+        meta.append(el("span", "m2-tag", it.tipo === "solare" ? "☀️ solare" : "🌙 lunare"));
+      }
+      li.append(wSpan, meta);
+      if(speakTxt){
+        const sp = btn("🔊", "sm", () => speak(speakTxt, 0.82));
+        sp.setAttribute("aria-label", "Ascolta " + trTxt);
+        li.append(sp);
+      }
+      ul.append(li);
+    });
+    card.append(ul);
+  }
+  s.append(card);
+
+  const nav = el("div", "due");
+  if(idxCard > 0){
+    nav.append(btn("← Precedente", "", () => showIntroM3(tappa.id, idxCard - 1)));
+  }
+  if(idxCard < keys.length - 1){
+    nav.append(btn("Prossima regola →", "main", () => showIntroM3(tappa.id, idxCard + 1)));
+  } else {
+    nav.append(btn("Inizia il giro di pratica", "main", () => {
+      const ts = m1TappaState(tappa.id);
+      ts.visto = true;
+      save();
+      startRound({ mode: "m3_tappa", tappaId: tappa.id });
+    }));
+  }
+  s.append(nav);
+}
+
+/* ---- mappa livello A1 ---- */
+function showMapA1(){
+  const s = $("stage");
+
+  const g7Acq = !!groupState(7).acquisito;
+  if(!g7Acq && !st.avvisoA1Chiuso){
+    const banner = el("div", "a1-banner");
+    banner.setAttribute("role", "note");
+    banner.append(el("p", "", "In A1 trovi parole e frasi intere. Puoi tornare a Pre-A1 in qualsiasi momento."));
+    const closeBtn = btn("✕", "", () => {
+      st.avvisoA1Chiuso = true;
+      save();
+      banner.remove();
+    });
+    closeBtn.setAttribute("aria-label", "Chiudi avviso");
+    banner.append(closeBtn);
+    s.append(banner);
+  }
+
+  const hero = el("div", "hero");
+  hero.append(
+    el("h2", "", "Livello A1 · Vocali, parole e frasi"),
+    el("p", "", "Ogni giro a sorpresa ruota tra i 4 temi A1 e rinforza l'abilità più debole."),
+    btn("🎲 Allenamento A1 a sorpresa", "main", () => startRound({ mode: "m1_surprise" }))
+  );
+
+  const themeGrid = el("div", "theme-giri");
+  Object.entries(GIRI_A1).forEach(([key, g]) => {
+    themeGrid.append(btn(g.ic + " " + g.nome, "", () => startRound({ mode: "a1_tema", temaKey: key })));
+  });
+  hero.append(themeGrid);
+
+  const a1State = ensureA1();
+  const vowLbl = el("label", "vow-toggle");
+  const vowChk = document.createElement("input");
+  vowChk.type = "checkbox";
+  vowChk.checked = !!a1State.nascondiVocali;
+  vowChk.onchange = () => {
+    a1State.nascondiVocali = vowChk.checked;
+    save();
+  };
+  vowLbl.append(vowChk, el("span", "", "Nascondi vocali sulle parole e frasi consolidate (scatola SRS ≥ 2; tocca per rivederle)"));
+  hero.append(vowLbl);
+  s.append(hero);
+
+  /* Corsia 1: Ponte – Vocali e segni (Modulo 1) */
+  const lane1 = el("div", "lane-head");
+  lane1.append(
+    el("h2", "", "1. Ponte – Vocali e segni"),
+    el("span", "badge now", "Consigliata per iniziare")
+  );
+  s.append(lane1);
+
+  const list1 = el("div", "map-list");
+  M1_TAPPE.forEach(tappa => {
+    const ts = m1TappaState(tappa.id);
+    const stats = m1TappaStats(tappa.id);
+
+    const card = el("div", "grp");
+    const head = el("div", "grp-head");
+    head.append(el("span", "grp-title", "Tappa " + tappa.num + " · " + tappa.titolo));
+    let badgeTxt = "Pronta", badgeCls = "badge now";
+    if(stats.acquisito){
+      badgeTxt = "✓ Acquisita";
+      badgeCls = "badge ok";
+    } else if(ts.visto){
+      badgeTxt = "In corso";
+    }
+    head.append(el("span", badgeCls, badgeTxt));
+    card.append(head);
+
+    const symRow = el("div", "grp-letters", tappa.simboli);
+    symRow.lang = "ar"; symRow.dir = "rtl";
+    card.append(symRow);
+
+    card.append(el("p", "grp-prog", tappa.desc));
+    const progTxt = stats.acquisito
+      ? "Soglia superata (" + stats.pct + "% sulle ultime " + stats.camp + " risposte)."
+      : "Obiettivo: " + M1_SOGLIA_PCT + "% su almeno " + M1_SOGLIA_RISP + " risposte · finora " + stats.tot + (stats.tot === 1 ? " risposta" : " risposte") + (stats.camp ? " (" + stats.pct + "%)" : "") + ".";
+    card.append(el("p", "grp-prog", progTxt));
+
+    const pctBar = stats.acquisito ? 100 : Math.min(100, Math.round(Math.min(stats.tot, M1_SOGLIA_RISP) / M1_SOGLIA_RISP * 100));
+    const track = el("div", "prog-track");
+    const fill = el("div", "prog-fill");
+    fill.style.width = pctBar + "%";
+    track.append(fill);
+    card.append(track);
+
+    const act = el("div", "grp-actions");
+    if(!ts.visto){
+      act.append(
+        btn("Guarda le schede", "main sm", () => showIntroM1(tappa.id, 0)),
+        btn("Allenati subito", "sm", () => {
+          ts.visto = true;
+          save();
+          startRound({ mode: "m1_tappa", tappaId: tappa.id });
+        })
+      );
+    } else {
+      act.append(
+        btn("Allenati", "main sm", () => startRound({ mode: "m1_tappa", tappaId: tappa.id })),
+        btn("Rivedi schede", "sm", () => showIntroM1(tappa.id, 0))
+      );
+    }
+    card.append(act);
+    list1.append(card);
+  });
+  s.append(list1);
+
+  /* Corsia 2: Vocaboli A1 (9 pacchetti tematici, 157 parole) */
+  const lane2 = el("div", "lane-head");
+  lane2.append(el("h2", "", "2. Vocaboli A1"), el("span", "badge now", "9 pacchetti · 157 parole"));
+  s.append(lane2);
+
+  const list2 = el("div", "map-list");
+  M2_PACCHETTI.forEach(pac => {
+    const words = DATI_M2_LESSICO.lessico_tematico[pac.id] || [];
+    const tappaKey = "m2_" + pac.id;
+    const ts = m1TappaState(tappaKey);
+    const stats = m1TappaStats(tappaKey);
+
+    const card = el("div", "grp");
+    const head = el("div", "grp-head");
+    head.append(el("span", "grp-title", pac.ic + " " + pac.titolo + " (" + words.length + ")"));
+    let badgeTxt = "Pronto", badgeCls = "badge now";
+    if(stats.acquisito){
+      badgeTxt = "✓ Acquisito";
+      badgeCls = "badge ok";
+    } else if(ts.visto){
+      badgeTxt = "In corso";
+    }
+    head.append(el("span", badgeCls, badgeTxt));
+    card.append(head);
+
+    const sampleTxt = words.slice(0, 4).map(w => w.cifra_ar ? w.cifra_ar : w.ar).join("  ");
+    const symRow = el("div", "grp-letters", sampleTxt);
+    symRow.lang = "ar"; symRow.dir = "rtl";
+    card.append(symRow);
+
+    const progTxt = stats.acquisito
+      ? "Soglia superata (" + stats.pct + "% sulle ultime " + stats.camp + " risposte)."
+      : "Obiettivo: " + M1_SOGLIA_PCT + "% su almeno " + M1_SOGLIA_RISP + " risposte · finora " + stats.tot + (stats.tot === 1 ? " risposta" : " risposte") + (stats.camp ? " (" + stats.pct + "%)" : "") + ".";
+    card.append(el("p", "grp-prog", progTxt));
+
+    const pctBar = stats.acquisito ? 100 : Math.min(100, Math.round(Math.min(stats.tot, M1_SOGLIA_RISP) / M1_SOGLIA_RISP * 100));
+    const track = el("div", "prog-track");
+    const fill = el("div", "prog-fill");
+    fill.style.width = pctBar + "%";
+    track.append(fill);
+    card.append(track);
+
+    const act = el("div", "grp-actions");
+    if(!ts.visto){
+      act.append(
+        btn("Anteprima parole", "main sm", () => showPreviewM2(pac.id, 0)),
+        btn("Allenati subito", "sm", () => {
+          ts.visto = true;
+          save();
+          startRound({ mode: "m2_pacchetto", pacId: pac.id });
+        })
+      );
+    } else {
+      act.append(
+        btn("Allenati", "main sm", () => startRound({ mode: "m2_pacchetto", pacId: pac.id })),
+        btn("Rivedi parole", "sm", () => showPreviewM2(pac.id, 0))
+      );
+    }
+    card.append(act);
+    list2.append(card);
+  });
+  s.append(list2);
+
+  /* Corsia 3: Frasi e dialoghi A1 (4 micro-tappe progressive) */
+  const lane3 = el("div", "lane-head");
+  lane3.append(el("h2", "", "3. Frasi e dialoghi A1"), el("span", "badge now", "4 tappe · 52 frasi"));
+  s.append(lane3);
+
+  const list3 = el("div", "map-list");
+  M3_TAPPE.forEach(tappa => {
+    const ts = m1TappaState(tappa.id);
+    const stats = m1TappaStats(tappa.id);
+
+    const card = el("div", "grp");
+    const head = el("div", "grp-head");
+    head.append(el("span", "grp-title", tappa.ic + " Tappa " + tappa.num + " · " + tappa.titolo));
+    let badgeTxt = "Pronta", badgeCls = "badge now";
+    if(stats.acquisito){
+      badgeTxt = "✓ Acquisita";
+      badgeCls = "badge ok";
+    } else if(ts.visto){
+      badgeTxt = "In corso";
+    }
+    head.append(el("span", badgeCls, badgeTxt));
+    card.append(head);
+
+    const symRow = el("div", "grp-letters", tappa.simboli);
+    symRow.lang = "ar"; symRow.dir = "rtl";
+    card.append(symRow);
+
+    card.append(el("p", "grp-prog", tappa.desc));
+    const progTxt = stats.acquisito
+      ? "Soglia superata (" + stats.pct + "% sulle ultime " + stats.camp + " risposte)."
+      : "Obiettivo: " + M1_SOGLIA_PCT + "% su almeno " + M1_SOGLIA_RISP + " risposte · finora " + stats.tot + (stats.tot === 1 ? " risposta" : " risposte") + (stats.camp ? " (" + stats.pct + "%)" : "") + ".";
+    card.append(el("p", "grp-prog", progTxt));
+
+    const pctBar = stats.acquisito ? 100 : Math.min(100, Math.round(Math.min(stats.tot, M1_SOGLIA_RISP) / M1_SOGLIA_RISP * 100));
+    const track = el("div", "prog-track");
+    const fill = el("div", "prog-fill");
+    fill.style.width = pctBar + "%";
+    track.append(fill);
+    card.append(track);
+
+    const act = el("div", "grp-actions");
+    if(!ts.visto){
+      act.append(
+        btn("Regola e pratica", "main sm", () => showIntroM3(tappa.id, 0)),
+        btn("Allenati subito", "sm", () => {
+          ts.visto = true;
+          save();
+          startRound({ mode: "m3_tappa", tappaId: tappa.id });
+        })
+      );
+    } else {
+      act.append(
+        btn("Allenati", "main sm", () => startRound({ mode: "m3_tappa", tappaId: tappa.id })),
+        btn("Rivedi regola", "sm", () => showIntroM3(tappa.id, 0))
+      );
+    }
+    card.append(act);
+    list3.append(card);
+  });
+  s.append(list3);
+
+  appendMapFooterUtils(s);
+}
+
+function appendMapFooterUtils(s){
+  const utils = el("div", "util-row");
+  utils.append(
+    btn("📊 Livello", "sm", showLivello),
+    btn("Esporta progressi", "sm", exportProgress),
+    btn("Importa progressi", "sm", () => $("importFile").click())
+  );
+  s.append(utils);
+
+  const resetBox = el("details", "reset-box");
+  const resetSum = document.createElement("summary");
+  resetSum.textContent = "Azzera progressi";
+  const resetInfo = el("p", "", "Cancella gruppi acquisiti, progressi A1, giorni e punteggi delle abilità salvati in questo browser. Prima puoi fare una copia con «Esporta progressi».");
+  const resetActions = el("div", "due");
+  const showResetStep1 = () => {
+    resetActions.replaceChildren(
+      btn("Azzera tutto", "sm danger", () => {
+        resetActions.replaceChildren(
+          btn("Conferma azzeramento", "sm danger", resetProgress),
+          btn("Annulla", "sm", () => { resetBox.open = false; showResetStep1(); })
+        );
+      }),
+      btn("Annulla", "sm", () => { resetBox.open = false; })
+    );
+  };
+  resetBox.addEventListener("toggle", () => { if(!resetBox.open) showResetStep1(); });
+  showResetStep1();
+  resetBox.append(resetSum, resetInfo, resetActions);
+  s.append(resetBox);
+}
+
 /* ---- mappa dei 7 gruppi ---- */
 function showMap(){
   if(canSpeak) speechSynthesis.cancel();
@@ -3501,14 +6003,19 @@ function showMap(){
   $("btnMap").hidden = true;
   $("bar").hidden = true;
   applyAspetto(ASPETTO_DEFAULT);
+  updateLevelSwitch();
 
   const s = $("stage");
   s.replaceChildren();
   window.scrollTo(0, 0);
 
+  if(st.livelloAttivo === "a1"){
+    showMapA1();
+    return;
+  }
+
   const seen = seenLetters();
   const how = el("details", "how");
-  how.open = !seen.length;
   how.append(el("summary", "", "Come funziona"));
   const hl = el("ul");
   [
@@ -3605,13 +6112,23 @@ function showMap(){
   }
   s.append(list);
 
-  const utils = el("div", "util-row");
-  utils.append(
-    btn("📊 Livello", "sm", showLivello),
-    btn("Esporta progressi", "sm", exportProgress),
-    btn("Importa progressi", "sm", () => $("importFile").click())
-  );
-  s.append(utils);
+  appendMapFooterUtils(s);
+}
+
+function resetProgress(){
+  st = { lettere: {}, gruppi: {}, days: {}, ab: emptyAb(), storiaLivello: [], tempo: 0, livelloAttivo: "preA1", avvisoA1Chiuso: false, a1: emptyA1() };
+  memo = { mazzi: {}, tipi: {}, giro: 0, giri: [], giriA1: [] };
+  aspettoMemo = { recenti: [], last: { shape: null, bg: null, bar: null, box: null } };
+  activeAspetto = ASPETTO_DEFAULT;
+  try{
+    localStorage.removeItem(KEY_STATO);
+    localStorage.removeItem(KEY_MAZZI);
+    localStorage.removeItem(KEY_ASPETTO);
+  }catch(e){}
+  updateLevelSwitch();
+  header();
+  showMap();
+  $("sync").textContent = "✓ Progressi azzerati.";
 }
 
 /* ---- esporta / importa progressi ---- */
@@ -3658,6 +6175,7 @@ $("importFile").addEventListener("change", async ev => {
     save();
     keep();
     if(data.tema === "light" || data.tema === "dark" || data.tema === "auto") applyTheme(data.tema);
+    updateLevelSwitch();
     header();
     showMap();
     $("sync").textContent = "✓ Progressi importati.";
@@ -3689,7 +6207,9 @@ setInterval(() => {
 
 /* ---- avvio ---- */
 $("btnMap").onclick = showMap;
-$("btnLivello").onclick = showLivello;
+$("btnLivello").onclick = () => showLivello();
+$("btnLvlPreA1").onclick = () => setLivelloAttivo("preA1");
+$("btnLvlA1").onclick = () => setLivelloAttivo("a1");
 $("btnTheme").onclick = () => {
   applyTheme(isDarkNow() ? "light" : "dark");
 };
@@ -3710,5 +6230,7 @@ try{
 header();
 showMap();
 </script>
+<script data-goatcounter="https://palestra-arabo.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

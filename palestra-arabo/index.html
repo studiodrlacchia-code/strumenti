@@ -200,6 +200,10 @@ button.dlg-opt{font-family:var(--ar);font-size:26px;line-height:1.6;text-align:r
 .vow-toggle input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
 .tashkil-off{cursor:pointer;text-decoration:underline dotted var(--accent);text-underline-offset:6px}
 .tashkil-hint{font-size:12.5px;color:var(--soft);text-align:center;margin:-10px 0 10px}
+.search-bar{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.search-input,.search-select{width:100%;min-height:48px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-btn)}
+.search-input:focus,.search-select:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.dict-count{font-size:13.5px;color:var(--soft);margin:0 0 8px}
 .meta{
   color:var(--soft);
   font-size:12.5px;
@@ -227,6 +231,7 @@ button.dlg-opt{font-family:var(--ar);font-size:26px;line-height:1.6;text-align:r
   justify-content:center;
 }
 .icon-btn:hover{border-color:var(--accent)}
+.icon-btn[hidden]{display:none}
 .bar{display:flex;gap:4px;margin:10px 0 18px}
 .bar[hidden]{display:none}
 .bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
@@ -471,7 +476,7 @@ ul.rev .rev-txt{flex:1;font-size:15px}
   <div class="bar" id="bar" aria-hidden="true" hidden></div>
   <div id="stage"></div>
   <p class="note" id="sync" role="status" aria-live="polite"></p>
-  <p class="credit">Gilberto Lacchia, 2026 v.1.7 · Ordine e nomi delle lettere: New Beginnings (beginnings.org.uk) e OpenArabic.org. Frasi A1 selezionate da Tatoeba (tatoeba.org, CC BY 2.0; vocalizzazione e traslitterazione aggiunte).</p>
+  <p class="credit">Gilberto Lacchia, 2026 v.1.8 · Ordine e nomi delle lettere: New Beginnings (beginnings.org.uk) e OpenArabic.org. Frasi A1 selezionate da Tatoeba (tatoeba.org, CC BY 2.0; vocalizzazione e traslitterazione aggiunte).</p>
 </main>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 <script>
@@ -1839,6 +1844,41 @@ const M3_TAPPE = [
 const M3_TAPPA_BY_ID = Object.fromEntries(M3_TAPPE.map(t => [t.id, t]));
 const M3_FRASI_TESSERE = DATI_M2_FRASI.frasi_nominali.filter(f => Array.isArray(f.tessere) && f.tessere.length >= 2);
 const M3_TUTTE_TESSERE = [...new Set(M3_FRASI_TESSERE.flatMap(f => f.tessere))];
+
+/* ---- indice dizionario A1 (parole M2 + M1 deduplicate + frasi A1) ---- */
+function normSearch(str){
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[ʿʾ\u0027’\u0060]/g, "");
+}
+const DIZIONARIO_A1 = (() => {
+  const out = [];
+  const seen = new Set();
+  M2_PAROLE_TUTTE.forEach(w => {
+    seen.add(w.ar);
+    out.push(Object.assign({ _tipo: "parola" }, w));
+  });
+  M1_PAROLE_TUTTE.forEach(w => {
+    if(!seen.has(w.ar)){
+      seen.add(w.ar);
+      out.push(Object.assign({ _tipo: "parola", _cat: "m1_extra", _catNome: "Vocali e segni (M1)" }, w));
+    }
+  });
+  DATI_M2_FRASI.frasi_nominali.forEach(f => {
+    out.push({
+      _tipo: "frase",
+      _cat: "frasi_a1",
+      _catNome: "Frasi A1",
+      ar: f.ar,
+      ar_senza_vocali: f.ar_senza_vocali,
+      tr: f.tr,
+      it: f.it
+    });
+  });
+  return out;
+})();
 
 function emptyAb(){
   return { riconoscimento: [], forme: [], parole: [], ascolto: [], scrittura: [] };
@@ -5729,6 +5769,120 @@ function showIntroM3(tappaId, cardIdx){
   s.append(nav);
 }
 
+/* ---- dizionario A1 / cerca parola ---- */
+function showDizionario(){
+  if(canSpeak) speechSynthesis.cancel();
+  stopTimer();
+  $("btnMap").hidden = false;
+  $("bar").hidden = true;
+  $("sync").textContent = "";
+  applyAspetto(ASPETTO_DEFAULT);
+
+  const s = $("stage");
+  s.replaceChildren();
+  window.scrollTo(0, 0);
+
+  s.append(el("p", "chip", "🔍 Dizionario A1 · Cerca parola"));
+
+  const box = el("div", "card");
+  const barDiv = el("div", "search-bar");
+  const inp = document.createElement("input");
+  inp.type = "search";
+  inp.className = "search-input";
+  inp.placeholder = "Cerca in italiano, traslitterazione o arabo…";
+  inp.setAttribute("aria-label", "Cerca parola o frase nel dizionario A1");
+
+  const sel = document.createElement("select");
+  sel.className = "search-select";
+  sel.setAttribute("aria-label", "Filtra per categoria");
+  const cats = [
+    ["all", "Tutte le voci (parole + frasi)"],
+    ["parole", "Solo parole A1 (181)"],
+    ...M2_PACCHETTI.map(p => [p.id, p.ic + " " + p.titolo]),
+    ["m1_extra", "🔤 Vocali e segni (M1)"],
+    ["frasi_a1", "💬 Frasi A1 (52)"]
+  ];
+  cats.forEach(([val, lbl]) => {
+    const o = document.createElement("option");
+    o.value = val;
+    o.textContent = lbl;
+    sel.append(o);
+  });
+  barDiv.append(inp, sel);
+  box.append(barDiv);
+
+  const countEl = el("p", "dict-count", "");
+  const ul = el("ul", "word-list");
+  box.append(countEl, ul);
+  s.append(box);
+  s.append(btn("← Torna alla mappa", "main", showMap));
+
+  function renderResults(){
+    const qRaw = inp.value.trim();
+    const qNorm = normSearch(qRaw);
+    const qAr = stripHarakat(qRaw);
+    const cat = sel.value;
+
+    const hits = DIZIONARIO_A1.filter(item => {
+      if(cat === "parole" && item._tipo !== "parola") return false;
+      if(cat !== "all" && cat !== "parole" && item._cat !== cat) return false;
+      if(!qRaw) return true;
+      if(normSearch(item.it).includes(qNorm)) return true;
+      if(normSearch(item.tr).includes(qNorm)) return true;
+      if(item.ar.includes(qRaw)) return true;
+      if(qAr && stripHarakat(item.ar).includes(qAr)) return true;
+      if(item.cifra_ar && item.cifra_ar.includes(qRaw)) return true;
+      if(typeof item.valore === "number" && String(item.valore) === qRaw) return true;
+      return false;
+    });
+
+    countEl.textContent = hits.length + (hits.length === 1 ? " voce trovata" : " voci trovate") + (qRaw ? " per «" + qRaw + "»" : "");
+    ul.replaceChildren();
+    if(!hits.length){
+      ul.append(el("li", "kind", "Nessuna corrispondenza nel dizionario A1."));
+      return;
+    }
+    hits.forEach(w => {
+      const li = el("li");
+      const arTxt = w.cifra_ar ? (w.cifra_ar + " · " + w.ar) : w.ar;
+      const wSpan = el("span", "word-ar", arTxt);
+      wSpan.lang = "ar"; wSpan.dir = "rtl";
+
+      const meta = el("div", "word-meta");
+      meta.append(el("strong", "", w.tr), document.createTextNode(" – " + w.it));
+      if(w._catNome) meta.append(el("span", "m2-tag", w._catNome));
+      if(w.genere) meta.append(el("span", "m2-tag", w.genere === "f" ? "f." : "m."));
+      if(typeof w.solare === "boolean") meta.append(el("span", "m2-tag", w.solare ? "☀️ solare" : "🌙 lunare"));
+      if(w.femminile){
+        const ft = el("span", "m2-tag", "f. " + w.femminile);
+        ft.lang = "ar";
+        meta.append(ft);
+      }
+      if(w.contrario){
+        const ct = el("span", "m2-tag", "↔ " + w.contrario);
+        ct.lang = "ar";
+        meta.append(ct);
+      }
+      li.append(wSpan, meta);
+
+      const sp = btn("🔊", "sm", () => speak(w.ar, 0.82));
+      sp.setAttribute("aria-label", "Ascolta " + w.tr);
+      li.append(sp);
+      if(w._tipo === "frase"){
+        const sl = btn("🐢", "sm", () => speak(w.ar, 0.65));
+        sl.setAttribute("aria-label", "Ascolta lentamente");
+        li.append(sl);
+      }
+      ul.append(li);
+    });
+  }
+
+  inp.addEventListener("input", renderResults);
+  sel.addEventListener("change", renderResults);
+  renderResults();
+  inp.focus();
+}
+
 /* ---- mappa livello A1 ---- */
 function showMapA1(){
   const s = $("stage");
@@ -5760,6 +5914,11 @@ function showMapA1(){
     themeGrid.append(btn(g.ic + " " + g.nome, "", () => startRound({ mode: "a1_tema", temaKey: key })));
   });
   hero.append(themeGrid);
+
+  const dictBtn = btn("🔍 Cerca parola nel dizionario A1 (181 parole · 52 frasi)", "sm", showDizionario);
+  dictBtn.style.width = "100%";
+  dictBtn.style.marginTop = "10px";
+  hero.append(dictBtn);
 
   const a1State = ensureA1();
   const vowLbl = el("label", "vow-toggle");
@@ -5968,6 +6127,7 @@ function showMapA1(){
 function appendMapFooterUtils(s){
   const utils = el("div", "util-row");
   utils.append(
+    btn("🔍 Dizionario A1", "sm", showDizionario),
     btn("📊 Livello", "sm", showLivello),
     btn("Esporta progressi", "sm", exportProgress),
     btn("Importa progressi", "sm", () => $("importFile").click())

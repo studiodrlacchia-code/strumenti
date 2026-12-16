@@ -43,6 +43,8 @@
   .codice { display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:Consolas, monospace; font-size:27px; font-weight:700; padding:6px 10px; border:2px solid var(--bordo); border-radius:8px; }
   .codice + .codice { margin-top:8px; }
   .codice.dubbio { background:var(--giallo); }
+  .codice span { white-space:pre-line; }
+  .codice small { display:block; font-family:Segoe UI, Arial, sans-serif; font-size:14px; font-weight:400; color:var(--grigio); }
   .nota { margin-top:8px; font-size:15px; color:var(--grigio); }
   .avviso { background:var(--giallo); border:2px solid #b98900; border-radius:8px; padding:10px; margin-top:10px; font-size:16px; font-weight:600; }
   ul { list-style:none; margin:8px 0 0; padding:0; }
@@ -155,7 +157,7 @@
   </details>
 </main>
 
-<footer>Gilberto Lacchia, 2026 · v1.5</footer>
+<footer>Gilberto Lacchia, 2026 · v1.6</footer>
 
 <dialog id="rubricaBox">
   <div class="rbTesta">
@@ -2495,7 +2497,7 @@ var qrcode = function() {
   var $ = function (id) { return document.getElementById(id); };
 
   var rubrica = leggi("smsRubrica", []);
-  var codici = [];      // {testo, dubbio}
+  var codici = [];      // {testo, dubbio}; fascia C: anche {bianca, pin}, testo = NRBE
   var scelto = null;    // paziente con il QR a schermo
   var canale = "sms";  // "sms" (predefinito) o "wa"; torna a SMS a ogni azzeramento e a ogni cambio di paziente
   var tieni = false;    // «+ Altro codice»: il prossimo incollaggio resta allo stesso paziente
@@ -2518,12 +2520,66 @@ var qrcode = function() {
   // per leggerlo meglio il codice si mostra e si invia con uno spazio: 010A3 4064035967
   function leggibile(c) { return c.dubbio ? c.testo : c.testo.slice(0, 5) + " " + c.testo.slice(5); }
 
-  // NRE: 15 caratteri (5 + 10), a volte separati da uno spazio
+  // NRE (SSN): 15 caratteri (5 + 10), a volte separati da uno spazio
+  // Fascia C (ricetta bianca): NRBE = R + 11 cifre, con il suo PIN NRBE di 5 caratteri
   function estrai(testo) {
-    var re = /\b(\d{3}[0-9A-Z]{2})[ \t]?(\d{10})\b/g, m, out = [];
-    var t = testo.toUpperCase();
+    var t = testo.toUpperCase(), m, out = [], nrbe = [], pin = [];
+    var re = /\b(\d{3}[0-9A-Z]{2})[ \t]?(\d{10})\b/g;
     while ((m = re.exec(t)) !== null) out.push({ testo: m[1] + m[2], dubbio: false });
+    // il PIN si riconosce solo con la sua etichetta: cinque caratteri da soli sono troppo generici
+    var rePin = /\bPIN(?:[ \t-]*NRBE\b[ \t]*[:=]?|[ \t]*[:=])\s*([0-9A-Z]{5})\b/g;
+    while ((m = rePin.exec(t)) !== null) pin.push(m[1]);
+    var reNrbe = /\bR\d{11}\b/g;
+    while ((m = reNrbe.exec(t)) !== null) nrbe.push(m[0]);
+    for (var i = 0; i < Math.max(nrbe.length, pin.length); i++)
+      out.push({ testo: nrbe[i] || "", pin: pin[i] || "", bianca: true, dubbio: false });
     return out;
+  }
+
+  // il PIN copiato da solo, senza etichetta, vale se c'è un NRBE che lo aspetta
+  function pinSolo(testo) {
+    var t = testo.trim().toUpperCase();
+    if (!/^(?=.*\d)[0-9A-Z]{5}$/.test(t)) return null;
+    return codici.some(function (c) { return c.bianca && !c.pin; }) ? { testo: "", pin: t, bianca: true, dubbio: false } : null;
+  }
+
+  // unisce NRBE e PIN incollati in due volte, senza doppioni
+  function inserisci(n) {
+    if (!n.bianca) {
+      if (!codici.some(function (c) { return !c.bianca && c.testo === n.testo; })) codici.push(n);
+      return;
+    }
+    // PIN incollato per primo, senza etichetta: era rimasto in giallo
+    if (n.testo && !n.pin) codici.forEach(function (c, i) {
+      if (!n.pin && c.dubbio && /^(?=.*\d)[0-9A-Z]{5}$/i.test(c.testo)) { n.pin = c.testo.toUpperCase(); codici.splice(i, 1); }
+    });
+    var c = codici.filter(function (x) {
+      if (!x.bianca) return false;
+      if (n.testo && x.testo === n.testo) return true;
+      if (n.testo && n.pin) return !x.testo && x.pin === n.pin;
+      return n.testo ? !x.testo : (x.pin === n.pin || !x.pin);
+    })[0];
+    if (!c) { codici.push(n); return; }
+    c.testo = n.testo || c.testo;
+    c.pin = n.pin || c.pin;
+  }
+
+  function righe(c) {
+    if (!c.bianca) return leggibile(c);
+    return [c.testo && "NRBE: " + c.testo, c.pin && "PIN: " + c.pin].filter(Boolean).join("\n");
+  }
+
+  function controlla() {
+    var manca = "";
+    codici.forEach(function (c) {
+      if (c.bianca && !c.pin) manca = "il PIN NRBE";
+      if (c.bianca && !c.testo) manca = "l'NRBE";
+    });
+    if (codici.some(function (c) { return c.dubbio; }))
+      avvisa("Attenzione: quello in giallo non sembra un codice ricetta. Controlla prima di inviare.");
+    else if (manca)
+      avvisa("Fascia C: manca " + manca + ". Copialo e premi Ctrl+V" + (scelto ? " (prima «+ Altro codice»)." : "."));
+    else avvisa("");
   }
 
   function normalizza(tel) {
@@ -2538,6 +2594,8 @@ var qrcode = function() {
 
   function aggiungi(testo) {
     var nuovi = estrai(testo);
+    // a QR visibile il PIN da solo completa l'invio solo dopo «+ Altro codice»
+    if (!nuovi.length && (!scelto || tieni) && pinSolo(testo)) nuovi = [pinSolo(testo)];
     if (!nuovi.length) {
       var grezzo = testo.replace(/\s+/g, " ").trim();
       if (!grezzo || grezzo.length > 40) { avvisa("Negli appunti non c'è un codice ricetta. Ricopialo in Millewin."); return; }
@@ -2547,11 +2605,8 @@ var qrcode = function() {
     var stesso = !!scelto && tieni;
     tieni = false;
     if (scelto && !stesso) azzera();
-    nuovi.forEach(function (n) {
-      if (!codici.some(function (c) { return c.testo === n.testo; })) codici.push(n);
-    });
-    avvisa(codici.some(function (c) { return c.dubbio; })
-      ? "Attenzione: quello in giallo non sembra un codice ricetta. Controlla prima di inviare." : "");
+    nuovi.forEach(inserisci);
+    controlla();
     disegnaCodici();
     if (stesso) { disegnaQr(); return; }
     $("cerca").value = ""; filtra();
@@ -2576,12 +2631,13 @@ var qrcode = function() {
     }
     codici.forEach(function (c, i) {
       var riga = document.createElement("div"); riga.className = "codice" + (c.dubbio ? " dubbio" : "");
-      var s = document.createElement("span"); s.textContent = leggibile(c);
+      var s = document.createElement("span"); s.textContent = righe(c);
+      if (c.bianca) { var f = document.createElement("small"); f.textContent = "Fascia C"; s.insertBefore(f, s.firstChild); }
       var b = document.createElement("button"); b.textContent = "Togli";
       b.onclick = function () {
         codici.splice(i, 1);
         if (!codici.length) scelto = null;
-        if (!codici.some(function (x) { return x.dubbio; })) avvisa("");
+        controlla();
         disegnaCodici(); disegnaQr();
       };
       riga.appendChild(s); riga.appendChild(b); box.appendChild(riga);
@@ -2625,7 +2681,7 @@ var qrcode = function() {
     $("scheda").hidden = true;
     if (!codici.length) { avvisa("Prima incolla il codice (Ctrl+V), poi scegli il paziente."); return; }
     scelto = p;
-    if (!codici.some(function (c) { return c.dubbio; })) avvisa("");
+    controlla();
     $("cerca").value = p.nome; trovati = []; $("elenco").textContent = "";
     $("cerca").blur();
     disegnaCodici(); disegnaQr();
@@ -2634,7 +2690,7 @@ var qrcode = function() {
   function disegnaQr() {
     fase();
     $("altro").textContent = tieni ? "Ora copia il codice e premi Ctrl+V" : "+ Altro codice";
-    var c = codici.map(leggibile).join("\n");
+    var c = codici.map(righe).join("\n");
     $("invio").hidden = !(scelto && c);
     $("attesa").hidden = !!(scelto && c);
     if (!scelto || !c) { $("qr").textContent = ""; return; }
@@ -2642,9 +2698,9 @@ var qrcode = function() {
     // a capo scritto con Invio, \n oppure /n
     modello = modello.replace(/[ \t]*(\\n|\/n|\r?\n)[ \t]*/g, "\n");
     if (modello.indexOf("{codici}") < 0) modello += " {codici}";
-    // con più ricette ogni codice sta su una riga sua
+    // con più ricette, o in fascia C, ogni codice sta su una riga sua
     var parti = modello.split("{codici}");
-    if (codici.length > 1 && !/\n$/.test(parti[0])) { parti[0] = parti[0].replace(/ +$/, ""); c = "\n" + c; }
+    if ((codici.length > 1 || codici.some(function (x) { return x.bianca; })) && !/\n$/.test(parti[0])) { parti[0] = parti[0].replace(/ +$/, ""); c = "\n" + c; }
     var msg = parti.join(c);
     var dati;
     if (canale === "wa") dati = "https://wa.me/" + scelto.tel.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
@@ -2801,7 +2857,7 @@ var qrcode = function() {
     var id = e.target && e.target.id;
     if (id === "nome" || id === "telefono" || id === "modello") return;
     var testo = (e.clipboardData || window.clipboardData).getData("text");
-    if (id === "cerca" && !estrai(testo).length && !/\d{5}/.test(testo)) return;  // si sta incollando un nome
+    if (id === "cerca" && !estrai(testo).length && !/\d/.test(testo)) return;  // si sta incollando un nome (senza cifre)
     e.preventDefault();
     aggiungi(testo);
   });

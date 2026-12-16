@@ -6,12 +6,13 @@
 <meta name="theme-color" id="metaThemeColor" content="#f4f3ee">
 <title>Palestra di arabo – Alfabeto e lettura</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316856e'/%3E%3Cstop offset='100%25' stop-color='%230b4d40'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.5'/%3E%3Cpath d='M16 27c0 9 5.5 14 16 14s16-5 16-14' fill='none' stroke='%23f7f6f1' stroke-width='5.5' stroke-linecap='round'/%3E%3Crect x='29.5' y='46.5' width='5.2' height='5.2' rx='1' transform='rotate(45 32.1 49.1)' fill='%23f7f6f1'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Rakkas&family=Aref+Ruqaa:wght@700&display=swap">
 <style>
 :root{
   --bg:#f4f3ee;
   --card:#ffffff;
   --ink:#172024;
+  --titolo:#0d5a4a;
   --soft:#4c5a60;
   --line:#ced5d0;
   --accent:#106b58;
@@ -37,6 +38,7 @@
     --bg:#101619;
     --card:#192226;
     --ink:#edf2f3;
+    --titolo:#6ad3b7;
     --soft:#a0b2b8;
     --line:#314248;
     --accent:#56c7a9;
@@ -57,6 +59,7 @@
   --bg:#101619;
   --card:#192226;
   --ink:#edf2f3;
+  --titolo:#6ad3b7;
   --soft:#a0b2b8;
   --line:#314248;
   --accent:#56c7a9;
@@ -101,38 +104,50 @@ body::before{
 main{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:14px 14px 44px}
 header{
   display:flex;
-  justify-content:space-between;
   align-items:center;
   gap:10px;
-  flex-wrap:wrap;
   background:var(--card);
   border:1.5px solid var(--line);
   border-radius:var(--r-card);
-  padding:10px 12px;
+  padding:12px;
   margin-bottom:16px;
   box-shadow:var(--shadow-sm);
 }
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+/* testata: sigillo e titolo su due righe a sinistra, pulsanti a destra in due file */
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand-mark,#btnMap{width:54px;height:54px;border-radius:13px;flex-shrink:0}
 .brand-mark{
-  width:38px;
-  height:38px;
-  border-radius:11px;
-  background:var(--accent);
-  color:var(--accent-ink);
+  background:#106b58;
+  color:#fff;
   display:flex;
   align-items:center;
   justify-content:center;
-  flex-shrink:0;
+  font:700 25px/1 "Aref Ruqaa",var(--ar);
   box-shadow:0 2px 6px rgba(0,0,0,.12);
 }
-.brand-mark svg{width:24px;height:24px;display:block}
+/* negli esercizi il pulsante Mappa prende il posto del sigillo */
+#btnMap:not([hidden]) ~ .brand-mark{display:none}
+#btnMap{flex-direction:column;gap:4px;padding:0;font-size:12px;font-weight:700}
+#btnMap span{font-size:19px}
 .brand-text{display:flex;flex-direction:column;min-width:0}
-h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.brand-sub{font-size:12px;color:var(--soft);font-weight:500;letter-spacing:.01em;line-height:1.2;margin-top:2px}
+h1{margin:0;font-weight:400;font-family:"Rakkas",Georgia,serif;color:var(--titolo);line-height:1}
+h1 span{display:block;white-space:nowrap}
+.h1-sopra{font-size:25px}
+.h1-sotto{font-size:44px}
+.brand-sub{font-size:12px;color:var(--soft);font-weight:600;line-height:1.2;margin-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:359px){
+  .brand,header{gap:8px}
+  .brand-mark,#btnMap{width:46px;height:54px}
+  .brand-mark{font-size:21px}
+  .h1-sopra{font-size:19px}
+  .h1-sotto{font-size:33px}
+}
 h2{font-size:18px;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
-.head-right{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.head-right{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:108px;flex-shrink:0}
+.head-right .icon-btn{padding:0;font-size:19px}
 .lvl-switch{
-  display:inline-flex;
+  grid-column:1/-1;
+  display:flex;
   background:var(--bg);
   border:1.5px solid var(--line);
   border-radius:var(--r-btn);
@@ -140,14 +155,15 @@ h2{font-size:18px;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
   gap:2px;
 }
 .lvl-switch button{
+  flex:1;
   min-height:48px;
-  min-width:54px;
-  padding:0 10px;
+  min-width:0;
+  padding:0;
   border:0;
   border-radius:calc(var(--r-btn) - 3px);
   background:transparent;
   color:var(--soft);
-  font-size:13.5px;
+  font-size:13px;
   font-weight:700;
   line-height:1;
 }
@@ -451,16 +467,11 @@ ul.rev .rev-txt{flex:1;font-size:15px}
 <main>
   <header>
     <div class="brand">
-      <button type="button" class="icon-btn" id="btnMap" hidden aria-label="Torna alla mappa">← Mappa</button>
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 24c0 10.5 6.8 16.5 20 16.5S52 34.5 52 24" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-          <rect x="28.6" y="47" width="6.8" height="6.8" rx="1.4" transform="rotate(45 32 50.4)" fill="currentColor"/>
-        </svg>
-      </span>
+      <button type="button" class="icon-btn" id="btnMap" hidden aria-label="Torna alla mappa"><span aria-hidden="true">←</span>Mappa</button>
+      <span class="brand-mark" aria-hidden="true" lang="ar" dir="rtl">عربي</span>
       <div class="brand-text">
-        <h1>Palestra di arabo</h1>
-        <span class="brand-sub" id="brandSub">Alfabeto e lettura</span>
+        <h1><span class="h1-sopra">Palestra di </span><span class="h1-sotto">arabo</span></h1>
+        <span class="brand-sub" id="days"></span>
       </div>
     </div>
     <div class="head-right">
@@ -468,7 +479,6 @@ ul.rev .rev-txt{flex:1;font-size:15px}
         <button type="button" id="btnLvlPreA1" aria-pressed="true">Pre-A1</button>
         <button type="button" id="btnLvlA1" aria-pressed="false">A1</button>
       </div>
-      <span class="meta" id="days"></span>
       <button type="button" class="icon-btn" id="btnLivello" aria-label="Apri quadro Livello" title="Livello">📊</button>
       <button type="button" class="icon-btn" id="btnTheme" aria-label="Cambia tema chiaro o scuro">🌓</button>
     </div>
@@ -476,7 +486,7 @@ ul.rev .rev-txt{flex:1;font-size:15px}
   <div class="bar" id="bar" aria-hidden="true" hidden></div>
   <div id="stage"></div>
   <p class="note" id="sync" role="status" aria-live="polite"></p>
-  <p class="credit">Gilberto Lacchia, 2026 v.1.8 · Ordine e nomi delle lettere: New Beginnings (beginnings.org.uk) e OpenArabic.org. Frasi A1 selezionate da Tatoeba (tatoeba.org, CC BY 2.0; vocalizzazione e traslitterazione aggiunte).</p>
+  <p class="credit">Gilberto Lacchia, 2026 v.1.9 · Ordine e nomi delle lettere: New Beginnings (beginnings.org.uk) e OpenArabic.org. Frasi A1 selezionate da Tatoeba (tatoeba.org, CC BY 2.0; vocalizzazione e traslitterazione aggiunte).</p>
 </main>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 <script>
@@ -2152,8 +2162,6 @@ function updateLevelSwitch(){
   const bA1 = $("btnLvlA1");
   if(bPre) bPre.setAttribute("aria-pressed", isA1 ? "false" : "true");
   if(bA1) bA1.setAttribute("aria-pressed", isA1 ? "true" : "false");
-  const sub = $("brandSub");
-  if(sub) sub.textContent = isA1 ? "Livello A1 · Vocali e parole" : "Alfabeto e lettura";
 }
 function setLivelloAttivo(lvl){
   const nextLvl = lvl === "a1" ? "a1" : "preA1";

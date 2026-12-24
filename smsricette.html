@@ -157,7 +157,7 @@
   </details>
 </main>
 
-<footer>Gilberto Lacchia, 2026 · v1.6</footer>
+<footer>Gilberto Lacchia, 2026 · v1.7</footer>
 
 <dialog id="rubricaBox">
   <div class="rbTesta">
@@ -2521,7 +2521,7 @@ var qrcode = function() {
   function leggibile(c) { return c.dubbio ? c.testo : c.testo.slice(0, 5) + " " + c.testo.slice(5); }
 
   // NRE (SSN): 15 caratteri (5 + 10), a volte separati da uno spazio
-  // Fascia C (ricetta bianca): NRBE = R + 11 cifre, con il suo PIN NRBE di 5 caratteri
+  // Fascia C (ricetta bianca): NRBE = una lettera + 11 cifre, con il suo PIN NRBE di 5 caratteri
   function estrai(testo) {
     var t = testo.toUpperCase(), m, out = [], nrbe = [], pin = [];
     var re = /\b(\d{3}[0-9A-Z]{2})[ \t]?(\d{10})\b/g;
@@ -2529,7 +2529,7 @@ var qrcode = function() {
     // il PIN si riconosce solo con la sua etichetta: cinque caratteri da soli sono troppo generici
     var rePin = /\bPIN(?:[ \t-]*NRBE\b[ \t]*[:=]?|[ \t]*[:=])\s*([0-9A-Z]{5})\b/g;
     while ((m = rePin.exec(t)) !== null) pin.push(m[1]);
-    var reNrbe = /\bR\d{11}\b/g;
+    var reNrbe = /\b[A-Z]\d{11}\b/g;   // l'iniziale cambia (R, G...)
     while ((m = reNrbe.exec(t)) !== null) nrbe.push(m[0]);
     for (var i = 0; i < Math.max(nrbe.length, pin.length); i++)
       out.push({ testo: nrbe[i] || "", pin: pin[i] || "", bianca: true, dubbio: false });

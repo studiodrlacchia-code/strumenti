@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Registro ARI</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icona.png">
+<meta name="apple-mobile-web-app-title" content="Registro ARI">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#212529;--muted:#5c636a;--line:#dee2e6;--head:#f8f8f8;--teal:#2482a4;--title:#5a8fb2;--green:#198754;--blue:#0d6efd;--warn:#664d03;--warnbg:#fff3cd;--ok:#d1e7dd;--okink:#0a3622}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,"Segoe UI",system-ui,sans-serif}
+header{padding:12px 16px}
+header h1{margin:0;font-size:1.45rem;color:var(--title);font-weight:600}
+header p{margin:2px 0 0;color:var(--teal);font-weight:600;font-size:.9rem}
+nav{background:var(--teal);display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 16px}
+nav a{color:#fff;text-decoration:none;padding:8px 0}
+main{max-width:980px;margin:0 auto;padding:12px}
+.pagetitle{width:max-content;max-width:100%;margin:4px auto 14px;font-size:1.05rem;font-weight:700;border-bottom:4px solid var(--teal);padding-bottom:6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:14px;padding:14px;scroll-margin-top:8px}
+h2{font-size:1rem;font-weight:500;margin:-14px -14px 12px;padding:10px 14px;background:var(--head);border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+h3{font-size:1rem;font-weight:500;margin:16px 0 8px}
+textarea,input,button,select{font:inherit;color:inherit}
+textarea,input[type=date],input[type=text]{background:#fff;border:1px solid #ced4da;border-radius:6px;padding:8px}
+textarea{width:100%;min-height:74px;font-size:1.3rem}
+button{background:#fff;border:1px solid #ced4da;border-radius:6px;padding:9px 14px;cursor:pointer;min-height:44px}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.add,.bands button{background:var(--green);border-color:var(--green);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ari{border-left:5px solid var(--teal)}
+.ari ol{margin:0;padding-left:1.3em}
+.bands{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bands button{min-height:58px;font-size:1.05rem;font-weight:600}
+.weekbar h2{margin:0;padding:0;background:none;border:0;flex:1;text-align:center;font-weight:600}
+.counts{display:grid;grid-template-columns:repeat(6,1fr);margin:10px 0;border-bottom:1px solid var(--line)}
+.counts div{display:flex;flex-direction:column-reverse;padding:6px 4px;text-align:center}
+.counts b{font-size:1.6rem;font-weight:500}
+.counts span{font-size:.85rem;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.counts b{order:-1}
+@media (max-width:620px){.counts,.bands{grid-template-columns:repeat(3,1fr)}header h1{font-size:1.2rem}}
+.muted{color:var(--muted);font-size:.9rem}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px;margin-top:8px}
+#msg:not(:empty){background:var(--ok);color:var(--okink);border-radius:6px;padding:10px 12px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 10px;margin:4px 4px 0 0}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+td input[type=text]{width:5.5em;padding:4px}
+td button{min-height:34px;padding:3px 9px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Registro ARI - medico sentinella</h1>
+  <p>Registro personale, non è il portale RespiVirNet</p>
+</header>
+<nav>
+  <a href="#ari">Definizione ARI</a><a href="#nuovi">Inserimento casi</a><a href="#settimana">Situazione settimana</a><a href="#dati">Dati</a><a href="https://respivirnet.iss.it/" target="_blank" rel="noopener">Portale RespiVirNet ↗</a>
+</nav>
+<main>
+<div class="pagetitle">Sorveglianza epidemiologica</div>
+
+<section class="ari" id="ari">
+  <h2>Quando è un caso di ARI (infezione respiratoria acuta)</h2>
+  <ol>
+    <li><b>Esordio improvviso</b> dei sintomi</li>
+    <li><b>Almeno uno</b> tra: tosse, mal di gola, difficoltà respiratoria, raffreddore o naso che cola</li>
+    <li><b>Giudizio clinico</b> che si tratti di un'infezione</li>
+  </ol>
+  <p class="muted" style="margin:8px 0 0">Servono tutti e tre. La febbre non è richiesta. Nei bambini piccoli i sintomi generali possono presentarsi come irritabilità, pianto, inappetenza. Solo tuoi assistiti, solo casi nuovi.</p>
+</section>
+
+<section id="nuovi">
+  <h2>Inserimento casi</h2>
+  <div class="row"><label for="day">Data della visita</label><input type="date" id="day"><button id="today">Oggi</button></div>
+  <p class="muted">Detta o scrivi le età, con le iniziali se vuoi. Esempio: <em>MR 72, 7, LB 45 tampone</em>. Invio aggiunge. Non dettare nomi interi.</p>
+  <textarea id="text" autofocus></textarea>
+  <div id="preview"></div>
+  <div class="row" style="margin-top:8px"><button class="add" id="add" disabled>Aggiungi</button><button id="undo" disabled>Annulla ultimo inserimento</button></div>
+  <p id="msg" class="muted" role="status"></p>
+
+  <h3>Oppure un clic per caso</h3>
+  <label class="row" style="margin-bottom:8px"><input type="checkbox" id="swabNext"> Il prossimo caso ha il tampone</label>
+  <div class="bands" id="bands"></div>
+</section>
+
+<section id="settimana">
+  <h2>Situazione settimana</h2>
+  <div class="row weekbar"><button id="prev" aria-label="Settimana precedente">◀</button><h2 id="weekTitle" style="margin:0;flex:1;text-align:center"></h2><button id="next" aria-label="Settimana successiva">▶</button></div>
+  <p id="weekDates" class="muted"></p>
+  <div class="counts" id="counts"></div>
+  <p id="totals"></p>
+  <div class="row"><button id="copy">Copia i sei totali</button><button id="sent" class="primary">Segna come inviata</button></div>
+  <details style="margin-top:12px"><summary>Elenco dei casi della settimana</summary><div id="list"></div></details>
+</section>
+
+<section id="dati">
+  <h2>Fra iPhone e PC</h2>
+  <div class="row"><button id="send">Invia al PC (dall'iPhone)</button><button id="importBtn">Importa dall'iPhone (sul PC)</button></div>
+  <div id="transfer" hidden>
+    <textarea id="code" style="font-size:.85rem;margin-top:8px"></textarea>
+    <div class="row"><button id="doImport" class="primary">Importa</button></div>
+  </div>
+  <h3>Copia di riserva</h3>
+  <div class="row"><button id="backup">Scarica copia</button><label><span class="muted">Ripristina da file:</span> <input type="file" id="restore" accept=".json"></label></div>
+  <p class="muted">I casi restano solo in questo browser: non vengono inviati né salvati online. Scarica una copia almeno una volta a settimana.</p>
+</section>
+<p class="muted" style="text-align:center">Gilberto Lacchia, 2026 · v1.0</p>
+</main>
+
+<script id="core">
+const BANDS=[["0-4",0,4],["5-14",5,14],["15-24",15,24],["25-44",25,44],["45-64",45,64],["Oltre 64",65,120]];
+const bandOf=a=>BANDS.findIndex(b=>a>=b[1]&&a<=b[2]);
+const UNITS=["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove"];
+const TENS=["venti","trenta","quaranta","cinquanta","sessanta","settanta","ottanta","novanta"];
+const WORDS={};
+UNITS.forEach((w,i)=>WORDS[w]=i);
+TENS.forEach((t,i)=>{const v=(i+2)*10;WORDS[t]=v;for(let u=1;u<10;u++){const s=(u===1||u===8)?t.slice(0,-1):t;WORDS[s+UNITS[u]]=v+u;}});
+WORDS["cento"]=100;
+for(let u=1;u<=20;u++)WORDS["cento"+(u<20?UNITS[u]:"venti")]=100+u;
+
+function parse(text){
+  // "M.R." e "M R" diventano "MR"
+  const joined=text.replace(/(?<!\p{L})\p{Lu}(?:[. ]+\p{Lu}(?!\p{L}))+\.?/gu,m=>m.replace(/[. ]/g,"")+" ");
+  const raw=joined.replace(/é/g,"e").replace(/(\d)\s*(?:e mezzo)/gi,"$1").match(/\d+|\p{L}+/gu)||[];
+  const tok=raw.map(w=>w.toLowerCase());
+  const isNum=w=>/^\d+$/.test(w)||w in WORDS;
+  const SKIP=/^(e|ed|poi|di|anni|anno|con|il|un|una|uno|paziente|maschio|femmina|uomo|donna|signor|signore|signora|bambino|bambina|fatto|eta|virgola|punto|senza|no)$/;
+  let init="";
+  const cases=[],unknown=[];
+  let pendingSwab=false,negate=false;
+  for(let i=0;i<tok.length;i++){
+    const t=tok[i],nx=tok[i+1]||"";
+    let n=null;
+    if(/^\d+$/.test(t))n=Number(t);
+    else if((t==="un"||t==="una")&&/^(anno|mese)$/.test(nx))n=1;
+    else if(t in WORDS)n=WORDS[t];
+    if(n!==null){
+      let age=n,months=false;
+      if(/^mes[ei]$/.test(nx)){age=Math.floor(n/12);months=true;i++;}
+      else if(/^(settiman[ae]|giorn[oi])$/.test(nx)){age=0;months=true;i++;}
+      else if(/^ann[oi]$/.test(nx))i++;
+      if(age>120){unknown.push(t);continue;}
+      cases.push({age,init,swab:pendingSwab,label:months?n+" "+tok[i]:age+" anni"});
+      pendingSwab=false;init="";
+    }else if(/^tampon[ei]$/.test(t)){
+      if(negate){negate=false;continue;}
+      if(cases.length&&!cases[cases.length-1].swab)cases[cases.length-1].swab=true;
+      else pendingSwab=true;
+    }else if((t==="senza"||t==="no")&&/^tampon/.test(nx))negate=true;
+    else if(t.length<=4&&isNum(tok[i+1]||"")&&!init&&(/^\p{Lu}{2,4}$/u.test(raw[i])||!SKIP.test(t)))init=t.toUpperCase();
+    else if(!SKIP.test(t))unknown.push(t);
+  }
+  if(init)unknown.push("iniziali "+init+" senza età");
+  if(pendingSwab)unknown.push("tampone senza età");
+  return {cases,unknown};
+}
+
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fromIso=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12);};
+const addDays=(d,n)=>{const r=new Date(d);r.setDate(r.getDate()+n);return r;};
+const monday=d=>addDays(d,-((d.getDay()+6)%7));
+function weekName(mon){
+  const th=addDays(mon,3),y=th.getFullYear();
+  const first=monday(new Date(y,0,4,12));
+  return y+"-"+String(Math.round((mon-first)/604800000)+1).padStart(2,"0");
+}
+</script>
+
+<script>
+const KEY="registroARI.v1";
+const $=id=>document.getElementById(id);
+const isPhone=/iPhone|iPad|Android/.test(navigator.userAgent);
+let db={cases:[],deleted:[],sent:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)db=Object.assign(db,s);}catch(e){alert("Non riesco a leggere i casi salvati. Non inserire nulla e ripristina una copia di riserva.");}
+let week=monday(new Date()),lastBatch=[];
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(db));}
+  catch(e){alert("Salvataggio non riuscito: questo browser non conserva i dati.");}
+}
+function say(t){$("msg").textContent=t;}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function itDate(d){return d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"});}
+
+function addCases(list){
+  if(autoDay)$("day").value=iso(new Date());
+  const date=$("day").value;
+  if(!date){say("Manca la data.");return false;}
+  if(date>iso(new Date())){say("La data è nel futuro: controlla.");return false;}
+  lastBatch=list.map(c=>({id:newId(),date,age:c.age,swab:!!c.swab,init:c.init||"",band:!!c.band}));
+  db.cases.push(...lastBatch);
+  week=monday(fromIso(date));
+  save();render();
+  say("Aggiunti "+lastBatch.length+" casi del "+itDate(fromIso(date))+": "+lastBatch.map(c=>(c.band?"fascia "+BANDS[bandOf(c.age)][0]:c.age)+(c.swab?" (tampone)":"")).join(", ")+".");
+  return true;
+}
+
+function showPreview(){
+  const r=parse($("text").value),box=$("preview");
+  box.textContent="";
+  r.cases.forEach(c=>{
+    const s=document.createElement("span");s.className="chip";
+    s.textContent=(c.init?c.init+" · ":"")+c.label+" → "+BANDS[bandOf(c.age)][0]+(c.swab?" · tampone":"");
+    box.append(s);
+  });
+  if(r.unknown.length){
+    const w=document.createElement("div");w.className="warn";
+    w.textContent="Non ho capito: "+r.unknown.join(", ")+". Controlla prima di aggiungere.";
+    box.append(w);
+  }
+  $("add").disabled=!r.cases.length;
+  $("add").textContent=r.cases.length?"Aggiungi "+r.cases.length:"Aggiungi";
+}
+function submitText(){
+  const r=parse($("text").value);
+  if(!r.cases.length)return;
+  if(r.unknown.length&&!confirm("Parole non capite: "+r.unknown.join(", ")+".\nAggiungo comunque i "+r.cases.length+" casi letti?"))return;
+  const seen=inWeekOf($("day").value).filter(c=>c.init).map(c=>c.init+" "+c.age);
+  const twins=[];
+  r.cases.forEach(c=>{if(!c.init)return;const k=c.init+" "+c.age;if(seen.includes(k))twins.push(k);seen.push(k);});
+  if(twins.length&&!confirm("Già presente in questa settimana: "+twins.join(", ")+".\nÈ un altro paziente? OK = aggiungi, Annulla = correggi."))return;
+  if(addCases(r.cases)){$("text").value="";showPreview();$("text").focus();}
+}
+
+const inWeekOf=date=>{if(!date)return [];const m=monday(fromIso(date)),a=iso(m),b=iso(addDays(m,6));return db.cases.filter(c=>c.date>=a&&c.date<=b);};
+const inWeek=()=>inWeekOf(iso(week));
+function tally(list){const n=[0,0,0,0,0,0];list.forEach(c=>n[bandOf(c.age)]++);return n;}
+
+function render(){
+  const list=inWeek(),n=tally(list),name=weekName(week);
+  const sun=addDays(week,6),due=addDays(week,8);
+  $("weekTitle").textContent="Settimana "+name;
+  $("weekDates").textContent="Dal "+itDate(week)+" al "+itDate(sun)+". Da inviare entro martedì "+itDate(due)+".";
+  const box=$("counts");box.textContent="";
+  BANDS.forEach((b,i)=>{
+    const d=document.createElement("div"),v=document.createElement("b"),l=document.createElement("span");
+    v.textContent=n[i];l.textContent="Casi "+b[0].toLowerCase();d.append(v,l);box.append(d);
+  });
+  $("totals").textContent="Totale "+list.length+" · Tamponi "+list.filter(c=>c.swab).length+
+    (db.sent[name]?" · Inviata il "+db.sent[name].on+(db.sent[name].total!==list.length?" (ATTENZIONE: allora erano "+db.sent[name].total+" casi)":""):"");
+  $("sent").textContent=db.sent[name]?"Annulla «inviata»":"Segna come inviata";
+  $("undo").disabled=!lastBatch.length;
+
+  const host=$("list");host.textContent="";
+  if(!list.length){host.textContent="Nessun caso. Se la settimana è finita, sul portale va comunque inviata la segnalazione di zero casi.";return;}
+  const t=document.createElement("table");
+  t.innerHTML="<tr><th>Data</th><th>Età</th><th>Iniziali</th><th>Tampone</th><th></th></tr>";
+  [...list].sort((a,b)=>a.date.localeCompare(b.date)).forEach(c=>{
+    const tr=t.insertRow();
+    tr.insertCell().textContent=itDate(fromIso(c.date)).slice(0,5);
+    tr.insertCell().textContent=c.band?"fascia "+BANDS[bandOf(c.age)][0]:c.age;
+    const ini=document.createElement("input");ini.type="text";ini.maxLength=4;ini.value=c.init;ini.setAttribute("aria-label","Iniziali");
+    ini.onchange=()=>{
+      c.init=ini.value.trim().toUpperCase();save();
+      const twin=c.init&&inWeek().some(x=>x!==c&&x.init===c.init&&x.age===c.age);
+      render();
+      if(twin)alert("In questa settimana c'è già un caso "+c.init+" di "+c.age+" anni: è la stessa persona?");
+    };
+    tr.insertCell().append(ini);
+    const sw=document.createElement("input");sw.type="checkbox";sw.checked=c.swab;sw.setAttribute("aria-label","Tampone");
+    sw.onchange=()=>{c.swab=sw.checked;save();render();};
+    tr.insertCell().append(sw);
+    const del=document.createElement("button");del.textContent="Elimina";
+    del.onclick=()=>{
+      if(!confirm("Elimino il caso di "+c.age+" anni?"))return;
+      db.cases=db.cases.filter(x=>x.id!==c.id);db.deleted.push(c.id);save();render();
+    };
+    tr.insertCell().append(del);
+  });
+  host.append(t);
+}
+
+function merge(cases){
+  const known=new Set(db.cases.map(c=>c.id).concat(db.deleted));
+  let added=0;
+  cases.forEach(c=>{
+    if(!c||typeof c.id!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||!Number.isInteger(c.age)||bandOf(c.age)<0||known.has(c.id))return;
+    db.cases.push({id:c.id,date:c.date,age:c.age,swab:!!c.swab,init:String(c.init||"").slice(0,4),band:!!c.band});
+    known.add(c.id);added++;
+  });
+  save();render();return added;
+}
+
+$("day").value=iso(new Date());
+let autoDay=true;
+const freshDay=()=>{if(autoDay&&$("day").value!==iso(new Date())){$("day").value=iso(new Date());week=monday(new Date());render();}};
+$("day").onchange=()=>{autoDay=$("day").value===iso(new Date());};
+$("today").onclick=()=>{autoDay=true;freshDay();$("day").value=iso(new Date());};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)freshDay();});
+window.addEventListener("focus",freshDay);
+$("text").oninput=showPreview;
+$("text").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitText();}};
+$("add").onclick=submitText;
+$("undo").onclick=()=>{
+  const ids=new Set(lastBatch.map(c=>c.id));
+  db.cases=db.cases.filter(c=>!ids.has(c.id));db.deleted.push(...ids);
+  say("Annullato l'inserimento di "+ids.size+" casi.");lastBatch=[];save();render();
+};
+BANDS.forEach(b=>{
+  const btn=document.createElement("button");btn.textContent=b[0];
+  btn.onclick=()=>{
+    const age=b[1],swab=$("swabNext").checked;
+    if(addCases([{age,swab,band:true}])){
+      say("Aggiunto 1 caso nella fascia "+b[0]+(swab?" con tampone":"")+".");
+      $("swabNext").checked=false;
+    }
+  };
+  $("bands").append(btn);
+});
+$("prev").onclick=()=>{week=addDays(week,-7);render();};
+$("next").onclick=()=>{week=addDays(week,7);render();};
+$("copy").onclick=()=>{
+  const n=tally(inWeek()),t="Settimana "+weekName(week)+"\n"+BANDS.map((b,i)=>b[0]+": "+n[i]).join("\n");
+  navigator.clipboard.writeText(t).then(()=>say("Totali copiati."),()=>alert(t));
+};
+$("sent").onclick=()=>{
+  const name=weekName(week);
+  if(db.sent[name])delete db.sent[name];
+  else{
+    if(iso(addDays(week,6))>iso(new Date())&&!confirm("La settimana non è ancora finita. La segno come inviata?"))return;
+    if(!isPhone&&!confirm("Hai importato i casi dall'iPhone per questa settimana?\nOK = sì (o non ce n'erano)."))return;
+    db.sent[name]={on:itDate(new Date()),total:inWeek().length};
+  }
+  save();render();
+};
+$("send").onclick=()=>{
+  const from=iso(addDays(new Date(),-28));
+  const list=db.cases.filter(c=>c.date>=from);
+  if(!list.length){alert("Nessun caso negli ultimi 28 giorni.");return;}
+  const t="ARI1:"+JSON.stringify(list.map(c=>({id:c.id,date:c.date,age:c.age,swab:c.swab,init:c.init,band:c.band})));
+  const done=()=>alert("Copiati "+list.length+" casi (ultimi 28 giorni). Mandati per email e incollali nell'app del PC.");
+  if(navigator.share&&isPhone)navigator.share({text:t}).catch(()=>{});
+  else navigator.clipboard.writeText(t).then(done,()=>{$("transfer").hidden=false;$("code").value=t;});
+};
+$("importBtn").onclick=()=>{$("transfer").hidden=!$("transfer").hidden;$("code").value="";$("code").focus();};
+$("doImport").onclick=()=>{
+  try{
+    const t=$("code").value,list=JSON.parse(t.slice(t.indexOf("ARI1:")+5,t.lastIndexOf("]")+1));
+    const n=merge(list);
+    alert("Importati "+n+" casi nuovi su "+list.length+" ricevuti.");
+    $("transfer").hidden=true;
+  }catch(e){alert("Il testo incollato non è leggibile: copia tutta la riga che inizia con ARI1:");}
+};
+$("backup").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));
+  a.download="registro-ARI-copia-"+iso(new Date())+".json";a.click();URL.revokeObjectURL(a.href);
+};
+$("restore").onchange=async e=>{
+  try{
+    const d=JSON.parse(await e.target.files[0].text());
+    (d.deleted||[]).forEach(id=>{if(!db.deleted.includes(id)&&!db.cases.some(c=>c.id===id))db.deleted.push(id);});
+    const n=merge(d.cases);
+    Object.assign(db.sent,d.sent||{});save();render();
+    alert("Ripristinati "+n+" casi.");
+  }catch(err){alert("File non leggibile.");}
+  e.target.value="";
+};
+render();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

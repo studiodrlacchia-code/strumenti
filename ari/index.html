@@ -43,6 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 @media (max-width:620px){.counts,.bands{grid-template-columns:repeat(3,1fr)}header h1{font-size:1.2rem}}
 .muted{color:var(--muted);font-size:.9rem}
 .warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px;margin-top:8px}
+#syncText{font-size:.9rem;flex:1}
 #msg:not(:empty){background:var(--ok);color:var(--okink);border-radius:6px;padding:10px 12px}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 10px;margin:4px 4px 0 0}
 table{width:100%;border-collapse:collapse}
@@ -61,6 +62,7 @@ td button{min-height:34px;padding:3px 9px}
   <a href="#ari">Definizione ARI</a><a href="#nuovi">Inserimento casi</a><a href="#settimana">Situazione settimana</a><a href="#dati">Dati</a><a href="https://respivirnet.iss.it/" target="_blank" rel="noopener">Portale RespiVirNet ↗</a>
 </nav>
 <main>
+<div class="row" style="justify-content:space-between;margin-bottom:8px"><span id="syncText" role="status"></span><button id="login" hidden>Entra con Google</button></div>
 <div class="pagetitle">Sorveglianza epidemiologica</div>
 
 <section class="ari" id="ari">
@@ -98,19 +100,19 @@ td button{min-height:34px;padding:3px 9px}
 </section>
 
 <section id="dati">
-  <h2>Fra iPhone e PC</h2>
-  <div class="row"><button id="send">Invia al PC (dall'iPhone)</button><button id="importBtn">Importa dall'iPhone (sul PC)</button></div>
-  <div id="transfer" hidden>
-    <textarea id="code" style="font-size:.85rem;margin-top:8px"></textarea>
-    <div class="row"><button id="doImport" class="primary">Importa</button></div>
-  </div>
-  <h3>Copia di riserva</h3>
+  <h2>Copia di riserva</h2>
   <div class="row"><button id="backup">Scarica copia</button><label><span class="muted">Ripristina da file:</span> <input type="file" id="restore" accept=".json"></label></div>
-  <p class="muted">I casi restano solo in questo browser: non vengono inviati né salvati online. Scarica una copia almeno una volta a settimana.</p>
+  <p class="muted">Dopo l'accesso i casi si sincronizzano fra i tuoi dispositivi in un archivio online leggibile solo con il tuo account. La copia su file è una sicurezza in più.</p>
 </section>
-<p class="muted" style="text-align:center">Gilberto Lacchia, 2026 · v1.0</p>
+<p class="muted" style="text-align:center">Gilberto Lacchia, 2026 · v2.0</p>
 </main>
 
+<script crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script id="config">
+const FIREBASE_CONFIG={apiKey:"AIzaSyDm_58VOvqKAWx7V0x_d-dSKlPLaj3qMvg",authDomain:"registro-ari.firebaseapp.com",projectId:"registro-ari",storageBucket:"registro-ari.firebasestorage.app",messagingSenderId:"38895483373",appId:"1:38895483373:web:be1a72c024482859564fe4"};
+</script>
 <script id="core">
 const BANDS=[["0-4",0,4],["5-14",5,14],["15-24",15,24],["25-44",25,44],["45-64",45,64],["Oltre 64",65,120]];
 const bandOf=a=>BANDS.findIndex(b=>a>=b[1]&&a<=b[2]);
@@ -173,7 +175,6 @@ function weekName(mon){
 <script>
 const KEY="registroARI.v1";
 const $=id=>document.getElementById(id);
-const isPhone=/iPhone|iPad|Android/.test(navigator.userAgent);
 let db={cases:[],deleted:[],sent:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)db=Object.assign(db,s);}catch(e){alert("Non riesco a leggere i casi salvati. Non inserire nulla e ripristina una copia di riserva.");}
 let week=monday(new Date()),lastBatch=[];
@@ -194,7 +195,7 @@ function addCases(list){
   lastBatch=list.map(c=>({id:newId(),date,age:c.age,swab:!!c.swab,init:c.init||"",band:!!c.band}));
   db.cases.push(...lastBatch);
   week=monday(fromIso(date));
-  save();render();
+  save();cloudPut(lastBatch);render();
   say("Aggiunti "+lastBatch.length+" casi del "+itDate(fromIso(date))+": "+lastBatch.map(c=>(c.band?"fascia "+BANDS[bandOf(c.age)][0]:c.age)+(c.swab?" (tampone)":"")).join(", ")+".");
   return true;
 }
@@ -255,19 +256,19 @@ function render(){
     tr.insertCell().textContent=c.band?"fascia "+BANDS[bandOf(c.age)][0]:c.age;
     const ini=document.createElement("input");ini.type="text";ini.maxLength=4;ini.value=c.init;ini.setAttribute("aria-label","Iniziali");
     ini.onchange=()=>{
-      c.init=ini.value.trim().toUpperCase();save();
+      c.init=ini.value.trim().toUpperCase();save();cloudPut([c]);
       const twin=c.init&&inWeek().some(x=>x!==c&&x.init===c.init&&x.age===c.age);
       render();
       if(twin)alert("In questa settimana c'è già un caso "+c.init+" di "+c.age+" anni: è la stessa persona?");
     };
     tr.insertCell().append(ini);
     const sw=document.createElement("input");sw.type="checkbox";sw.checked=c.swab;sw.setAttribute("aria-label","Tampone");
-    sw.onchange=()=>{c.swab=sw.checked;save();render();};
+    sw.onchange=()=>{c.swab=sw.checked;save();cloudPut([c]);render();};
     tr.insertCell().append(sw);
     const del=document.createElement("button");del.textContent="Elimina";
     del.onclick=()=>{
       if(!confirm("Elimino il caso di "+c.age+" anni?"))return;
-      db.cases=db.cases.filter(x=>x.id!==c.id);db.deleted.push(c.id);save();render();
+      db.cases=db.cases.filter(x=>x.id!==c.id);db.deleted.push(c.id);save();cloudDel([c.id]);render();
     };
     tr.insertCell().append(del);
   });
@@ -276,13 +277,90 @@ function render(){
 
 function merge(cases){
   const known=new Set(db.cases.map(c=>c.id).concat(db.deleted));
-  let added=0;
+  let added=0;const fresh=[];
   cases.forEach(c=>{
     if(!c||typeof c.id!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||!Number.isInteger(c.age)||bandOf(c.age)<0||known.has(c.id))return;
     db.cases.push({id:c.id,date:c.date,age:c.age,swab:!!c.swab,init:String(c.init||"").slice(0,4),band:!!c.band});
-    known.add(c.id);added++;
+    fresh.push(db.cases[db.cases.length-1]);known.add(c.id);added++;
   });
-  save();render();return added;
+  save();cloudPut(fresh);render();return added;
+}
+
+// ---- Archivio online (Firebase). Senza configurazione o senza accesso l'app lavora solo in locale.
+const AUTHKEY=KEY+".autorizzato";
+let cloud=null,live=false,user=null,stops=[],pending=false,fromCache=true,denied=false;
+const doc=(col,id)=>cloud.collection(col).doc(id);
+const failed=e=>say("ATTENZIONE: l'archivio online ha rifiutato il salvataggio ("+e.code+").");
+const plain=c=>({date:c.date,age:c.age,swab:c.swab,init:c.init,band:c.band});
+function cloudPut(list){if(!live)return;list.forEach(c=>{c.cloud=true;doc("casi",c.id).set(plain(c)).catch(failed);});save();}
+function cloudDel(ids){if(!live)return;ids.forEach(id=>doc("casi",id).delete().catch(failed));}
+function cloudSent(name){
+  if(!live)return;const s=db.sent[name];
+  if(s){s.cloud=true;doc("inviate",name).set({on:s.on,total:s.total}).catch(failed);save();}
+  else doc("inviate",name).delete().catch(failed);
+}
+function syncState(){
+  const t=$("syncText"),b=$("login");
+  b.hidden=!cloud;
+  b.textContent=user?"Esci":"Entra con Google";
+  t.className="";
+  if(!cloud){t.textContent="Archivio online non collegato: i casi restano solo su questo dispositivo.";t.className="warn";}
+  else if(!user){t.textContent="Non hai fatto l'accesso: i casi restano solo su questo dispositivo finché non entri.";t.className="warn";}
+  else if(denied){t.textContent="Account non autorizzato: i casi restano solo su questo dispositivo.";t.className="warn";}
+  else if(!live)t.textContent="Collegamento all'archivio in corso…";
+  else if(pending||fromCache){t.textContent="In attesa di rete: i casi saranno sincronizzati appena torna.";t.className="warn";}
+  else t.textContent="✓ Sincronizzato ("+user.email+")";
+}
+// Al primo collegamento porta online ciò che è stato registrato solo su questo dispositivo.
+function activate(){
+  live=true;localStorage.setItem(AUTHKEY,user.uid);
+  cloudDel(db.deleted);
+  const up=db.cases.filter(c=>!c.cloud);
+  cloudPut(up);
+  Object.keys(db.sent).filter(k=>!db.sent[k].cloud).forEach(cloudSent);
+  stops.push(cloud.collection("inviate").onSnapshot(s=>{
+    if(s.metadata.fromCache&&s.empty)return;
+    db.sent={};s.forEach(d=>db.sent[d.id]=Object.assign({cloud:true},d.data()));save();render();
+  },failed));
+  return up.length;
+}
+function listen(){
+  stops.push(cloud.collection("casi").onSnapshot({includeMetadataChanges:true},s=>{
+    pending=s.metadata.hasPendingWrites;fromCache=s.metadata.fromCache;
+    if(!live){
+      // si sincronizza solo dopo che il server (ora o in passato) ha accettato questo account
+      if(fromCache&&localStorage.getItem(AUTHKEY)!==user.uid){syncState();return;}
+      if(activate()){syncState();return;}
+    }
+    if(!(fromCache&&s.empty)){
+      db.cases=[];s.forEach(d=>db.cases.push(Object.assign({id:d.id,cloud:true},d.data())));
+      db.deleted=[];save();render();
+    }
+    syncState();
+  },e=>{
+    if(e.code==="permission-denied"){
+      denied=true;
+      localStorage.removeItem(AUTHKEY);
+      alert("L'account "+user.email+" non è autorizzato. Esci ed entra con quello giusto.");
+    }else failed(e);
+    live=false;syncState();
+  }));
+}
+function startCloud(){
+  if(!FIREBASE_CONFIG||typeof firebase==="undefined"){syncState();return;}
+  firebase.initializeApp(FIREBASE_CONFIG);
+  cloud=firebase.firestore();
+  cloud.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  firebase.auth().onAuthStateChanged(u=>{
+    stops.forEach(f=>f());stops=[];live=false;denied=false;user=u;
+    if(u)listen();
+    syncState();
+  });
+  $("login").onclick=()=>{
+    if(user){if(confirm("Uscire? I casi già visti restano su questo dispositivo."))firebase.auth().signOut();return;}
+    firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert("Accesso non riuscito: "+e.code));
+  };
+  syncState();
 }
 
 $("day").value=iso(new Date());
@@ -298,7 +376,7 @@ $("add").onclick=submitText;
 $("undo").onclick=()=>{
   const ids=new Set(lastBatch.map(c=>c.id));
   db.cases=db.cases.filter(c=>!ids.has(c.id));db.deleted.push(...ids);
-  say("Annullato l'inserimento di "+ids.size+" casi.");lastBatch=[];save();render();
+  say("Annullato l'inserimento di "+ids.size+" casi.");lastBatch=[];save();cloudDel([...ids]);render();
 };
 BANDS.forEach(b=>{
   const btn=document.createElement("button");btn.textContent=b[0];
@@ -322,28 +400,9 @@ $("sent").onclick=()=>{
   if(db.sent[name])delete db.sent[name];
   else{
     if(iso(addDays(week,6))>iso(new Date())&&!confirm("La settimana non è ancora finita. La segno come inviata?"))return;
-    if(!isPhone&&!confirm("Hai importato i casi dall'iPhone per questa settimana?\nOK = sì (o non ce n'erano)."))return;
     db.sent[name]={on:itDate(new Date()),total:inWeek().length};
   }
-  save();render();
-};
-$("send").onclick=()=>{
-  const from=iso(addDays(new Date(),-28));
-  const list=db.cases.filter(c=>c.date>=from);
-  if(!list.length){alert("Nessun caso negli ultimi 28 giorni.");return;}
-  const t="ARI1:"+JSON.stringify(list.map(c=>({id:c.id,date:c.date,age:c.age,swab:c.swab,init:c.init,band:c.band})));
-  const done=()=>alert("Copiati "+list.length+" casi (ultimi 28 giorni). Mandati per email e incollali nell'app del PC.");
-  if(navigator.share&&isPhone)navigator.share({text:t}).catch(()=>{});
-  else navigator.clipboard.writeText(t).then(done,()=>{$("transfer").hidden=false;$("code").value=t;});
-};
-$("importBtn").onclick=()=>{$("transfer").hidden=!$("transfer").hidden;$("code").value="";$("code").focus();};
-$("doImport").onclick=()=>{
-  try{
-    const t=$("code").value,list=JSON.parse(t.slice(t.indexOf("ARI1:")+5,t.lastIndexOf("]")+1));
-    const n=merge(list);
-    alert("Importati "+n+" casi nuovi su "+list.length+" ricevuti.");
-    $("transfer").hidden=true;
-  }catch(e){alert("Il testo incollato non è leggibile: copia tutta la riga che inizia con ARI1:");}
+  save();cloudSent(name);render();
 };
 $("backup").onclick=()=>{
   const a=document.createElement("a");
@@ -355,12 +414,13 @@ $("restore").onchange=async e=>{
     const d=JSON.parse(await e.target.files[0].text());
     (d.deleted||[]).forEach(id=>{if(!db.deleted.includes(id)&&!db.cases.some(c=>c.id===id))db.deleted.push(id);});
     const n=merge(d.cases);
-    Object.assign(db.sent,d.sent||{});save();render();
+    Object.keys(d.sent||{}).forEach(k=>{db.sent[k]={on:d.sent[k].on,total:d.sent[k].total};cloudSent(k);});save();render();
     alert("Ripristinati "+n+" casi.");
   }catch(err){alert("File non leggibile.");}
   e.target.value="";
 };
 render();
+startCloud();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
 </script>
 </body>

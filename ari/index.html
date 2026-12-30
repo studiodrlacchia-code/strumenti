@@ -48,7 +48,7 @@ button:disabled{opacity:.45;cursor:default}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 10px;margin:4px 4px 0 0}
 table{width:100%;border-collapse:collapse}
 td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
-td input[type=text]{width:5.5em;padding:4px}
+td input[type=text]{width:100%;min-width:6em;padding:4px}
 td button{min-height:34px;padding:3px 9px}
 [hidden]{display:none!important}
 </style>
@@ -78,14 +78,14 @@ td button{min-height:34px;padding:3px 9px}
 <section id="nuovi">
   <h2>Inserimento casi</h2>
   <div class="row"><label for="day">Data della visita</label><input type="date" id="day"><button id="today">Oggi</button></div>
-  <p class="muted">Detta o scrivi le età, con le iniziali se vuoi. Esempio: <em>MR 72, 7, LB 45 tampone</em>. Invio aggiunge. Non dettare nomi interi.</p>
+  <p class="muted">Detta o scrivi nome e cognome e poi l'età (il nome è facoltativo). Esempio: <em>Mario Rossi 72, 7, Anna Bianchi 45</em>. Invio aggiunge.</p>
   <textarea id="text" autofocus></textarea>
   <div id="preview"></div>
   <div class="row" style="margin-top:8px"><button class="add" id="add" disabled>Aggiungi</button><button id="undo" disabled>Annulla ultimo inserimento</button></div>
   <p id="msg" class="muted" role="status"></p>
 
   <h3>Oppure un clic per caso</h3>
-  <label class="row" style="margin-bottom:8px"><input type="checkbox" id="swabNext"> Il prossimo caso ha il tampone</label>
+  <label class="row" id="swabRow" hidden style="margin-bottom:8px"><input type="checkbox" id="swabNext"> Il prossimo caso ha il tampone</label>
   <div class="bands" id="bands"></div>
 </section>
 
@@ -104,7 +104,7 @@ td button{min-height:34px;padding:3px 9px}
   <div class="row"><button id="backup">Scarica copia</button><label><span class="muted">Ripristina da file:</span> <input type="file" id="restore" accept=".json"></label></div>
   <p class="muted">Dopo l'accesso i casi si sincronizzano fra i tuoi dispositivi in un archivio online leggibile solo con il tuo account. La copia su file è una sicurezza in più.</p>
 </section>
-<p class="muted" style="text-align:center">Gilberto Lacchia, 2026 · v2.1</p>
+<p class="muted" style="text-align:center">Gilberto Lacchia, 2026 · v2.2</p>
 </main>
 
 <script crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -124,14 +124,17 @@ TENS.forEach((t,i)=>{const v=(i+2)*10;WORDS[t]=v;for(let u=1;u<10;u++){const s=(
 WORDS["cento"]=100;
 for(let u=1;u<=20;u++)WORDS["cento"+(u<20?UNITS[u]:"venti")]=100+u;
 
+// Tamponi non ancora attivi in Piemonte: mettere true per rivederli nella pagina.
+const SWAB=false;
+const cap=w=>/^\p{Ll}/u.test(w)?w[0].toUpperCase()+w.slice(1):w;
 function parse(text){
   // "M.R." e "M R" diventano "MR"
   const joined=text.replace(/(?<!\p{L})\p{Lu}(?:[. ]+\p{Lu}(?!\p{L}))+\.?/gu,m=>m.replace(/[. ]/g,"")+" ");
-  const raw=joined.replace(/é/g,"e").replace(/(\d)\s*(?:e mezzo)/gi,"$1").match(/\d+|\p{L}+/gu)||[];
-  const tok=raw.map(w=>w.toLowerCase());
-  const isNum=w=>/^\d+$/.test(w)||w in WORDS;
-  const SKIP=/^(e|ed|poi|di|anni|anno|con|il|un|una|uno|paziente|maschio|femmina|uomo|donna|signor|signore|signora|bambino|bambina|fatto|eta|virgola|punto|senza|no)$/;
-  let init="";
+  const raw=joined.replace(/(\d)\s*(?:e mezzo)/gi,"$1").match(/\d+|\p{L}+(?:['’-]\p{L}+)*['’]?/gu)||[];
+  const tok=raw.map(w=>w.toLowerCase().replace(/é/g,"e"));
+  // parole che da sole non sono mai un nome
+  const FILL=/^(e|ed|poi|anni|anno|con|il|un|una|uno|paziente|maschio|femmina|uomo|donna|signor|signore|signora|bambino|bambina|bambini|bambine|fatto|eta|virgola|punto|senza|no)$/;
+  let name=[];
   const cases=[],unknown=[];
   let pendingSwab=false,negate=false;
   for(let i=0;i<tok.length;i++){
@@ -140,23 +143,26 @@ function parse(text){
     if(/^\d+$/.test(t))n=Number(t);
     else if((t==="un"||t==="una")&&/^(anno|mese)$/.test(nx))n=1;
     else if(t in WORDS)n=WORDS[t];
+    if(n!==null&&/^(bambin[ie]|pazienti|casi)$/.test(nx)){unknown.push(tok[i]+" "+nx+" (detta un'età per ciascuno)");i++;continue;}
     if(n!==null){
       let age=n,months=false;
       if(/^mes[ei]$/.test(nx)){age=Math.floor(n/12);months=true;i++;}
       else if(/^(settiman[ae]|giorn[oi])$/.test(nx)){age=0;months=true;i++;}
       else if(/^ann[oi]$/.test(nx))i++;
       if(age>120){unknown.push(t);continue;}
-      cases.push({age,init,swab:pendingSwab,label:months?n+" "+tok[i]:age+" anni"});
-      pendingSwab=false;init="";
+      while(name.length&&name[name.length-1]==="di")name.pop(); // "Mario Rossi di 72 anni"
+      if(name.length>4)unknown.push("nome troppo lungo: "+name.join(" "));
+      cases.push({age,init:name.map(cap).join(" "),swab:pendingSwab,label:months?n+" "+tok[i]:age+" anni"});
+      pendingSwab=false;name=[];
     }else if(/^tampon[ei]$/.test(t)){
+      if(!SWAB)continue;
       if(negate){negate=false;continue;}
       if(cases.length&&!cases[cases.length-1].swab)cases[cases.length-1].swab=true;
       else pendingSwab=true;
     }else if((t==="senza"||t==="no")&&/^tampon/.test(nx))negate=true;
-    else if(t.length<=4&&isNum(tok[i+1]||"")&&!init&&(/^\p{Lu}{2,4}$/u.test(raw[i])||!SKIP.test(t)))init=t.toUpperCase();
-    else if(!SKIP.test(t))unknown.push(t);
+    else if(!FILL.test(t)&&!(raw[i]==="di"&&!name.length))name.push(raw[i]);
   }
-  if(init)unknown.push("iniziali "+init+" senza età");
+  if(name.length)unknown.push("nome senza età: "+name.join(" "));
   if(pendingSwab)unknown.push("tampone senza età");
   return {cases,unknown};
 }
@@ -220,9 +226,9 @@ function submitText(){
   const r=parse($("text").value);
   if(!r.cases.length)return;
   if(r.unknown.length&&!confirm("Parole non capite: "+r.unknown.join(", ")+".\nAggiungo comunque i "+r.cases.length+" casi letti?"))return;
-  const seen=inWeekOf($("day").value).filter(c=>c.init).map(c=>c.init+" "+c.age);
+  const seen=inWeekOf($("day").value).filter(c=>c.init).map(c=>(c.init+" "+c.age).toLowerCase());
   const twins=[];
-  r.cases.forEach(c=>{if(!c.init)return;const k=c.init+" "+c.age;if(seen.includes(k))twins.push(k);seen.push(k);});
+  r.cases.forEach(c=>{if(!c.init)return;const k=(c.init+" "+c.age).toLowerCase();if(seen.includes(k))twins.push(c.init+" "+c.age);seen.push(k);});
   if(twins.length&&!confirm("Già presente in questa settimana: "+twins.join(", ")+".\nÈ un altro paziente? OK = aggiungi, Annulla = correggi."))return;
   if(addCases(r.cases)){$("text").value="";showPreview();$("text").focus();}
 }
@@ -241,7 +247,7 @@ function render(){
     const d=document.createElement("div"),v=document.createElement("b"),l=document.createElement("span");
     v.textContent=n[i];l.textContent="Casi "+b[0].toLowerCase();d.append(v,l);box.append(d);
   });
-  $("totals").textContent="Totale "+list.length+" · Tamponi "+list.filter(c=>c.swab).length+
+  $("totals").textContent="Totale "+list.length+(SWAB?" · Tamponi "+list.filter(c=>c.swab).length:"")+
     (db.sent[name]?" · Inviata il "+db.sent[name].on+(db.sent[name].total!==list.length?" (ATTENZIONE: allora erano "+db.sent[name].total+" casi)":""):"");
   $("sent").textContent=db.sent[name]?"Annulla «inviata»":"Segna come inviata";
   $("undo").disabled=!lastBatch.length;
@@ -249,22 +255,22 @@ function render(){
   const host=$("list");host.textContent="";
   if(!list.length){host.textContent="Nessun caso. Se la settimana è finita, sul portale va comunque inviata la segnalazione di zero casi.";return;}
   const t=document.createElement("table");
-  t.innerHTML="<tr><th>Data</th><th>Età</th><th>Iniziali</th><th>Tampone</th><th></th></tr>";
+  t.innerHTML="<tr><th>Data</th><th>Età</th><th>Nome</th>"+(SWAB?"<th>Tampone</th>":"")+"<th></th></tr>";
   [...list].sort((a,b)=>a.date.localeCompare(b.date)).forEach(c=>{
     const tr=t.insertRow();
     tr.insertCell().textContent=itDate(fromIso(c.date)).slice(0,5);
     tr.insertCell().textContent=c.band?"fascia "+BANDS[bandOf(c.age)][0]:c.age;
-    const ini=document.createElement("input");ini.type="text";ini.maxLength=4;ini.value=c.init;ini.setAttribute("aria-label","Iniziali");
+    const ini=document.createElement("input");ini.type="text";ini.maxLength=60;ini.value=c.init;ini.setAttribute("aria-label","Nome");
     ini.onchange=()=>{
-      c.init=ini.value.trim().toUpperCase();save();cloudPut([c]);
-      const twin=c.init&&inWeek().some(x=>x!==c&&x.init===c.init&&x.age===c.age);
+      c.init=ini.value.trim();save();cloudPut([c]);
+      const twin=c.init&&inWeek().some(x=>x!==c&&x.init.toLowerCase()===c.init.toLowerCase()&&x.age===c.age);
       render();
       if(twin)alert("In questa settimana c'è già un caso "+c.init+" di "+c.age+" anni: è la stessa persona?");
     };
     tr.insertCell().append(ini);
     const sw=document.createElement("input");sw.type="checkbox";sw.checked=c.swab;sw.setAttribute("aria-label","Tampone");
     sw.onchange=()=>{c.swab=sw.checked;save();cloudPut([c]);render();};
-    tr.insertCell().append(sw);
+    if(SWAB)tr.insertCell().append(sw);
     const del=document.createElement("button");del.textContent="Elimina";
     del.onclick=()=>{
       if(!confirm("Elimino il caso di "+c.age+" anni?"))return;
@@ -280,7 +286,7 @@ function merge(cases){
   let added=0;const fresh=[];
   cases.forEach(c=>{
     if(!c||typeof c.id!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||!Number.isInteger(c.age)||bandOf(c.age)<0||known.has(c.id))return;
-    db.cases.push({id:c.id,date:c.date,age:c.age,swab:!!c.swab,init:String(c.init||"").slice(0,4),band:!!c.band});
+    db.cases.push({id:c.id,date:c.date,age:c.age,swab:!!c.swab,init:String(c.init||"").slice(0,60),band:!!c.band});
     fresh.push(db.cases[db.cases.length-1]);known.add(c.id);added++;
   });
   save();cloudPut(fresh);render();return added;
@@ -363,6 +369,7 @@ function startCloud(){
   syncState();
 }
 
+$("swabRow").hidden=!SWAB;
 $("day").value=iso(new Date());
 let autoDay=true;
 const freshDay=()=>{if(autoDay&&$("day").value!==iso(new Date())){$("day").value=iso(new Date());week=monday(new Date());render();}};

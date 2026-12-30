@@ -54,6 +54,7 @@
   #qr svg { width:100%; height:auto; display:block; }
   #destinatario { font-size:24px; font-weight:700; }
   #testo { white-space:pre-line; font-size:17px; word-break:break-word; background:#eef1f6; border-radius:8px; padding:10px; margin:0; }
+  #aggiunta { margin:0 0 10px; resize:vertical; font-size:17px; }
   #fatto { flex:1; font-size:19px; }
   #canale { margin:22px 0 0; text-align:right; }
   #canale button { border:0; background:none; padding:2px 4px; font-size:13px; color:#8a93a1; text-decoration:underline; }
@@ -134,6 +135,7 @@
         <div id="destinatario"></div>
         <div id="numero" class="num"></div>
         <div id="qr"></div>
+        <textarea id="aggiunta" rows="2" maxlength="160" autocomplete="off" aria-label="Nota da aggiungere al messaggio" placeholder="Nota facoltativa, per esempio il nome del farmaco"></textarea>
         <p id="testo"></p>
         <div class="riga">
           <button id="fatto" class="pieno">Fatto (Esc)</button>
@@ -157,7 +159,7 @@
   </details>
 </main>
 
-<footer>Gilberto Lacchia, 2026 · v1.7</footer>
+<footer>Gilberto Lacchia, 2026 · v1.8</footer>
 
 <dialog id="rubricaBox">
   <div class="rbTesta">
@@ -2502,6 +2504,7 @@ var qrcode = function() {
   var canale = "sms";  // "sms" (predefinito) o "wa"; torna a SMS a ogni azzeramento e a ogni cambio di paziente
   var tieni = false;    // «+ Altro codice»: il prossimo incollaggio resta allo stesso paziente
   var inModifica = null;
+  var notaDi = null;    // paziente a cui appartiene la nota scritta
   var trovati = [];
   var indice = 0;
   var timer = null;
@@ -2680,7 +2683,8 @@ var qrcode = function() {
     tieni = false;
     $("scheda").hidden = true;
     if (!codici.length) { avvisa("Prima incolla il codice (Ctrl+V), poi scegli il paziente."); return; }
-    scelto = p;
+    if (p !== notaDi) $("aggiunta").value = "";
+    scelto = notaDi = p;
     controlla();
     $("cerca").value = p.nome; trovati = []; $("elenco").textContent = "";
     $("cerca").blur();
@@ -2702,6 +2706,8 @@ var qrcode = function() {
     var parti = modello.split("{codici}");
     if ((codici.length > 1 || codici.some(function (x) { return x.bianca; })) && !/\n$/.test(parti[0])) { parti[0] = parti[0].replace(/ +$/, ""); c = "\n" + c; }
     var msg = parti.join(c);
+    var nota = $("aggiunta").value.trim();
+    if (nota) msg += "\n" + nota;
     var dati;
     if (canale === "wa") dati = "https://wa.me/" + scelto.tel.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
     else if (leggi("smsFormato", "smsto") === "sms") dati = "sms:" + scelto.tel + "&body=" + encodeURIComponent(msg);
@@ -2718,7 +2724,7 @@ var qrcode = function() {
   }
 
   function azzera() {
-    tieni = false; canale = "sms"; codici = []; scelto = null; inModifica = null; trovati = [];
+    tieni = false; canale = "sms"; $("aggiunta").value = ""; codici = []; scelto = null; inModifica = null; trovati = [];
     $("cerca").value = ""; $("elenco").textContent = ""; $("scheda").hidden = true;
     avvisa(""); disegnaCodici(); disegnaQr();
     $("cerca").focus();
@@ -2857,6 +2863,7 @@ var qrcode = function() {
     var id = e.target && e.target.id;
     if (id === "nome" || id === "telefono" || id === "modello") return;
     var testo = (e.clipboardData || window.clipboardData).getData("text");
+    if (id === "aggiunta" && !estrai(testo).length) return;  // nella nota si incolla testo; un codice apre un nuovo invio
     if (id === "cerca" && !estrai(testo).length && !/\d/.test(testo)) return;  // si sta incollando un nome (senza cifre)
     e.preventDefault();
     aggiungi(testo);
@@ -2867,6 +2874,8 @@ var qrcode = function() {
 
   function riarma() { clearTimeout(timer); timer = setTimeout(azzera, SCADENZA); }
   ["keydown", "click", "paste", "input"].forEach(function (ev) { document.addEventListener(ev, riarma, true); });
+
+  $("aggiunta").oninput = disegnaQr;
 
   $("modello").value = leggi("smsModello", MODELLO);
   $("modello").onchange = function () { scrivi("smsModello", this.value.trim() || MODELLO); disegnaQr(); };
